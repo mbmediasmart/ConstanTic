@@ -221,13 +221,13 @@ export default function Home() {
       </motion.div>
 
       {/* Navigation */}
-      <nav className={`fixed top-32 md:top-40 w-full z-50 transition-all duration-500 ${navbarBg ? 'glass-effect border-b border-white/10 shadow-lg backdrop-blur-xl' : 'bg-transparent'}`}>
-        <div className="container mx-auto px-4 py-3">
+      <nav className={`fixed top-32 md:top-40 w-full z-50 transition-all duration-300 ${navbarBg ? 'glass-effect border-b border-white/10' : ''}`}>
+        <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
               <motion.button
                 onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                className="cursor-pointer group"
+                className="cursor-pointer"
                 whileHover={{ 
                   scale: 1.05,
                   rotate: [0, -2, 2, -2, 0],
@@ -235,121 +235,34 @@ export default function Home() {
                 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <motion.div className="relative">
-                  <motion.img
-                    src={constanticLogoPath}
-                    alt="ConstanTIC Logo"
-                    className="w-32 h-12 object-contain relative z-10"
-                    animate={{
-                      filter: ["brightness(1)", "brightness(1.2)", "brightness(1)"],
-                      y: [0, -2, 0],
-                    }}
-                    transition={{
-                      duration: 3,
-                      repeat: Infinity,
-                      ease: "easeInOut"
-                    }}
-                  />
-                  {/* Logo glow effect */}
-                  <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-constantic-teal/30 via-constantic-blue/30 to-constantic-violet/30 blur-md opacity-0 group-hover:opacity-100 rounded-lg"
-                    transition={{ duration: 0.3 }}
-                  />
-                </motion.div>
+                <motion.img
+                  src={constanticLogoPath}
+                  alt="ConstanTIC Logo"
+                  className="w-32 h-12 object-contain"
+                  animate={{
+                    filter: ["brightness(1)", "brightness(1.2)", "brightness(1)"],
+                    y: [0, -2, 0],
+                  }}
+                  transition={{
+                    duration: 3,
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                  }}
+                />
               </motion.button>
             </div>
             
-            {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center space-x-1">
-              {[
-                { name: 'À propos', section: 'about', icon: '🏢' },
-                { name: 'Exposants', section: 'exposants', icon: '🏪' },
-                { name: 'Conférences', section: 'conferences', icon: '🎤' },
-                { name: 'Galerie', section: 'galerie', icon: '📸' },
-                { name: 'Contact', section: 'contact', icon: '📞' }
-              ].map((item, index) => (
-                <motion.button
-                  key={item.section}
-                  onClick={() => scrollToSection(item.section)}
-                  className="relative px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 group hover:text-white"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  initial={{ opacity: 0, y: -20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                >
-                  <span className="relative z-10 flex items-center space-x-2">
-                    <span className="text-xs opacity-60 group-hover:opacity-100 transition-opacity">
-                      {item.icon}
-                    </span>
-                    <span>{item.name}</span>
-                  </span>
-                  
-                  {/* Background gradient on hover */}
-                  <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-constantic-teal/20 via-constantic-blue/20 to-constantic-violet/20 rounded-full opacity-0 group-hover:opacity-100"
-                    whileHover={{ scale: 1.1 }}
-                    transition={{ duration: 0.2 }}
-                  />
-                  
-                  {/* Active indicator line */}
-                  <motion.div
-                    className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-constantic-teal to-constantic-blue rounded-full group-hover:w-full transition-all duration-300"
-                  />
-                </motion.button>
-              ))}
+            <div className="hidden md:flex items-center space-x-8">
+              <button onClick={() => scrollToSection('about')} className="hover:text-constantic-teal transition-colors">À propos</button>
+              <button onClick={() => scrollToSection('exposants')} className="hover:text-constantic-teal transition-colors">Exposants</button>
+              <button onClick={() => scrollToSection('conferences')} className="hover:text-constantic-teal transition-colors">Conférences</button>
+              <button onClick={() => scrollToSection('galerie')} className="hover:text-constantic-teal transition-colors">Galerie</button>
+              <button onClick={() => scrollToSection('contact')} className="hover:text-constantic-teal transition-colors">Contact</button>
             </div>
             
-            {/* CTA Buttons */}
-            <div className="hidden lg:flex items-center space-x-3">
-              <motion.a
-                href="/register-visitor"
-                className="px-4 py-2 bg-gradient-to-r from-constantic-teal to-constantic-blue text-white rounded-full font-semibold text-sm hover:shadow-lg transition-all duration-300 group"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <span className="flex items-center space-x-2">
-                  <span>👤</span>
-                  <span>Visiteur</span>
-                </span>
-                <motion.div
-                  className="absolute inset-0 bg-white/20 rounded-full opacity-0 group-hover:opacity-100"
-                  whileHover={{ scale: 1.1 }}
-                  transition={{ duration: 0.2 }}
-                />
-              </motion.a>
-              
-              <motion.a
-                href="/register-exhibitor"
-                className="px-4 py-2 bg-gradient-to-r from-constantic-violet to-constantic-pink text-white rounded-full font-semibold text-sm hover:shadow-lg transition-all duration-300 group relative"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <span className="flex items-center space-x-2">
-                  <span>🏪</span>
-                  <span>Exposant</span>
-                </span>
-                <motion.div
-                  className="absolute inset-0 bg-white/20 rounded-full opacity-0 group-hover:opacity-100"
-                  whileHover={{ scale: 1.1 }}
-                  transition={{ duration: 0.2 }}
-                />
-              </motion.a>
-            </div>
-            
-            {/* Mobile Menu Button */}
-            <motion.button 
-              className="md:hidden p-2 rounded-full bg-white/10 hover:bg-white/20 transition-all duration-300"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-            >
-              <motion.div
-                animate={{ rotate: [0, 180, 0] }}
-                transition={{ duration: 2, repeat: Infinity }}
-              >
-                <ChevronDown className="text-xl" />
-              </motion.div>
-            </motion.button>
+            <button className="md:hidden">
+              <ChevronDown className="text-xl" />
+            </button>
           </div>
         </div>
       </nav>
