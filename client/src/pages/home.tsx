@@ -74,16 +74,6 @@ const AnimatedCounter = ({ value, suffix = "", duration = 2 }: {
 };
 
 export default function Home() {
-  const [navbarBg, setNavbarBg] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setNavbarBg(window.scrollY > 100);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   const stats = [
     { icon: Users, count: "4000+", label: "Participants", gradient: "gradient-to-r from-emerald-400 to-cyan-400", countNumber: 4000, bgGradient: "from-emerald-500/20 to-cyan-500/20" },
@@ -221,11 +211,7 @@ export default function Home() {
       </motion.div>
 
       {/* Navigation */}
-      <nav className={`fixed top-32 md:top-40 w-full z-50 transition-all duration-500 ease-in-out ${
-        navbarBg 
-          ? 'glass-effect border-b border-white/10 py-3 md:py-4 shadow-xl backdrop-blur-xl bg-[#1c1335]/90' 
-          : 'py-3 md:py-4 bg-transparent'
-      }`}>
+      <nav className="fixed top-32 md:top-40 w-full z-50 py-3 md:py-4 glass-effect border-b border-white/10 shadow-xl backdrop-blur-xl bg-[#1c1335]/90">
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between">
             {/* Logo Section - Responsive sizing */}
