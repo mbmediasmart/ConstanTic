@@ -567,12 +567,11 @@ export default function Home() {
                 <motion.img
                   src={constanticLogoPath}
                   alt="ConstanTIC 2025 Logo"
-                  className="w-72 h-auto object-contain max-w-full select-none"
+                  className="w-74 h-auto object-contain max-w-full select-none"
                   initial={{ filter: "blur(2px)" }}
                   animate={{ filter: "blur(0px)" }}
                   transition={{ duration: 0.8, delay: 0.5 }}
                 />
-                
 
               </motion.div>
             </motion.div>
