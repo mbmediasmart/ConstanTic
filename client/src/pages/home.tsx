@@ -575,7 +575,7 @@ export default function Home() {
                 
                 {/* Subtle glow ring around logo */}
                 <motion.div
-                  className="absolute inset-0 rounded-full border-2 border-transparent bg-gradient-to-r from-constantic-teal via-transparent to-constantic-violet opacity-30"
+                  className="absolute inset-0 rounded-full border-2 border-transparent bg-gradient-to-r from-[#00ffce] via-transparent to-[#1c1335] opacity-30"
                   animate={{
                     rotate: 360,
                     scale: [1, 1.05, 1],
