@@ -146,73 +146,9 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#1c1335] via-[#1c1335] to-[#00ffce] text-white overflow-x-hidden">
-      {/* Top Banner */}
-      <motion.div 
-        className="w-full bg-gradient-to-r from-[#1c1335] to-[#2a1f47] border-b border-white/10 relative overflow-hidden"
-        initial={{ opacity: 0, y: -50 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-      >
-        <motion.div 
-          className="absolute inset-0 bg-gradient-to-r from-constantic-teal/10 via-transparent to-constantic-blue/10"
-          animate={{
-            background: [
-              "linear-gradient(90deg, rgba(16, 185, 129, 0.1) 0%, transparent 50%, rgba(59, 130, 246, 0.1) 100%)",
-              "linear-gradient(90deg, rgba(59, 130, 246, 0.1) 0%, transparent 50%, rgba(139, 92, 246, 0.1) 100%)",
-              "linear-gradient(90deg, rgba(139, 92, 246, 0.1) 0%, transparent 50%, rgba(16, 185, 129, 0.1) 100%)",
-              "linear-gradient(90deg, rgba(16, 185, 129, 0.1) 0%, transparent 50%, rgba(59, 130, 246, 0.1) 100%)"
-            ]
-          }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        />
-        
-        <div className="container mx-auto px-4 py-4 relative z-10">
-          <motion.img
-            src={bannerImagePath}
-            alt="ConstanTIC 2025 Banner"
-            className="w-full h-24 md:h-32 object-cover rounded-lg shadow-lg"
-            initial={{ scale: 0.95, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 1, delay: 0.3 }}
-            whileHover={{ 
-              scale: 1.02,
-              filter: "brightness(1.1)",
-              transition: { duration: 0.3 }
-            }}
-          />
-        </div>
-        
-        {/* Animated border effect */}
-        <motion.div
-          className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-constantic-teal via-constantic-blue to-constantic-violet"
-          initial={{ width: "0%" }}
-          animate={{ width: "100%" }}
-          transition={{ duration: 2, delay: 0.5 }}
-        />
-        
-        {/* Floating particles */}
-        <motion.div
-          className="absolute top-2 right-10 w-2 h-2 bg-constantic-teal rounded-full opacity-60"
-          animate={{
-            y: [0, -8, 0],
-            opacity: [0.6, 1, 0.6],
-            scale: [1, 1.2, 1]
-          }}
-          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          className="absolute bottom-3 left-20 w-1.5 h-1.5 bg-constantic-blue rounded-full opacity-70"
-          animate={{
-            y: [0, -6, 0],
-            opacity: [0.7, 1, 0.7],
-            scale: [1, 1.3, 1]
-          }}
-          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-        />
-      </motion.div>
-
       {/* Navigation */}
-      <nav className="fixed top-32 md:top-40 w-full z-50 py-3 md:py-4 glass-effect border-b border-white/10 shadow-xl">
+      <nav className="fixed top-0 w-full z-50 py-3 md:py-4 glass-effect border-b border-white/10 shadow-xl">
+
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between">
             {/* Logo Section */}
@@ -348,8 +284,73 @@ export default function Home() {
         )}
       </nav>
 
+      {/* Top Banner - Positioned under navbar */}
+      <motion.div 
+        className="w-full bg-gradient-to-r from-[#1c1335] to-[#2a1f47] border-b border-white/10 relative overflow-hidden mt-16 md:mt-20"
+        initial={{ opacity: 0, y: -50 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
+      >
+        <motion.div 
+          className="absolute inset-0 bg-gradient-to-r from-constantic-teal/10 via-transparent to-constantic-blue/10"
+          animate={{
+            background: [
+              "linear-gradient(90deg, rgba(16, 185, 129, 0.1) 0%, transparent 50%, rgba(59, 130, 246, 0.1) 100%)",
+              "linear-gradient(90deg, rgba(59, 130, 246, 0.1) 0%, transparent 50%, rgba(139, 92, 246, 0.1) 100%)",
+              "linear-gradient(90deg, rgba(139, 92, 246, 0.1) 0%, transparent 50%, rgba(16, 185, 129, 0.1) 100%)",
+              "linear-gradient(90deg, rgba(16, 185, 129, 0.1) 0%, transparent 50%, rgba(59, 130, 246, 0.1) 100%)"
+            ]
+          }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+        />
+        
+        <div className="container mx-auto px-4 py-4 relative z-10">
+          <motion.img
+            src={bannerImagePath}
+            alt="ConstanTIC 2025 Banner"
+            className="w-full h-24 md:h-32 object-cover rounded-lg shadow-lg"
+            initial={{ scale: 0.95, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 1, delay: 0.3 }}
+            whileHover={{ 
+              scale: 1.02,
+              filter: "brightness(1.1)",
+              transition: { duration: 0.3 }
+            }}
+          />
+        </div>
+        
+        {/* Animated border effect */}
+        <motion.div
+          className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-constantic-teal via-constantic-blue to-constantic-violet"
+          initial={{ width: "0%" }}
+          animate={{ width: "100%" }}
+          transition={{ duration: 2, delay: 0.5 }}
+        />
+        
+        {/* Floating particles */}
+        <motion.div
+          className="absolute top-2 right-10 w-2 h-2 bg-constantic-teal rounded-full opacity-60"
+          animate={{
+            y: [0, -8, 0],
+            opacity: [0.6, 1, 0.6],
+            scale: [1, 1.2, 1]
+          }}
+          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <motion.div
+          className="absolute bottom-3 left-20 w-1.5 h-1.5 bg-constantic-blue rounded-full opacity-70"
+          animate={{
+            y: [0, -6, 0],
+            opacity: [0.7, 1, 0.7],
+            scale: [1, 1.3, 1]
+          }}
+          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+        />
+      </motion.div>
+
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-[#1c1335] via-[#1c1335] to-[#00ffce] tech-pattern pt-48 md:pt-56">
+      <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-[#1c1335] via-[#1c1335] to-[#00ffce] tech-pattern pt-32 md:pt-40">
         <div className="absolute inset-0 bg-black/20"></div>
         
         {/* Floating Tech Elements */}
