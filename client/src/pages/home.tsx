@@ -312,11 +312,6 @@ export default function Home() {
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 1, delay: 0.3 }}
-            whileHover={{ 
-              scale: 1.02,
-              filter: "brightness(1.1)",
-              transition: { duration: 0.3 }
-            }}
           />
         </div>
         
