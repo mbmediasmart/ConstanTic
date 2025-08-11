@@ -31,7 +31,7 @@ import { CountdownTimer } from '@/components/countdown-timer';
 import { Lightbox } from '@/components/lightbox';
 import { ScrollReveal } from '@/components/scroll-reveal';
 import constanticLogoPath from '@assets/Constantic logo BLANC-01-02[1]_1754902337600.png';
-import bannerImagePath from '@assets/banner-constantic_1754902412665.png';
+import bannerImagePath from '@assets/paniel_1754901657708.png';
 
 // Animated Counter Component
 const AnimatedCounter = ({ value, suffix = "", duration = 2 }: {
