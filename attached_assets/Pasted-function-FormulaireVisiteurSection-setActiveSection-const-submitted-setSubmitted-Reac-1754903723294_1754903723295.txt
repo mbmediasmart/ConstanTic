@@ -1,0 +1,224 @@
+function FormulaireVisiteurSection({ setActiveSection }) {
+  const [submitted, setSubmitted] = React.useState(false);
+  const [sending, setSending] = React.useState(false);
+  const [sourceError, setSourceError] = React.useState("");
+
+  // Fonction pour gérer la soumission du formulaire
+  async function handleSubmit(e) {
+    e.preventDefault();
+    const form = e.currentTarget;
+
+    // Validation du formulaire
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    // Récupérer toutes les sources sélectionnées
+    const fd = new FormData(form);
+    const sources = fd.getAll("sources");
+
+    if (sources.length === 0) {
+      setSourceError("Veuillez sélectionner au moins une source.");
+      const first = form.querySelector('input[name="sources"]');
+      if (first) first.focus();
+      return;
+    }
+    setSourceError("");
+
+    const payload = {
+      formType: "visiteur",
+      nomprenom: fd.get("nomprenom"),
+      email: fd.get("email"),
+      telephone: fd.get("telephone"),
+      poste: fd.get("poste"),
+      entreprise: fd.get("entreprise"),
+      ville: fd.get("ville"),
+      programme: fd.get("programme"), // 'oui' | 'non'
+      sources, // array
+    };
+
+    try {
+      setSending(true);
+      const res = await fetch(SHEETS_WEBAPP_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      // Vérification de la réponse du serveur
+      if (!res.ok) {
+        throw new Error(`Erreur HTTP: ${res.status} - ${res.statusText}`);
+      }
+
+      const json = await res.json();
+
+      if (!json.ok) {
+        throw new Error(json.error || "Erreur inconnue");
+      }
+
+      // Affichage du message de confirmation
+      setSubmitted(true);
+      setTimeout(() => setActiveSection("accueil"), 3000);
+    } catch (err) {
+      // Afficher l'erreur dans la console pour le débogage et afficher un message à l'utilisateur
+      console.error('Erreur réseau ou serveur:', err);
+      alert("Erreur lors de l’envoi: " + err.message);
+    } finally {
+      setSending(false);
+    }
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-[#1c1335] via-[#1c1335] to-[#00ffce] py-20 px-6">
+      <div className="max-w-3xl mx-auto">
+        <h2 className="text-5xl font-bold text-white mb-6 text-center">Formulaire Visiteur</h2>
+        <p className="text-white/80 text-center mb-8">
+          Merci de remplir ce formulaire pour votre inscription. (*) champs obligatoires.
+        </p>
+
+        {/* Affichage du message de confirmation après envoi */}
+        {submitted && (
+          <div className="mb-6 rounded-lg border border-white/20 bg-white/10 p-4 text-white">
+            ✅ Merci ! Votre inscription a été envoyée.
+          </div>
+        )}
+
+        {/* Formulaire d'inscription */}
+        
+        <form onSubmit={handleSubmit} className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 space-y-5" noValidate>
+          <div>
+            <label className="block text-white mb-2">Nom et prénom *</label>
+            <input name="nomprenom" type="text" required className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-[#00ffce]" placeholder="Ex: Karim Bensalem" />
+          </div>
+          <div>
+            <label className="block text-white mb-2">Email *</label>
+            <input name="email" type="email" required className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-[#00ffce]" placeholder="exemple@domaine.com" />
+          </div>
+          <div>
+            <label className="block text-white mb-2">Numéro de téléphone *</label>
+            <input name="telephone" type="tel" required className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-[#00ffce]" placeholder="Ex: +213 560 00 00 00" />
+          </div>
+          <div>
+            <label className="block text-white mb-2">Fonction / Poste *</label>
+            <input name="poste" type="text" required className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-[#00ffce]" placeholder="Ex: Directeur Marketing" />
+          </div>
+          <div>
+            <label className="block text-white mb-2">Entreprise / Organisation *</label>
+            <input name="entreprise" type="text" required className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-[#00ffce]" placeholder="Ex: TechPlus" />
+          </div>
+          <div>
+  <label className="block text-white mb-2">Wilaya *</label>
+  <select
+    name="ville"
+    required
+    className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-[#000000]"
+  >
+   <div     className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-black placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-[#00ffff]"> 
+  <option value="" className=" text-black">-- Wilaya --</option>
+    <option value="Adrar" className=" text-black">01 - Adrar</option>
+    <option value="Chlef"className=" text-black">02 - Chlef</option>
+    <option value="Laghouat"className=" text-black">03 - Laghouat</option>
+    <option value="Oum El Bouaghi">04 - Oum El Bouaghi</option>
+    <option value="Batna">05 - Batna</option>
+    <option value="Béjaïa">06 - Béjaïa</option>
+    <option value="Biskra">07 - Biskra</option>
+    <option value="Béchar">08 - Béchar</option>
+    <option value="Blida">09 - Blida</option>
+    <option value="Bouira">10 - Bouira</option>
+    <option value="Tamanrasset">11 - Tamanrasset</option>
+    <option value="Tébessa">12 - Tébessa</option>
+    <option value="Tlemcen">13 - Tlemcen</option>
+    <option value="Tiaret">14 - Tiaret</option>
+    <option value="Tizi Ouzou">15 - Tizi Ouzou</option>
+    <option value="Alger">16 - Alger</option>
+    <option value="Djelfa">17 - Djelfa</option>
+    <option value="Jijel">18 - Jijel</option>
+    <option value="Sétif">19 - Sétif</option>
+    <option value="Saïda">20 - Saïda</option>
+    <option value="Skikda">21 - Skikda</option>
+    <option value="Sidi Bel Abbès">22 - Sidi Bel Abbès</option>
+    <option value="Annaba">23 - Annaba</option>
+    <option value="Guelma">24 - Guelma</option>
+    <option value="Constantine">25 - Constantine</option>
+    <option value="Médéa">26 - Médéa</option>
+    <option value="Mostaganem">27 - Mostaganem</option>
+    <option value="M'Sila">28 - M'Sila</option>
+    <option value="Mascara">29 - Mascara</option>
+    <option value="Ouargla">30 - Ouargla</option>
+    <option value="Oran">31 - Oran</option>
+    <option value="El Bayadh">32 - El Bayadh</option>
+    <option value="Illizi">33 - Illizi</option>
+    <option value="Bordj Bou Arréridj">34 - Bordj Bou Arréridj</option>
+    <option value="Boumerdès">35 - Boumerdès</option>
+    <option value="El Tarf">36 - El Tarf</option>
+    <option value="Tindouf">37 - Tindouf</option>
+    <option value="Tissemsilt">38 - Tissemsilt</option>
+    <option value="El Oued">39 - El Oued</option>
+    <option value="Khenchela">40 - Khenchela</option>
+    <option value="Souk Ahras">41 - Souk Ahras</option>
+    <option value="Tipaza">42 - Tipaza</option>
+    <option value="Mila">43 - Mila</option>
+    <option value="Aïn Defla">44 - Aïn Defla</option>
+    <option value="Naâma">45 - Naâma</option>
+    <option value="Aïn Témouchent">46 - Aïn Témouchent</option>
+    <option value="Ghardaïa">47 - Ghardaïa</option>
+    <option value="Relizane">48 - Relizane</option>
+    <option value="El M'Ghair">49 - El M'Ghair</option>
+    <option value="El Menia">50 - El Menia</option>
+    <option value="Ouled Djellal">51 - Ouled Djellal</option>
+    <option value="Bordj Baji Mokhtar">52 - Bordj Baji Mokhtar</option>
+    <option value="Béni Abbès">53 - Béni Abbès</option>
+    <option value="Timimoun">54 - Timimoun</option>
+    <option value="Touggourt">55 - Touggourt</option>
+    <option value="Djanet">56 - Djanet</option>
+    <option value="In Salah">57 - In Salah</option>
+    <option value="In Guezzam">58 - In Guezzam</option>
+    </div>
+  </select>
+</div>
+
+          <div>
+            <label className="block text-white mb-2">Souhaitez-vous recevoir le programme complet par mail ? *</label>
+            <div className="flex gap-6">
+              <label className="inline-flex items-center gap-2 text-white">
+                <input type="radio" name="programme" value="oui" required className="accent-[#00ffce]" /> Oui
+              </label>
+              <label className="inline-flex items-center gap-2 text-white">
+                <input type="radio" name="programme" value="non" required className="accent-[#00ffce]" /> Non
+              </label>
+            </div>
+          </div>
+          <div>
+            <label className="block text-white mb-2">Comment avez-vous entendu parler de l’événement ? * (choix multiples)</label>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-white">
+              {[
+                { label: "Réseaux sociaux", value: "reseaux" },
+                { label: "Recommandation", value: "recommandation" },
+                { label: "Email", value: "email" },
+                { label: "Radio", value: "radio" },
+                { label: "Presse", value: "presse" },
+                { label: "Autre", value: "autre" },
+              ].map((opt) => (
+                <label key={opt.value} className="inline-flex items-center gap-2">
+                  <input type="checkbox" name="sources" value={opt.value} className="accent-[#00ffce]" onChange={() => setSourceError("")} />
+                  {opt.label}
+                </label>
+              ))}
+            </div>
+            {sourceError && <p className="mt-2 text-sm text-red-300">{sourceError}</p>}
+          </div>
+
+          <div className="flex items-center justify-between gap-4 pt-2">
+            <button type="button" onClick={() => setActiveSection("accueil")} className="px-5 py-3 rounded-lg border border-white/20 text-white hover:bg-white/10">
+              Annuler
+            </button>
+            <button type="submit" disabled={sending} className="px-6 py-3 rounded-lg bg-gradient-to-r from-[#00ffce] to-[#1c1335] text-white font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300 disabled:opacity-60">
+              {sending ? "Envoi..." : "Envoyer"}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
