@@ -307,7 +307,7 @@ export default function Home() {
           <motion.img
             src={bannerImagePath}
             alt="ConstanTIC 2025 Banner"
-            className="w-full h-16 md:h-32 object-cover rounded-lg shadow-lg"
+            className="w-full h-auto object-contain rounded-lg shadow-lg max-h-48 md:max-h-64"
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 1, delay: 0.3 }}
