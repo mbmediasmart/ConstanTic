@@ -790,22 +790,193 @@ export default function Home() {
             </ScrollReveal>
           </div>
           
-          {/* Exhibitor Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6 mb-20">
-            {exhibitors.map((exhibitor, index) => (
-              <ScrollReveal key={index} delay={index * 50}>
-                <div className="group">
-                  <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-xl p-6 hover:bg-white/10 transition-all duration-300 hover:scale-105">
-                    <div className="h-20 flex items-center justify-center">
-                      <div className={`w-16 h-16 bg-${exhibitor.gradient} rounded-lg flex items-center justify-center`}>
-                        <exhibitor.icon className="text-white text-xl" />
-                      </div>
-                    </div>
-                    <h3 className="text-center text-sm font-semibold mt-3">{exhibitor.name}</h3>
+          {/* Moving Logo Bar */}
+          <div className="relative overflow-hidden mb-20">
+            <motion.div 
+              className="flex space-x-12 items-center"
+              animate={{
+                x: [0, -1200],
+              }}
+              transition={{
+                duration: 30,
+                repeat: Infinity,
+                ease: "linear"
+              }}
+            >
+              {/* First set of logos */}
+              <div className="flex space-x-12 items-center min-w-max">
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/ayrade.png" alt="Ayrade" className="h-16 w-auto object-contain" />
                   </div>
+                  <span className="text-white font-semibold text-lg">AYRADE</span>
                 </div>
-              </ScrollReveal>
-            ))}
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/gaan.png" alt="GAAN" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">GAAN</span>
+                </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/cbs.png" alt="CBS" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">CBS</span>
+                </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/algiers-stock-exchange.png" alt="Algiers Stock Exchange" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">Bourse d'Alger</span>
+                </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/it-expert-computer.png" alt="IT Expert Computer" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">IT Expert Computer</span>
+                </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/ubic-algerie.png" alt="UBIC Algérie" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">UBIC Algérie</span>
+                </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/insag-business-school.png" alt="INSAG Business School" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">INSAG Business School</span>
+                </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/dinamic.png" alt="Dinamic" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">Dinamic</span>
+                </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/dzhoster.png" alt="DZHoster" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">DZHoster</span>
+                </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/hsr-it-services.png" alt="HSR IT Services" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">HSR IT Services</span>
+                </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/bna.png" alt="BNA" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">Banque Nationale d'Algérie</span>
+                </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/snl.png" alt="SNL" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">Société Nationale de Leasing</span>
+                </div>
+              </div>
+              
+              {/* Duplicate set for seamless loop */}
+              <div className="flex space-x-12 items-center min-w-max">
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/ayrade.png" alt="Ayrade" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">AYRADE</span>
+                </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/gaan.png" alt="GAAN" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">GAAN</span>
+                </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/cbs.png" alt="CBS" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">CBS</span>
+                </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/algiers-stock-exchange.png" alt="Algiers Stock Exchange" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">Bourse d'Alger</span>
+                </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/it-expert-computer.png" alt="IT Expert Computer" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">IT Expert Computer</span>
+                </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/ubic-algerie.png" alt="UBIC Algérie" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">UBIC Algérie</span>
+                </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/insag-business-school.png" alt="INSAG Business School" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">INSAG Business School</span>
+                </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/dinamic.png" alt="Dinamic" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">Dinamic</span>
+                </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/dzhoster.png" alt="DZHoster" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">DZHoster</span>
+                </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/hsr-it-services.png" alt="HSR IT Services" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">HSR IT Services</span>
+                </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/bna.png" alt="BNA" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">Banque Nationale d'Algérie</span>
+                </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/snl.png" alt="SNL" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">Société Nationale de Leasing</span>
+                </div>
+              </div>
+            </motion.div>
           </div>
           
           {/* Why Exhibit Section */}
