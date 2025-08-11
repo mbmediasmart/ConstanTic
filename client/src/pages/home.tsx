@@ -1216,7 +1216,7 @@ export default function Home() {
       {/* Footer */}
       <footer id="contact" className="py-20 bg-gradient-to-br from-[#1c1335] via-[#2a1f47] to-[#00ffce]/25">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
             {/* Brand */}
             <div className="lg:col-span-2">
               <div className="flex items-center space-x-3 mb-6">
@@ -1280,6 +1280,27 @@ export default function Home() {
                   <div>
                     <div className="font-semibold">Téléphone</div>
                     <div className="text-gray-300 text-sm">+213 560 25 06 12</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            {/* Press Contact */}
+            <div>
+              <h3 className="text-xl font-semibold mb-6">Contact Presse</h3>
+              <div className="space-y-4">
+                <div className="flex items-start space-x-3">
+                  <Mail className="text-constantic-teal mt-1" />
+                  <div>
+                    <div className="font-semibold">Email Presse</div>
+                    <div className="text-gray-300 text-sm">presse@constantic2025.dz</div>
+                  </div>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <Phone className="text-constantic-blue mt-1" />
+                  <div>
+                    <div className="font-semibold">Téléphone Presse</div>
+                    <div className="text-gray-300 text-sm">+213 555 44 93 12</div>
                   </div>
                 </div>
               </div>
