@@ -180,19 +180,19 @@ export default function Home() {
             
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center space-x-6 lg:space-x-8">
-              <button onClick={() => scrollToSection('about')} className="hover:text-constantic-teal transition-colors duration-300">À propos</button>
-              <button onClick={() => scrollToSection('exposants')} className="hover:text-constantic-teal transition-colors duration-300">Exposants</button>
-              <button onClick={() => scrollToSection('conferences')} className="hover:text-constantic-teal transition-colors duration-300">Conférences</button>
-              <button onClick={() => scrollToSection('galerie')} className="hover:text-constantic-teal transition-colors duration-300">Galerie</button>
-              <button onClick={() => scrollToSection('contact')} className="hover:text-constantic-teal transition-colors duration-300">Contact</button>
+              <button onClick={() => scrollToSection('about')} className="hover:text-[#00ffce] transition-colors duration-300">À propos</button>
+              <button onClick={() => scrollToSection('exposants')} className="hover:text-[#00ffce] transition-colors duration-300">Exposants</button>
+              <button onClick={() => scrollToSection('conferences')} className="hover:text-[#00ffce] transition-colors duration-300">Conférences</button>
+              <button onClick={() => scrollToSection('galerie')} className="hover:text-[#00ffce] transition-colors duration-300">Galerie</button>
+              <button onClick={() => scrollToSection('contact')} className="hover:text-[#00ffce] transition-colors duration-300">Contact</button>
             </div>
             
             {/* Registration Buttons for Desktop */}
             <div className="hidden lg:flex items-center space-x-3">
-              <a href="/register-visitor" className="px-4 py-2 bg-gradient-to-r from-constantic-teal to-constantic-blue text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all duration-300">
+              <a href="/register-visitor" className="px-4 py-2 bg-gradient-to-r from-[#00ffce] to-[#1c1335] text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all duration-300">
                 S'inscrire visiteur
               </a>
-              <a href="/register-exhibitor" className="px-4 py-2 bg-gradient-to-r from-constantic-violet to-constantic-pink text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all duration-300">
+              <a href="/register-exhibitor" className="px-4 py-2 bg-gradient-to-r from-[#1c1335] to-[#00ffce] text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all duration-300">
                 S'inscrire exposant
               </a>
             </div>
