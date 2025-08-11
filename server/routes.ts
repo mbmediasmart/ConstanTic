@@ -12,7 +12,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Route for downloading the ConstanTIC 2025 synthesis document
   app.get('/api/download/dossier-synthese', (req, res) => {
-    const filePath = path.join(__dirname, '..', 'attached_assets', 'Dossier-Synthese-ConstanTIC-2025_1754912367615.pdf');
+    const filePath = path.join(process.cwd(), 'attached_assets', 'Dossier-Synthese-ConstanTIC-2025_1754912694358.pdf');
     
     res.setHeader('Content-Disposition', 'attachment; filename="Dossier-Synthese-ConstanTIC-2025.pdf"');
     res.setHeader('Content-Type', 'application/pdf');
