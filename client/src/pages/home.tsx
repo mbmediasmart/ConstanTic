@@ -283,7 +283,6 @@ export default function Home() {
           </motion.div>
         )}
       </nav>
-
       {/* Top Banner - Positioned under navbar */}
       <motion.div 
         className="w-full bg-gradient-to-r from-[#1c1335] to-[#2a1f47] border-b border-white/10 relative overflow-hidden mt-16 md:mt-20"
@@ -308,7 +307,7 @@ export default function Home() {
           <motion.img
             src={bannerImagePath}
             alt="ConstanTIC 2025 Banner"
-            className="w-full h-16 md:h-32 object-cover rounded-lg shadow-lg"
+            className="w-full h-16 md:h-32 object-cover rounded-lg shadow-lg pt-[3px] pb-[3px]"
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 1, delay: 0.3 }}
@@ -343,7 +342,6 @@ export default function Home() {
           transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 1 }}
         />
       </motion.div>
-
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-[#1c1335] via-[#1c1335] to-[#00ffce] tech-pattern pt-32 md:pt-40">
         <div className="absolute inset-0 bg-black/20"></div>
@@ -504,7 +502,7 @@ export default function Home() {
             >
               <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-md rounded-full px-6 py-3">
                 <CalendarDays className="text-constantic-teal" />
-                <span className="text-lg font-semibold">02-04 Novembre 2025</span>
+                <span className="text-lg font-semibold">04-06 Novembre 2025</span>
               </div>
             </motion.div>
             
@@ -551,7 +549,6 @@ export default function Home() {
           <ChevronDown className="text-2xl text-constantic-teal" />
         </motion.div>
       </section>
-
       {/* Banner Section */}
       <section className="py-16 bg-gradient-to-br from-[#1c1335] via-[#1c1335] to-[#00ffce]">
         <div className="container mx-auto px-4">
@@ -619,7 +616,7 @@ export default function Home() {
                     <div className="text-gray-300">Troisième édition de l'événement tech majeur d'Algérie</div>
                   </div>
                   <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-xl p-6 hover:bg-white/10 transition-all duration-300">
-                    <div className="text-2xl font-bold text-constantic-blue mb-2">02-04 NOV 2025</div>
+                    <div className="text-2xl font-bold text-constantic-blue mb-2">04-06 NOV 2025</div>
                     <div className="text-gray-300">Trois jours d'innovation et de découvertes technologiques</div>
                   </div>
                   <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-xl p-6 hover:bg-white/10 transition-all duration-300">
@@ -632,7 +629,6 @@ export default function Home() {
           </ScrollReveal>
         </div>
       </section>
-
       {/* About Section */}
       <section id="about" className="py-20 bg-gradient-to-br from-[#1c1335] via-[#2a1f47] to-[#00ffce]/20">
         <div className="container mx-auto px-4">
@@ -789,7 +785,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Exposants Section */}
       <section id="exposants" className="py-20 bg-gradient-to-br from-[#2a1f47] via-[#1c1335] to-[#00ffce]/30">
         <div className="container mx-auto px-4">
@@ -839,7 +834,6 @@ export default function Home() {
           </ScrollReveal>
         </div>
       </section>
-
       {/* Conferences Section */}
       <section id="conferences" className="py-20 bg-gradient-to-br from-[#00ffce]/10 via-[#1c1335] to-[#2a1f47]">
         <div className="container mx-auto px-4">
@@ -954,7 +948,6 @@ export default function Home() {
           </ScrollReveal>
         </div>
       </section>
-
       {/* Gallery Section */}
       <section id="galerie" className="py-20 bg-gradient-to-br from-[#2a1f47] via-[#00ffce]/20 to-[#1c1335]">
         <div className="container mx-auto px-4">
@@ -972,7 +965,6 @@ export default function Home() {
           </ScrollReveal>
         </div>
       </section>
-
       {/* Documents Section */}
       <section className="py-20 bg-gradient-to-br from-[#00ffce]/15 via-[#1c1335] to-[#2a1f47]">
         <div className="container mx-auto px-4">
@@ -1175,7 +1167,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Footer */}
       <footer id="contact" className="py-20 bg-gradient-to-br from-[#1c1335] via-[#2a1f47] to-[#00ffce]/25">
         <div className="container mx-auto px-4">
