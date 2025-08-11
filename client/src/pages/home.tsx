@@ -165,7 +165,7 @@ export default function Home() {
               <motion.img
                 src={constanticLogoPath}
                 alt="ConstanTIC Logo"
-                className="w-28 h-10 md:w-32 md:h-12 object-contain"
+                className="w-40 h-14 md:w-48 md:h-18 object-contain"
                 animate={{
                   filter: ["brightness(1)", "brightness(1.2)", "brightness(1)"],
                   y: [0, -2, 0],
