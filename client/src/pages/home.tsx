@@ -190,10 +190,10 @@ export default function Home() {
             {/* Registration Buttons for Desktop */}
             <div className="hidden lg:flex items-center space-x-3">
               <a href="/register-visitor" className="px-4 py-2 bg-gradient-to-r from-[#00ffce] to-[#1c1335] text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all duration-300">
-                S'inscrire visiteur
+                Visiteur
               </a>
               <a href="/register-exhibitor" className="px-4 py-2 bg-gradient-to-r from-[#1c1335] to-[#00ffce] text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all duration-300">
-                S'inscrire exposant
+                Exposant
               </a>
             </div>
             
@@ -271,13 +271,13 @@ export default function Home() {
                 href="/register-visitor" 
                 className="px-4 py-2 bg-gradient-to-r from-[#00ffce] to-[#1c1335] text-white rounded-lg font-medium text-center hover:shadow-lg transition-all duration-300"
               >
-                S'inscrire visiteur
+                visiteur
               </a>
               <a 
                 href="/register-exhibitor" 
                 className="px-4 py-2 bg-gradient-to-r from-[#1c1335] to-[#00ffce] text-white rounded-lg font-medium text-center hover:shadow-lg transition-all duration-300"
               >
-                S'inscrire exposant
+                Exposant
               </a>
             </div>
           </motion.div>
@@ -643,14 +643,12 @@ export default function Home() {
             >
               <Link href="/register-exhibitor">
                 <Button className="group bg-gradient-to-r from-constantic-teal to-constantic-blue hover:from-constantic-blue hover:to-constantic-violet px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 hover-glow">
-                  <Building className="mr-2 group-hover:rotate-12 transition-transform" />
-                  S'inscrire comme exposant
+                  <Building className="mr-2 group-hover:rotate-12 transition-transform" />Exposant
                 </Button>
               </Link>
               <Link href="/register-visitor">
                 <Button variant="outline" className="group border-2 border-constantic-teal hover:bg-constantic-teal px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 hover-glow">
-                  <Users className="mr-2 group-hover:rotate-12 transition-transform" />
-                  S'inscrire comme visiteur
+                  <Users className="mr-2 group-hover:rotate-12 transition-transform" /> Visiteur
                 </Button>
               </Link>
             </motion.div>
@@ -730,7 +728,7 @@ export default function Home() {
                     <div className="text-gray-300">Trois jours d'innovation et de découvertes technologiques</div>
                   </div>
                   <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-xl p-6 hover:bg-white/10 transition-all duration-300">
-                    <div className="text-2xl font-bold text-constantic-violet mb-2">MARRIOTT HOTEL</div>
+                    <div className="text-2xl font-bold text-constantic-violet text-[#00cc99] mb-2">MARRIOTT HOTEL</div>
                     <div className="text-gray-300">Constantine - Lieu prestigieux au cœur de la ville</div>
                   </div>
                 </div>
@@ -2011,9 +2009,11 @@ export default function Home() {
             {/* Brand */}
             <div className="lg:col-span-2">
               <div className="flex items-center space-x-3 mb-6">
-                <div className="w-12 h-12 bg-gradient-to-r from-constantic-teal to-constantic-blue rounded-lg flex items-center justify-center">
-                  <Microchip className="text-xl text-white" />
-                </div>
+                <img 
+                  src={constanticLogoPath} 
+                  alt="ConstanTIC Logo" 
+                  className="w-12 h-12 object-contain"
+                />
                 <span className="text-2xl font-bold">ConstanTIC</span>
               </div>
               <p className="text-gray-300 mb-6 max-w-md">
@@ -2067,7 +2067,8 @@ export default function Home() {
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <Phone className="text-constantic-violet mt-1" />
+                  <Phone className="text-[#00cc99] mt-1" />
+
                   <div>
                     <div className="font-semibold">Téléphone</div>
                     <div className="text-gray-300 text-sm">+213 560 25 06 12</div>
