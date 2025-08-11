@@ -536,16 +536,6 @@ export default function Home() {
                   S'inscrire comme visiteur
                 </Button>
               </Link>
-              <a 
-                href="/api/download/dossier-synthese" 
-                download="Dossier-Synthese-ConstanTIC-2025.pdf"
-                className="inline-block"
-              >
-                <Button variant="outline" className="group border-2 border-constantic-violet hover:bg-constantic-violet px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 hover-glow">
-                  <Download className="mr-2 group-hover:rotate-12 transition-transform" />
-                  Télécharger le dossier
-                </Button>
-              </a>
             </motion.div>
           </div>
         </div>
@@ -1126,30 +1116,59 @@ export default function Home() {
                         whileTap={{ scale: 0.95 }}
                         transition={{ type: "spring", stiffness: 300, damping: 20 }}
                       >
-                        <Button 
-                          className={`bg-gradient-to-r ${
-                            index === 0 ? 'from-emerald-400 to-cyan-400 hover:from-emerald-500 hover:to-cyan-500' :
-                            index === 1 ? 'from-purple-400 to-pink-400 hover:from-purple-500 hover:to-pink-500' :
-                            'from-blue-400 to-indigo-400 hover:from-blue-500 hover:to-indigo-500'
-                          } px-6 py-3 rounded-full font-semibold transition-all duration-300 mx-auto shadow-lg hover:shadow-xl group/btn`}
-                        >
-                          <motion.div
-                            className="mr-2"
-                            animate={{ 
-                              y: [0, -2, 0],
-                            }}
-                            transition={{ 
-                              duration: 2,
-                              repeat: Infinity,
-                              ease: "easeInOut"
-                            }}
+                        {index === 0 ? (
+                          <a 
+                            href="/api/download/dossier-synthese" 
+                            download="Dossier-Synthese-ConstanTIC-2025.pdf"
+                            className="inline-block"
                           >
-                            <Download className="group-hover/btn:rotate-12 transition-transform duration-300" />
-                          </motion.div>
-                          <span className="group-hover/btn:tracking-wide transition-all duration-300">
-                            Télécharger
-                          </span>
-                        </Button>
+                            <Button 
+                              className={`bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-500 hover:to-cyan-500 px-6 py-3 rounded-full font-semibold transition-all duration-300 mx-auto shadow-lg hover:shadow-xl group/btn`}
+                            >
+                              <motion.div
+                                className="mr-2"
+                                animate={{ 
+                                  y: [0, -2, 0],
+                                }}
+                                transition={{ 
+                                  duration: 2,
+                                  repeat: Infinity,
+                                  ease: "easeInOut"
+                                }}
+                              >
+                                <Download className="group-hover/btn:rotate-12 transition-transform duration-300" />
+                              </motion.div>
+                              <span className="group-hover/btn:tracking-wide transition-all duration-300">
+                                Télécharger
+                              </span>
+                            </Button>
+                          </a>
+                        ) : (
+                          <Button 
+                            className={`bg-gradient-to-r ${
+                              index === 1 ? 'from-purple-400 to-pink-400 hover:from-purple-500 hover:to-pink-500' :
+                              'from-blue-400 to-indigo-400 hover:from-blue-500 hover:to-indigo-500'
+                            } px-6 py-3 rounded-full font-semibold transition-all duration-300 mx-auto shadow-lg hover:shadow-xl group/btn opacity-50 cursor-not-allowed`}
+                            disabled
+                          >
+                            <motion.div
+                              className="mr-2"
+                              animate={{ 
+                                y: [0, -2, 0],
+                              }}
+                              transition={{ 
+                                duration: 2,
+                                repeat: Infinity,
+                                ease: "easeInOut"
+                              }}
+                            >
+                              <Download className="group-hover/btn:rotate-12 transition-transform duration-300" />
+                            </motion.div>
+                            <span className="group-hover/btn:tracking-wide transition-all duration-300">
+                              Bientôt disponible
+                            </span>
+                          </Button>
+                        )}
                       </motion.div>
                     </div>
                     
