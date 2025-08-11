@@ -1,0 +1,603 @@
+import { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
+import { 
+  Microchip, 
+  Users, 
+  Building, 
+  CalendarDays, 
+  Eye, 
+  Handshake, 
+  Briefcase, 
+  Camera,
+  Laptop,
+  Smartphone,
+  Cloud,
+  Bot,
+  Shield,
+  Database,
+  FileText,
+  Newspaper,
+  Settings,
+  Download,
+  MapPin,
+  Mail,
+  Phone,
+  ChevronDown
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { CountdownTimer } from '@/components/countdown-timer';
+import { Lightbox } from '@/components/lightbox';
+import { ScrollReveal } from '@/components/scroll-reveal';
+import constanticLogoPath from '@assets/Constantic logo BLANC-01-02[1]_1754901677432.png';
+
+export default function Home() {
+  const [navbarBg, setNavbarBg] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setNavbarBg(window.scrollY > 100);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const stats = [
+    { icon: Users, count: "4000+", label: "Participants", gradient: "gradient-teal-blue" },
+    { icon: Building, count: "50+", label: "Exposants", gradient: "gradient-purple-pink" },
+    { icon: CalendarDays, count: "3", label: "Jours d'innovation", gradient: "gradient-blue-violet" }
+  ];
+
+  const exhibitors = [
+    { icon: Laptop, name: "TechCorp", gradient: "gradient-teal-blue" },
+    { icon: Smartphone, name: "InnovateTech", gradient: "gradient-purple-pink" },
+    { icon: Cloud, name: "CloudSoft", gradient: "gradient-blue-violet" },
+    { icon: Bot, name: "AI Solutions", gradient: "gradient-pink-teal" },
+    { icon: Shield, name: "CyberSec", gradient: "gradient-teal-violet" },
+    { icon: Database, name: "DataDriven", gradient: "gradient-blue-pink" }
+  ];
+
+  const benefits = [
+    { icon: Eye, title: "Visibilité", description: "Augmentez votre visibilité auprès de 4000+ visiteurs", gradient: "gradient-teal-blue" },
+    { icon: Handshake, title: "Networking", description: "Créez des connexions précieuses avec les leaders du secteur", gradient: "gradient-purple-pink" },
+    { icon: Briefcase, title: "Opportunités B2B", description: "Développez votre portefeuille client et partenaires", gradient: "gradient-blue-violet" },
+    { icon: Camera, title: "Couverture Média", description: "Bénéficiez d'une couverture médiatique complète", gradient: "gradient-pink-teal" }
+  ];
+
+  const galleryImages = [
+    {
+      src: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+      alt: "Tech exhibition hall",
+      title: "Exposition 2024"
+    },
+    {
+      src: "https://images.unsplash.com/photo-1556761175-b413da4baf72?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+      alt: "Business networking event",
+      title: "Networking Session"
+    },
+    {
+      src: "https://images.unsplash.com/photo-1591115765373-5207764f72e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+      alt: "Conference presentation",
+      title: "Keynote 2024"
+    },
+    {
+      src: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+      alt: "Innovation showcase",
+      title: "Innovation Lab"
+    },
+    {
+      src: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+      alt: "Award ceremony",
+      title: "Cérémonie de Prix"
+    },
+    {
+      src: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+      alt: "Panel discussion",
+      title: "Table Ronde"
+    }
+  ];
+
+  const documents = [
+    { icon: FileText, title: "Dossier synthèse", description: "Vue d'ensemble complète de l'événement ConstanTIC 2025", gradient: "gradient-teal-blue" },
+    { icon: Newspaper, title: "Dossier de presse", description: "Informations médiatiques et ressources de communication", gradient: "gradient-purple-pink" },
+    { icon: Settings, title: "Dossier technique", description: "Spécifications techniques et guide d'installation", gradient: "gradient-blue-violet" }
+  ];
+
+  const scrollToSection = (sectionId: string) => {
+    const section = document.getElementById(sectionId);
+    if (section) {
+      section.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-constantic-purple text-white overflow-x-hidden">
+      {/* Navigation */}
+      <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${navbarBg ? 'glass-effect border-b border-white/10' : ''}`}>
+        <div className="container mx-auto px-4 py-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-3">
+              <div className="w-12 h-12 bg-gradient-to-r from-constantic-teal to-constantic-blue rounded-lg flex items-center justify-center">
+                <Microchip className="text-xl text-white" />
+              </div>
+              <span className="text-xl font-bold">ConstanTIC</span>
+            </div>
+            
+            <div className="hidden md:flex items-center space-x-8">
+              <button onClick={() => scrollToSection('about')} className="hover:text-constantic-teal transition-colors">À propos</button>
+              <button onClick={() => scrollToSection('exposants')} className="hover:text-constantic-teal transition-colors">Exposants</button>
+              <button onClick={() => scrollToSection('conferences')} className="hover:text-constantic-teal transition-colors">Conférences</button>
+              <button onClick={() => scrollToSection('galerie')} className="hover:text-constantic-teal transition-colors">Galerie</button>
+              <button onClick={() => scrollToSection('contact')} className="hover:text-constantic-teal transition-colors">Contact</button>
+            </div>
+            
+            <button className="md:hidden">
+              <ChevronDown className="text-xl" />
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="relative min-h-screen flex items-center justify-center animated-bg tech-pattern">
+        <div className="absolute inset-0 bg-black/20"></div>
+        
+        {/* Floating Tech Elements */}
+        <div className="absolute inset-0 overflow-hidden">
+          <motion.div 
+            className="absolute top-20 left-10 w-20 h-20 border border-constantic-teal/30 rounded-full"
+            animate={{ y: [0, -10, 0] }}
+            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <motion.div 
+            className="absolute top-40 right-20 w-16 h-16 border border-constantic-violet/30 rounded-lg rotate-45"
+            animate={{ y: [0, -10, 0] }}
+            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+          />
+          <motion.div 
+            className="absolute bottom-40 left-20 w-12 h-12 border border-constantic-pink/30 rounded-full"
+            animate={{ y: [0, -10, 0] }}
+            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+          />
+          <motion.div 
+            className="absolute bottom-20 right-40 w-24 h-24 border border-constantic-blue/30 rounded-lg"
+            animate={{ y: [0, -10, 0] }}
+            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
+          />
+        </div>
+        
+        <div className="container mx-auto px-4 text-center relative z-10">
+          <div className="max-w-4xl mx-auto">
+            {/* Logo Animation */}
+            <motion.div 
+              className="mb-8"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+            >
+              <div className="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-r from-constantic-teal to-constantic-blue rounded-2xl mb-6 animate-glow">
+                <Microchip className="text-3xl text-white" />
+              </div>
+            </motion.div>
+            
+            {/* Main Title */}
+            <motion.h1 
+              className="text-5xl md:text-7xl font-bold mb-6"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+            >
+              <span className="gradient-text">ConstanTIC 2025</span>
+            </motion.h1>
+            
+            {/* Subtitle */}
+            <motion.p 
+              className="text-xl md:text-2xl text-gray-300 mb-8"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+            >
+              Salon du Digital & TIC – L'événement qui redéfinit l'avenir du numérique en Algérie
+            </motion.p>
+            
+            {/* Event Date */}
+            <motion.div 
+              className="mb-8"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.6 }}
+            >
+              <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-md rounded-full px-6 py-3">
+                <CalendarDays className="text-constantic-teal" />
+                <span className="text-lg font-semibold">12 Novembre 2025</span>
+              </div>
+            </motion.div>
+            
+            {/* Countdown Timer */}
+            <motion.div 
+              className="mb-12"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.8 }}
+            >
+              <p className="text-lg mb-4 text-constantic-teal font-semibold">الوقت المتبقي للحدث</p>
+              <CountdownTimer targetDate="November 12, 2025 09:00:00" />
+            </motion.div>
+            
+            {/* CTA Buttons */}
+            <motion.div 
+              className="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-6"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 1 }}
+            >
+              <Button className="group bg-gradient-to-r from-constantic-teal to-constantic-blue hover:from-constantic-blue hover:to-constantic-violet px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 hover-glow">
+                <Building className="mr-2 group-hover:rotate-12 transition-transform" />
+                S'inscrire comme exposant
+              </Button>
+              <Button variant="outline" className="group border-2 border-constantic-teal hover:bg-constantic-teal px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 hover-glow">
+                <Users className="mr-2 group-hover:rotate-12 transition-transform" />
+                S'inscrire comme visiteur
+              </Button>
+            </motion.div>
+          </div>
+        </div>
+        
+        {/* Scroll Indicator */}
+        <motion.div 
+          className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
+          animate={{ y: [0, 10, 0] }}
+          transition={{ duration: 2, repeat: Infinity }}
+        >
+          <ChevronDown className="text-2xl text-constantic-teal" />
+        </motion.div>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="py-20 bg-gradient-to-b from-constantic-purple to-constantic-slate">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <ScrollReveal>
+              <h2 className="text-4xl md:text-5xl font-bold mb-6">À propos</h2>
+              <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+                Bienvenue à ConstanTIC 2025 – L'événement technologique qui redéfinit l'avenir du numérique en Algérie.
+              </p>
+            </ScrollReveal>
+          </div>
+          
+          {/* Stats Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+            {stats.map((stat, index) => (
+              <ScrollReveal key={index} delay={index * 100}>
+                <div className="text-center group">
+                  <div className="bg-gradient-to-r from-white/5 to-white/10 backdrop-blur-md border border-white/10 rounded-2xl p-8 hover:scale-105 transition-all duration-300">
+                    <div className={`w-16 h-16 bg-${stat.gradient} rounded-full flex items-center justify-center mx-auto mb-6`}>
+                      <stat.icon className="text-2xl text-white" />
+                    </div>
+                    <div className={`text-4xl font-bold mb-2 bg-${stat.gradient} bg-clip-text text-transparent`}>
+                      {stat.count}
+                    </div>
+                    <div className="text-gray-300">{stat.label}</div>
+                  </div>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Exposants Section */}
+      <section id="exposants" className="py-20 bg-constantic-slate">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <ScrollReveal>
+              <h2 className="text-4xl md:text-5xl font-bold mb-6">Nos Exposants</h2>
+              <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+                Découvrez les entreprises innovantes qui façonnent l'avenir numérique de l'Algérie.
+              </p>
+            </ScrollReveal>
+          </div>
+          
+          {/* Exhibitor Grid */}
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6 mb-20">
+            {exhibitors.map((exhibitor, index) => (
+              <ScrollReveal key={index} delay={index * 50}>
+                <div className="group">
+                  <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-xl p-6 hover:bg-white/10 transition-all duration-300 hover:scale-105">
+                    <div className="h-20 flex items-center justify-center">
+                      <div className={`w-16 h-16 bg-${exhibitor.gradient} rounded-lg flex items-center justify-center`}>
+                        <exhibitor.icon className="text-white text-xl" />
+                      </div>
+                    </div>
+                    <h3 className="text-center text-sm font-semibold mt-3">{exhibitor.name}</h3>
+                  </div>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+          
+          {/* Why Exhibit Section */}
+          <ScrollReveal>
+            <div className="bg-gradient-to-r from-constantic-purple/50 to-constantic-slate/50 backdrop-blur-md border border-white/10 rounded-3xl p-8 md:p-12">
+              <h3 className="text-3xl font-bold text-center mb-12">Pourquoi exposer ?</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                {benefits.map((benefit, index) => (
+                  <div key={index} className="text-center">
+                    <div className={`w-16 h-16 bg-${benefit.gradient} rounded-full flex items-center justify-center mx-auto mb-4`}>
+                      <benefit.icon className="text-2xl text-white" />
+                    </div>
+                    <h4 className="font-semibold mb-2">{benefit.title}</h4>
+                    <p className="text-gray-300 text-sm">{benefit.description}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* Conferences Section */}
+      <section id="conferences" className="py-20 bg-gradient-to-b from-constantic-slate to-constantic-purple">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <ScrollReveal>
+              <h2 className="text-4xl md:text-5xl font-bold mb-6">Conférences</h2>
+              <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+                Découvrez le succès des éditions précédentes et préparez-vous pour ConstanTIC 2025.
+              </p>
+            </ScrollReveal>
+          </div>
+          
+          <ScrollReveal>
+            <Tabs defaultValue="2024" className="w-full">
+              <TabsList className="grid w-full max-w-md mx-auto grid-cols-2 bg-white/5 backdrop-blur-md border border-white/10 rounded-full mb-12">
+                <TabsTrigger value="2024" className="rounded-full data-[state=active]:bg-gradient-to-r data-[state=active]:from-constantic-teal data-[state=active]:to-constantic-blue">
+                  Conférence 2024
+                </TabsTrigger>
+                <TabsTrigger value="2023" className="rounded-full data-[state=active]:bg-gradient-to-r data-[state=active]:from-constantic-teal data-[state=active]:to-constantic-blue">
+                  Conférence 2023
+                </TabsTrigger>
+              </TabsList>
+              
+              <TabsContent value="2024">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                  <div>
+                    <img 
+                      src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
+                      alt="ConstanTIC 2024 Conference" 
+                      className="rounded-2xl shadow-2xl w-full h-auto"
+                    />
+                  </div>
+                  <div>
+                    <h3 className="text-3xl font-bold mb-6">ConstanTIC 2024</h3>
+                    <div className="space-y-6">
+                      <div className="flex items-center space-x-4">
+                        <div className="w-12 h-12 bg-gradient-to-r from-constantic-teal to-constantic-blue rounded-full flex items-center justify-center">
+                          <Users className="text-white" />
+                        </div>
+                        <div>
+                          <div className="text-2xl font-bold">3,500+</div>
+                          <div className="text-gray-300">Participants</div>
+                        </div>
+                      </div>
+                      <div className="flex items-center space-x-4">
+                        <div className="w-12 h-12 bg-gradient-to-r from-constantic-violet to-constantic-pink rounded-full flex items-center justify-center">
+                          <Microchip className="text-white" />
+                        </div>
+                        <div>
+                          <div className="text-2xl font-bold">25</div>
+                          <div className="text-gray-300">Conférences</div>
+                        </div>
+                      </div>
+                      <div className="flex items-center space-x-4">
+                        <div className="w-12 h-12 bg-gradient-to-r from-constantic-blue to-constantic-violet rounded-full flex items-center justify-center">
+                          <Camera className="text-white" />
+                        </div>
+                        <div>
+                          <div className="text-2xl font-bold">15</div>
+                          <div className="text-gray-300">Prix décernés</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </TabsContent>
+              
+              <TabsContent value="2023">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                  <div>
+                    <img 
+                      src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
+                      alt="ConstanTIC 2023 Conference" 
+                      className="rounded-2xl shadow-2xl w-full h-auto"
+                    />
+                  </div>
+                  <div>
+                    <h3 className="text-3xl font-bold mb-6">ConstanTIC 2023</h3>
+                    <div className="space-y-6">
+                      <div className="flex items-center space-x-4">
+                        <div className="w-12 h-12 bg-gradient-to-r from-constantic-teal to-constantic-blue rounded-full flex items-center justify-center">
+                          <Users className="text-white" />
+                        </div>
+                        <div>
+                          <div className="text-2xl font-bold">2,800+</div>
+                          <div className="text-gray-300">Participants</div>
+                        </div>
+                      </div>
+                      <div className="flex items-center space-x-4">
+                        <div className="w-12 h-12 bg-gradient-to-r from-constantic-violet to-constantic-pink rounded-full flex items-center justify-center">
+                          <Microchip className="text-white" />
+                        </div>
+                        <div>
+                          <div className="text-2xl font-bold">20</div>
+                          <div className="text-gray-300">Conférences</div>
+                        </div>
+                      </div>
+                      <div className="flex items-center space-x-4">
+                        <div className="w-12 h-12 bg-gradient-to-r from-constantic-blue to-constantic-violet rounded-full flex items-center justify-center">
+                          <Camera className="text-white" />
+                        </div>
+                        <div>
+                          <div className="text-2xl font-bold">12</div>
+                          <div className="text-gray-300">Prix décernés</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </TabsContent>
+            </Tabs>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* Gallery Section */}
+      <section id="galerie" className="py-20 bg-constantic-purple">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <ScrollReveal>
+              <h2 className="text-4xl md:text-5xl font-bold mb-6">Galerie</h2>
+              <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+                Revivez les moments forts des éditions précédentes de ConstanTIC.
+              </p>
+            </ScrollReveal>
+          </div>
+          
+          <ScrollReveal>
+            <Lightbox images={galleryImages} />
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* Documents Section */}
+      <section className="py-20 bg-gradient-to-b from-constantic-purple to-constantic-slate">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <ScrollReveal>
+              <h2 className="text-4xl md:text-5xl font-bold mb-6">Documents</h2>
+              <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+                Téléchargez nos documents officiels pour plus d'informations sur ConstanTIC 2025.
+              </p>
+            </ScrollReveal>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+            {documents.map((doc, index) => (
+              <ScrollReveal key={index} delay={index * 100}>
+                <div className="group cursor-pointer">
+                  <div className="bg-gradient-to-r from-white/5 to-white/10 backdrop-blur-md border border-white/10 rounded-2xl p-8 hover:scale-105 transition-all duration-300 hover-glow">
+                    <div className="text-center">
+                      <div className={`w-16 h-16 bg-${doc.gradient} rounded-full flex items-center justify-center mx-auto mb-6 group-hover:rotate-12 transition-transform`}>
+                        <doc.icon className="text-2xl text-white" />
+                      </div>
+                      <h3 className="text-xl font-semibold mb-4">{doc.title}</h3>
+                      <p className="text-gray-300 text-sm mb-6">{doc.description}</p>
+                      <Button className={`bg-${doc.gradient} hover:opacity-80 px-6 py-3 rounded-full font-semibold transition-all duration-300 mx-auto`}>
+                        <Download className="mr-2" />
+                        Télécharger
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer id="contact" className="py-20 bg-constantic-slate">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {/* Brand */}
+            <div className="lg:col-span-2">
+              <div className="flex items-center space-x-3 mb-6">
+                <div className="w-12 h-12 bg-gradient-to-r from-constantic-teal to-constantic-blue rounded-lg flex items-center justify-center">
+                  <Microchip className="text-xl text-white" />
+                </div>
+                <span className="text-2xl font-bold">ConstanTIC</span>
+              </div>
+              <p className="text-gray-300 mb-6 max-w-md">
+                L'événement technologique qui redéfinit l'avenir du numérique en Algérie. 
+                Rejoignez-nous pour ConstanTIC 2025.
+              </p>
+              <div className="flex space-x-4">
+                <Button size="icon" variant="ghost" className="w-10 h-10 bg-white/10 rounded-full hover:bg-constantic-teal">
+                  <span className="sr-only">Facebook</span>
+                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                  </svg>
+                </Button>
+                <Button size="icon" variant="ghost" className="w-10 h-10 bg-white/10 rounded-full hover:bg-constantic-blue">
+                  <span className="sr-only">LinkedIn</span>
+                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                  </svg>
+                </Button>
+                <Button size="icon" variant="ghost" className="w-10 h-10 bg-white/10 rounded-full hover:bg-constantic-violet">
+                  <span className="sr-only">Instagram</span>
+                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 6.62 5.367 11.987 11.988 11.987 6.62 0 11.987-5.367 11.987-11.987C24.014 5.367 18.637.001 12.017.001zM8.449 16.988c-1.297 0-2.448-.611-3.132-1.551-.684-.94-.684-2.08 0-3.02.684-.94 1.835-1.551 3.132-1.551s2.448.611 3.132 1.551c.684.94.684 2.08 0 3.02-.684.94-1.835 1.551-3.132 1.551zm7.718 0c-1.297 0-2.448-.611-3.132-1.551-.684-.94-.684-2.08 0-3.02.684-.94 1.835-1.551 3.132-1.551s2.448.611 3.132 1.551c.684.94.684 2.08 0 3.02-.684.94-1.835 1.551-3.132 1.551z"/>
+                  </svg>
+                </Button>
+                <Button size="icon" variant="ghost" className="w-10 h-10 bg-white/10 rounded-full hover:bg-constantic-pink">
+                  <span className="sr-only">YouTube</span>
+                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                  </svg>
+                </Button>
+              </div>
+            </div>
+            
+            {/* Contact Info */}
+            <div>
+              <h3 className="text-xl font-semibold mb-6">Contact</h3>
+              <div className="space-y-4">
+                <div className="flex items-start space-x-3">
+                  <MapPin className="text-constantic-teal mt-1" />
+                  <div>
+                    <div className="font-semibold">Adresse</div>
+                    <div className="text-gray-300 text-sm">Constantine, Algérie</div>
+                  </div>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <Mail className="text-constantic-blue mt-1" />
+                  <div>
+                    <div className="font-semibold">Email</div>
+                    <div className="text-gray-300 text-sm">contact@constantic.dz</div>
+                  </div>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <Phone className="text-constantic-violet mt-1" />
+                  <div>
+                    <div className="font-semibold">Téléphone</div>
+                    <div className="text-gray-300 text-sm">+213 XX XX XX XX</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            {/* Quick Links */}
+            <div>
+              <h3 className="text-xl font-semibold mb-6">Liens rapides</h3>
+              <div className="space-y-3">
+                <button onClick={() => scrollToSection('about')} className="block text-gray-300 hover:text-constantic-teal transition-colors text-left">À propos</button>
+                <button onClick={() => scrollToSection('exposants')} className="block text-gray-300 hover:text-constantic-teal transition-colors text-left">Exposants</button>
+                <button onClick={() => scrollToSection('conferences')} className="block text-gray-300 hover:text-constantic-teal transition-colors text-left">Conférences</button>
+                <button onClick={() => scrollToSection('galerie')} className="block text-gray-300 hover:text-constantic-teal transition-colors text-left">Galerie</button>
+              </div>
+            </div>
+          </div>
+          
+          {/* Bottom Bar */}
+          <div className="border-t border-white/10 mt-12 pt-8 text-center">
+            <p className="text-gray-400">
+              © 2025 ConstanTIC. Tous droits réservés.
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}

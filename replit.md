@@ -1,0 +1,72 @@
+# ConstanTIC 2025 - Landing Page
+
+## Overview
+
+ConstanTIC 2025 is a modern, premium landing page for a technology event in Algeria scheduled for November 12, 2025. The project is built as a full-stack web application featuring an animated, tech-inspired design with French language content. The landing page serves as the primary marketing and registration platform for visitors, exhibitors, tech professionals, and startups interested in attending the digital technology salon.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Frontend Architecture
+- **Framework**: React 18 with TypeScript running on Vite for fast development and optimized builds
+- **UI Components**: shadcn/ui component library built on Radix UI primitives for accessible, customizable components
+- **Styling**: Tailwind CSS with custom design tokens and CSS variables for consistent theming
+- **Animations**: Framer Motion for smooth animations and transitions throughout the landing page
+- **Routing**: Wouter for lightweight client-side routing
+- **State Management**: TanStack Query (React Query) for server state management and API interactions
+
+### Backend Architecture
+- **Runtime**: Node.js with Express.js server framework
+- **Language**: TypeScript for type safety across the entire stack
+- **API Structure**: RESTful API design with `/api` prefix for all backend routes
+- **Session Management**: PostgreSQL session store using connect-pg-simple for user sessions
+- **Database ORM**: Drizzle ORM with PostgreSQL as the primary database
+
+### Component Design Patterns
+- **Compound Components**: Complex UI elements like accordions, dialogs, and carousels use compound component patterns
+- **Render Props**: Flexible component composition with render prop patterns for customizable behavior
+- **Custom Hooks**: Reusable logic abstracted into custom hooks (useIsMobile, useToast)
+- **Scroll Animations**: Custom ScrollReveal component for entrance animations triggered by viewport intersection
+
+### Styling Architecture
+- **Design System**: Comprehensive design tokens with CSS custom properties for colors, spacing, and typography
+- **Theme Support**: Built-in dark mode support with CSS variable switching
+- **Responsive Design**: Mobile-first approach with Tailwind's responsive utilities
+- **Custom Components**: Extended component variants using class-variance-authority for consistent styling
+
+### Development Tooling
+- **Build System**: Vite for development server and production builds with TypeScript compilation
+- **Code Quality**: ESbuild for server-side bundling and fast TypeScript compilation
+- **Development Features**: Replit integration with runtime error overlay and cartographer for enhanced development experience
+
+## External Dependencies
+
+### Database & Storage
+- **PostgreSQL**: Primary database using Neon Database serverless platform (`@neondatabase/serverless`)
+- **Database Migration**: Drizzle Kit for schema management and migrations
+- **Session Store**: PostgreSQL-backed session storage for user authentication
+
+### UI & Animation Libraries
+- **Radix UI**: Comprehensive set of accessible, unstyled UI primitives for building the component library
+- **Framer Motion**: Animation library for smooth page transitions and interactive elements
+- **Embla Carousel**: Lightweight carousel component for image galleries and content sliders
+- **Lucide React**: Icon library providing consistent iconography throughout the application
+
+### Form & Validation
+- **React Hook Form**: Form state management with `@hookform/resolvers` for validation integration
+- **Zod**: Schema validation integrated with Drizzle for type-safe database operations
+- **Drizzle-Zod**: Bridge between Drizzle schema and Zod validation
+
+### Development & Build Tools
+- **TypeScript**: Type safety across frontend and backend codebases
+- **Tailwind CSS**: Utility-first CSS framework with PostCSS integration
+- **Date-fns**: Date manipulation library for countdown timer and event scheduling features
+- **Class Variance Authority**: Utility for creating consistent component variants
+
+### Utility Libraries
+- **clsx**: Conditional CSS class name utility for dynamic styling
+- **cmdk**: Command palette component for enhanced user interactions
+- **nanoid**: Unique ID generation for session management and component keys
