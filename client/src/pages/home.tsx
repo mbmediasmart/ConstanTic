@@ -227,7 +227,7 @@ export default function Home() {
                   scrollToSection('about');
                   setIsMenuOpen(false);
                 }} 
-                className="text-left py-2 hover:text-constantic-teal transition-colors duration-300"
+                className="text-left py-2 hover:text-[#00ffce] transition-colors duration-300"
               >
                 À propos
               </button>
@@ -236,7 +236,7 @@ export default function Home() {
                   scrollToSection('exposants');
                   setIsMenuOpen(false);
                 }} 
-                className="text-left py-2 hover:text-constantic-teal transition-colors duration-300"
+                className="text-left py-2 hover:text-[#00ffce] transition-colors duration-300"
               >
                 Exposants
               </button>
@@ -245,7 +245,7 @@ export default function Home() {
                   scrollToSection('conferences');
                   setIsMenuOpen(false);
                 }} 
-                className="text-left py-2 hover:text-constantic-teal transition-colors duration-300"
+                className="text-left py-2 hover:text-[#00ffce] transition-colors duration-300"
               >
                 Conférences
               </button>
@@ -254,7 +254,7 @@ export default function Home() {
                   scrollToSection('galerie');
                   setIsMenuOpen(false);
                 }} 
-                className="text-left py-2 hover:text-constantic-teal transition-colors duration-300"
+                className="text-left py-2 hover:text-[#00ffce] transition-colors duration-300"
               >
                 Galerie
               </button>
@@ -263,19 +263,19 @@ export default function Home() {
                   scrollToSection('contact');
                   setIsMenuOpen(false);
                 }} 
-                className="text-left py-2 hover:text-constantic-teal transition-colors duration-300"
+                className="text-left py-2 hover:text-[#00ffce] transition-colors duration-300"
               >
                 Contact
               </button>
               <a 
                 href="/register-visitor" 
-                className="px-4 py-2 bg-gradient-to-r from-constantic-teal to-constantic-blue text-white rounded-lg font-medium text-center hover:shadow-lg transition-all duration-300"
+                className="px-4 py-2 bg-gradient-to-r from-[#00ffce] to-[#1c1335] text-white rounded-lg font-medium text-center hover:shadow-lg transition-all duration-300"
               >
                 S'inscrire visiteur
               </a>
               <a 
                 href="/register-exhibitor" 
-                className="px-4 py-2 bg-gradient-to-r from-constantic-violet to-constantic-pink text-white rounded-lg font-medium text-center hover:shadow-lg transition-all duration-300"
+                className="px-4 py-2 bg-gradient-to-r from-[#1c1335] to-[#00ffce] text-white rounded-lg font-medium text-center hover:shadow-lg transition-all duration-300"
               >
                 S'inscrire exposant
               </a>

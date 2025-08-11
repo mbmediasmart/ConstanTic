@@ -41,13 +41,13 @@
   --font-mono: Menlo, monospace;
   --radius: 1.3rem;
   
-  /* ConstanTIC Custom Colors */
-  --constantic-purple: hsl(268 68% 15%);
-  --constantic-teal: hsl(187 100% 42%);
-  --constantic-blue: hsl(217 91% 60%);
-  --constantic-violet: hsl(258 90% 66%);
-  --constantic-pink: hsl(327 73% 60%);
-  --constantic-slate: hsl(215 28% 17%);
+  /* ConstanTIC Custom Colors - Based on #1c1335 and #00ffce */
+  --constantic-purple: hsl(268 68% 15%); /* Main purple #1c1335 */
+  --constantic-teal: hsl(180 100% 50%); /* Main teal #00ffce */
+  --constantic-blue: hsl(195 100% 45%); /* Complementary blue */
+  --constantic-violet: hsl(280 85% 60%); /* Purple variant */
+  --constantic-pink: hsl(320 75% 65%); /* Pink accent */
+  --constantic-slate: hsl(268 50% 25%); /* Darker purple variant */
 }
 
 .dark {
