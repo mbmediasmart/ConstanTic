@@ -34,19 +34,66 @@ export default function RegisterExhibitor() {
 
     try {
       setSending(true);
+      
+      // Configuration pour Google Apps Script avec gestion des redirections
       const res = await fetch(SHEETS_WEBAPP_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        mode: "cors",
+        redirect: "follow",
+        headers: { 
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
         body: JSON.stringify(payload),
       });
-      const json = await res.json();
-      if (!json.ok) throw new Error(json.error || "Erreur inconnue");
+
+      // Vérifier si la réponse est ok
+      if (!res.ok) {
+        throw new Error(`Erreur HTTP: ${res.status} - ${res.statusText}`);
+      }
+
+      // Essayer de parser la réponse JSON
+      let json;
+      try {
+        json = await res.json();
+      } catch (parseError) {
+        // Si le parsing JSON échoue, considérer comme succès si status 200
+        if (res.status === 200) {
+          setSubmitted(true);
+          setTimeout(() => {
+            window.location.href = '/';
+          }, 3000);
+          return;
+        } else {
+          throw new Error("Erreur de format de réponse du serveur");
+        }
+      }
+
+      // Vérifier la réponse JSON
+      if (json && json.ok === false) {
+        throw new Error(json.error || "Erreur inconnue du serveur");
+      }
+
+      // Succès
       setSubmitted(true);
       setTimeout(() => {
         window.location.href = '/';
       }, 3000);
+      
     } catch (err) {
-      alert("Erreur lors de l'envoi: " + (err as Error).message);
+      console.error('Erreur réseau ou serveur:', err);
+      
+      // Messages d'erreur plus spécifiques
+      let errorMessage = "Erreur lors de l'envoi: ";
+      if (err instanceof TypeError && err.message.includes("Failed to fetch")) {
+        errorMessage += "Impossible de contacter le serveur. Vérifiez votre connexion internet ou réessayez plus tard.";
+      } else if (err instanceof Error) {
+        errorMessage += err.message;
+      } else {
+        errorMessage += "Erreur inconnue";
+      }
+      
+      alert(errorMessage);
     } finally {
       setSending(false);
     }

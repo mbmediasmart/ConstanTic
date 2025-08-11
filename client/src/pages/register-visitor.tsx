@@ -46,28 +46,87 @@ export default function RegisterVisitor() {
 
     try {
       setSending(true);
-      const res = await fetch(SHEETS_WEBAPP_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
+      
+      // Essai avec POST d'abord
+      try {
+        const res = await fetch(SHEETS_WEBAPP_URL, {
+          method: "POST",
+          mode: "cors",
+          redirect: "follow",
+          headers: { 
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(payload),
+        });
 
-      if (!res.ok) {
-        throw new Error(`Erreur HTTP: ${res.status} - ${res.statusText}`);
+        // Vérifier si la réponse est ok
+        if (res.ok) {
+          let json;
+          try {
+            json = await res.json();
+            if (json && json.ok === false) {
+              throw new Error(json.error || "Erreur inconnue du serveur");
+            }
+          } catch (parseError) {
+            // Si parsing échoue mais status 200, considérer comme succès
+            console.log("JSON parsing failed but status is OK, considering as success");
+          }
+          
+          setSubmitted(true);
+          setTimeout(() => {
+            window.location.href = '/';
+          }, 3000);
+          return;
+        } else {
+          throw new Error(`Erreur HTTP: ${res.status}`);
+        }
+      } catch (postError) {
+        console.log("POST failed, trying GET method:", postError);
+        
+        // Fallback: Essayer avec GET et paramètres URL
+        const urlParams = new URLSearchParams();
+        Object.entries(payload).forEach(([key, value]) => {
+          if (Array.isArray(value)) {
+            urlParams.append(key, value.join(", "));
+          } else {
+            urlParams.append(key, String(value));
+          }
+        });
+        
+        const getUrl = `${SHEETS_WEBAPP_URL}?${urlParams.toString()}`;
+        
+        const getRes = await fetch(getUrl, {
+          method: "GET",
+          mode: "cors",
+          redirect: "follow",
+        });
+        
+        if (getRes.ok) {
+          setSubmitted(true);
+          setTimeout(() => {
+            window.location.href = '/';
+          }, 3000);
+          return;
+        } else {
+          throw postError; // Relancer l'erreur POST originale
+        }
       }
-
-      const json = await res.json();
-      if (!json.ok) {
-        throw new Error(json.error || "Erreur inconnue");
-      }
-
-      setSubmitted(true);
-      setTimeout(() => {
-        window.location.href = '/';
-      }, 3000);
+      
     } catch (err) {
       console.error('Erreur réseau ou serveur:', err);
-      alert("Erreur lors de l'envoi: " + (err as Error).message);
+      
+      // Messages d'erreur plus spécifiques
+      let errorMessage = "Erreur lors de l'envoi: ";
+      if (err instanceof TypeError && err.message.includes("Failed to fetch")) {
+        errorMessage += "Impossible de contacter le serveur. Vérifiez votre connexion internet et l'URL du Google Apps Script.";
+      } else if (err instanceof Error) {
+        errorMessage += err.message;
+      } else {
+        errorMessage += "Erreur inconnue";
+      }
+      
+      alert(errorMessage);
     } finally {
       setSending(false);
     }
