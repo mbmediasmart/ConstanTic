@@ -7,6 +7,9 @@ import { ScrollReveal } from '@/components/scroll-reveal';
 
 const SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxtgessKOjvW4-_JN8K5EvRzzJk93YLwLaeqqXxmF9-v0aJj5OcrqK59fG7KyHP_wXR/exec";
 
+// Mode de test pour bypasser Google Sheets temporairement
+const TEST_MODE = false;
+
 export default function RegisterVisitor() {
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
@@ -46,6 +49,17 @@ export default function RegisterVisitor() {
 
     try {
       setSending(true);
+      
+      // Mode test : simulation d'envoi réussi
+      if (TEST_MODE) {
+        console.log("MODE TEST - Données qui auraient été envoyées:", payload);
+        await new Promise(resolve => setTimeout(resolve, 1000)); // Simulation délai
+        setSubmitted(true);
+        setTimeout(() => {
+          window.location.href = '/';
+        }, 3000);
+        return;
+      }
       
       // Essai avec POST d'abord
       try {
@@ -119,12 +133,19 @@ export default function RegisterVisitor() {
       // Messages d'erreur plus spécifiques
       let errorMessage = "Erreur lors de l'envoi: ";
       if (err instanceof TypeError && err.message.includes("Failed to fetch")) {
-        errorMessage += "Impossible de contacter le serveur. Vérifiez votre connexion internet et l'URL du Google Apps Script.";
+        errorMessage += "Problème de connexion au serveur Google Sheets. Cela peut être dû à :\n\n";
+        errorMessage += "• Configuration CORS du Google Apps Script\n";
+        errorMessage += "• Permissions d'accès du script\n";
+        errorMessage += "• Problème de réseau temporaire\n\n";
+        errorMessage += "Vos données ont été préparées mais pas envoyées. Veuillez réessayer ou contacter l'administrateur.";
       } else if (err instanceof Error) {
         errorMessage += err.message;
       } else {
         errorMessage += "Erreur inconnue";
       }
+      
+      // Afficher les données qui devaient être envoyées pour debugging
+      console.log("Données préparées pour l'envoi:", payload);
       
       alert(errorMessage);
     } finally {
@@ -170,6 +191,9 @@ export default function RegisterVisitor() {
           </h1>
           <p className="text-xl text-white/80 max-w-3xl mx-auto">
             Rejoignez plus de 4000 professionnels et découvrez les dernières innovations technologiques à ConstanTIC 2025.
+          </p>
+          <p className="text-sm text-white/60 mt-4">
+            Merci de remplir ce formulaire pour votre inscription. (*) champs obligatoires.
           </p>
         </motion.div>
 
