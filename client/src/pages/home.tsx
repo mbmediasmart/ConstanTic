@@ -260,6 +260,15 @@ export default function Home() {
               <button onClick={() => scrollToSection('contact')} className="hover:text-constantic-teal transition-colors">Contact</button>
             </div>
             
+            <div className="hidden lg:flex items-center space-x-3">
+              <a href="/register-visitor" className="px-4 py-2 bg-gradient-to-r from-constantic-teal to-constantic-blue text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all duration-300">
+                S'inscrire comme visiteur
+              </a>
+              <a href="/register-exhibitor" className="px-4 py-2 bg-gradient-to-r from-constantic-violet to-constantic-pink text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all duration-300">
+                S'inscrire comme exposant
+              </a>
+            </div>
+            
             <button className="md:hidden">
               <ChevronDown className="text-xl" />
             </button>
