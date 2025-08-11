@@ -30,6 +30,7 @@ import { CountdownTimer } from '@/components/countdown-timer';
 import { Lightbox } from '@/components/lightbox';
 import { ScrollReveal } from '@/components/scroll-reveal';
 import constanticLogoPath from '@assets/Constantic logo BLANC-01-02[1]_1754902337600.png';
+import bannerPath from '@assets/banner-constantic_1754902412665.png';
 
 export default function Home() {
   const [navbarBg, setNavbarBg] = useState(false);
@@ -362,6 +363,87 @@ export default function Home() {
         >
           <ChevronDown className="text-2xl text-constantic-teal" />
         </motion.div>
+      </section>
+
+      {/* Banner Section */}
+      <section className="py-16 bg-gradient-to-b from-constantic-purple via-constantic-slate to-constantic-purple">
+        <div className="container mx-auto px-4">
+          <ScrollReveal>
+            <div className="max-w-6xl mx-auto">
+              <motion.div
+                className="relative overflow-hidden rounded-2xl shadow-2xl"
+                initial={{ opacity: 0, y: 40, rotateX: 10 }}
+                whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, ease: "easeOut" }}
+                whileHover={{ 
+                  scale: 1.02,
+                  rotateY: [0, -1, 1, 0],
+                  transition: { duration: 0.6 }
+                }}
+              >
+                {/* Animated glow border */}
+                <motion.div 
+                  className="absolute inset-0 bg-gradient-to-r from-constantic-teal via-constantic-blue to-constantic-violet opacity-60 rounded-2xl blur-sm"
+                  animate={{
+                    opacity: [0.6, 0.9, 0.6],
+                    scale: [1, 1.01, 1],
+                  }}
+                  transition={{
+                    duration: 3,
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                  }}
+                />
+                
+                {/* Banner image */}
+                <motion.img
+                  src={bannerPath}
+                  alt="ConstanTIC 2025 - Digital and Information & Communication Technologies Exhibition"
+                  className="w-full h-auto object-cover relative z-10 rounded-2xl"
+                  initial={{ filter: "blur(3px) brightness(0.7)" }}
+                  whileInView={{ filter: "blur(0px) brightness(1)" }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1, delay: 0.3 }}
+                />
+                
+                {/* Overlay content for better text contrast */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-black/10 rounded-2xl z-20"></div>
+                
+                {/* Interactive hover overlay */}
+                <motion.div
+                  className="absolute inset-0 bg-gradient-to-br from-constantic-teal/10 via-transparent to-constantic-violet/10 opacity-0 rounded-2xl z-30"
+                  whileHover={{ opacity: 1 }}
+                  transition={{ duration: 0.3 }}
+                />
+              </motion.div>
+              
+              {/* Banner details below */}
+              <motion.div 
+                className="mt-8 text-center"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, delay: 0.5 }}
+              >
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                  <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-xl p-6 hover:bg-white/10 transition-all duration-300">
+                    <div className="text-2xl font-bold text-constantic-teal mb-2">3ᵉ EDITION</div>
+                    <div className="text-gray-300">Troisième édition de l'événement tech majeur d'Algérie</div>
+                  </div>
+                  <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-xl p-6 hover:bg-white/10 transition-all duration-300">
+                    <div className="text-2xl font-bold text-constantic-blue mb-2">04-06 NOV 2025</div>
+                    <div className="text-gray-300">Trois jours d'innovation et de découvertes technologiques</div>
+                  </div>
+                  <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-xl p-6 hover:bg-white/10 transition-all duration-300">
+                    <div className="text-2xl font-bold text-constantic-violet mb-2">MARRIOTT HOTEL</div>
+                    <div className="text-gray-300">Constantine - Lieu prestigieux au cœur de la ville</div>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+          </ScrollReveal>
+        </div>
       </section>
 
       {/* About Section */}
