@@ -33,6 +33,42 @@ import { ScrollReveal } from '@/components/scroll-reveal';
 import constanticLogoPath from '@assets/Constantic logo BLANC-01-02[1]_1754902337600.png';
 import bannerPath from '@assets/banner-constantic_1754902412665.png';
 
+// Animated Counter Component
+const AnimatedCounter = ({ value, suffix = "", duration = 2 }) => {
+  const [count, setCount] = useState(0);
+  const [hasAnimated, setHasAnimated] = useState(false);
+
+  useEffect(() => {
+    if (!hasAnimated) return;
+    
+    let startTimestamp = null;
+    const step = (timestamp) => {
+      if (!startTimestamp) startTimestamp = timestamp;
+      const progress = Math.min((timestamp - startTimestamp) / (duration * 1000), 1);
+      
+      setCount(Math.floor(progress * value));
+      
+      if (progress < 1) {
+        window.requestAnimationFrame(step);
+      }
+    };
+    
+    window.requestAnimationFrame(step);
+  }, [hasAnimated, value, duration]);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true }}
+      onViewportEnter={() => setHasAnimated(true)}
+      className="text-4xl font-bold mb-2"
+    >
+      {count}{suffix}
+    </motion.div>
+  );
+};
+
 export default function Home() {
   const [navbarBg, setNavbarBg] = useState(false);
 
@@ -46,9 +82,9 @@ export default function Home() {
   }, []);
 
   const stats = [
-    { icon: Users, count: "4000+", label: "Participants", gradient: "gradient-teal-blue" },
-    { icon: Building, count: "50+", label: "Exposants", gradient: "gradient-purple-pink" },
-    { icon: CalendarDays, count: "3", label: "Jours d'innovation", gradient: "gradient-blue-violet" }
+    { icon: Users, count: "4000+", label: "Participants", gradient: "gradient-teal-blue", countNumber: 4000 },
+    { icon: Building, count: "50+", label: "Exposants", gradient: "gradient-purple-pink", countNumber: 50 },
+    { icon: CalendarDays, count: "3", label: "Jours d'innovation", gradient: "gradient-blue-violet", countNumber: 3 }
   ];
 
   const exhibitors = [
@@ -61,10 +97,10 @@ export default function Home() {
   ];
 
   const benefits = [
-    { icon: Eye, title: "Visibilité", description: "Augmentez votre visibilité auprès de 4000+ visiteurs", gradient: "gradient-teal-blue" },
+    { icon: Eye, title: "Visibilité", description: "Augmentez votre visibilité auprès de 4000+ participants", gradient: "gradient-teal-blue" },
     { icon: Handshake, title: "Networking", description: "Créez des connexions précieuses avec les leaders du secteur", gradient: "gradient-purple-pink" },
     { icon: Briefcase, title: "Opportunités B2B", description: "Développez votre portefeuille client et partenaires", gradient: "gradient-blue-violet" },
-    { icon: Camera, title: "Couverture Média", description: "Bénéficiez d'une couverture médiatique complète", gradient: "gradient-pink-teal" }
+    { icon: Camera, title: "Couverture Média", description: "Bénéficiez d'une couverture médiatique complète sur 3 jours", gradient: "gradient-pink-teal" }
   ];
 
   const galleryImages = [
@@ -466,18 +502,115 @@ export default function Home() {
           {/* Stats Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
             {stats.map((stat, index) => (
-              <ScrollReveal key={index} delay={index * 100}>
-                <div className="text-center group">
-                  <div className="bg-gradient-to-r from-white/5 to-white/10 backdrop-blur-md border border-white/10 rounded-2xl p-8 hover:scale-105 transition-all duration-300">
-                    <div className={`w-16 h-16 bg-${stat.gradient} rounded-full flex items-center justify-center mx-auto mb-6`}>
+              <ScrollReveal key={index} delay={index * 150}>
+                <motion.div 
+                  className="text-center group"
+                  whileHover={{ scale: 1.05 }}
+                  transition={{ type: "spring", stiffness: 300 }}
+                >
+                  <motion.div 
+                    className="bg-gradient-to-r from-white/5 to-white/10 backdrop-blur-md border border-white/10 rounded-2xl p-8 transition-all duration-300 relative overflow-hidden"
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.8, delay: index * 0.2 }}
+                  >
+                    {/* Animated background glow */}
+                    <motion.div 
+                      className={`absolute inset-0 opacity-0 bg-gradient-to-r from-constantic-teal/10 via-constantic-blue/10 to-constantic-violet/10 group-hover:opacity-100`}
+                      transition={{ duration: 0.3 }}
+                    />
+                    
+                    {/* Floating icon animation */}
+                    <motion.div 
+                      className={`w-16 h-16 bg-${stat.gradient} rounded-full flex items-center justify-center mx-auto mb-6 relative z-10`}
+                      animate={{ 
+                        y: [0, -8, 0],
+                        rotateY: [0, 180, 360]
+                      }}
+                      transition={{ 
+                        duration: 4 + index,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                        delay: index * 0.5 
+                      }}
+                      whileHover={{
+                        scale: 1.1,
+                        rotate: [0, -10, 10, 0],
+                        transition: { duration: 0.6 }
+                      }}
+                    >
                       <stat.icon className="text-2xl text-white" />
+                      
+                      {/* Icon glow effect */}
+                      <motion.div
+                        className="absolute inset-0 bg-white/20 rounded-full blur-sm"
+                        animate={{ 
+                          scale: [1, 1.2, 1],
+                          opacity: [0.3, 0.6, 0.3]
+                        }}
+                        transition={{ 
+                          duration: 2,
+                          repeat: Infinity,
+                          ease: "easeInOut",
+                          delay: index * 0.3
+                        }}
+                      />
+                    </motion.div>
+                    
+                    {/* Animated counter */}
+                    <div className={`bg-${stat.gradient} bg-clip-text text-transparent relative z-10`}>
+                      <AnimatedCounter 
+                        value={stat.countNumber} 
+                        suffix={stat.count.includes('+') ? '+' : ''} 
+                        duration={2.5 + index * 0.5}
+                      />
                     </div>
-                    <div className={`text-4xl font-bold mb-2 bg-${stat.gradient} bg-clip-text text-transparent`}>
-                      {stat.count}
-                    </div>
-                    <div className="text-gray-300">{stat.label}</div>
-                  </div>
-                </div>
+                    
+                    {/* Label with slide-in animation */}
+                    <motion.div 
+                      className="text-gray-300 font-medium relative z-10"
+                      initial={{ opacity: 0, x: -20 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.6, delay: 0.8 + index * 0.2 }}
+                    >
+                      {stat.label}
+                    </motion.div>
+
+                    {/* Particle effects */}
+                    <motion.div
+                      className="absolute top-4 right-4 w-2 h-2 bg-constantic-teal rounded-full opacity-60"
+                      animate={{
+                        x: [0, 10, -5, 0],
+                        y: [0, -10, 5, 0],
+                        scale: [1, 0.5, 1.2, 1],
+                        opacity: [0.6, 1, 0.3, 0.6]
+                      }}
+                      transition={{
+                        duration: 5 + index,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                        delay: index * 0.7
+                      }}
+                    />
+                    <motion.div
+                      className="absolute bottom-6 left-6 w-1.5 h-1.5 bg-constantic-violet rounded-full opacity-50"
+                      animate={{
+                        x: [0, -8, 12, 0],
+                        y: [0, 8, -12, 0],
+                        scale: [1, 1.3, 0.7, 1],
+                        opacity: [0.5, 0.9, 0.2, 0.5]
+                      }}
+                      transition={{
+                        duration: 6 + index,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                        delay: (index * 0.5) + 1
+                      }}
+                    />
+                  </motion.div>
+                </motion.div>
               </ScrollReveal>
             ))}
           </div>
