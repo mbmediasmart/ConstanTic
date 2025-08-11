@@ -1,0 +1,100 @@
+Prompt for Landing Page – ConstanTIC 2025
+
+Title: ConstanTIC 2025 – Salon du Digital & TIC
+Event date: 12 November 2025
+Theme: Modern, premium, animated, and tech-inspired landing page for an Algerian technology event.
+Languages: French 
+Target audience: Visitors, exhibitors, tech professionals, startups, and the public.
+
+Sections & Content
+1. Hero Section
+Background: Animated tech patterns with bg-[#1c1335]/95 backdrop-blur-md shadow-lg or transparent option depending on scroll.
+
+Headline:
+
+Main: ConstanTIC 2025
+
+Sub: Salon du Digital & TIC – L’événement qui redéfinit l’avenir du numérique en Algérie
+
+Countdown timer: “الوقت المتبقي للحدث” counting down to 12 November 2025.
+
+Buttons:
+
+S’inscrire comme exposant → Exhibitor registration page
+
+S’inscrire comme visiteur → Visitor registration page
+
+Animated call-to-action icons with hover effects.
+
+2. About Section (À propos)
+Intro text:
+Bienvenue à ConstanTIC 2025 – L'événement technologique qui redéfinit l'avenir du numérique en Algérie.
+
+Stats display with icons:
+
+4000+ participants
+
+50+ exposants
+
+3 jours d’innovation
+
+Animated number counters.
+
+3. Exposants Section
+Title: Nos exposants
+
+Logo grid: Responsive cards with company logos & names.
+
+Why exhibit? (Pourquoi exposer)
+
+Bullet points highlighting benefits (visibility, networking, B2B opportunities, media coverage).
+
+Minimalist icons for each advantage.
+
+4. Conférences Section
+Tabs or Accordion:
+
+Conférence 2024 → Participants, stats, images.
+
+Conférence 2023 → Participants, stats, images.
+
+Smooth animated transitions when switching years.
+
+5. Galerie Section
+Media Gallery: Grid of past event photos & videos with lightbox pop-up effect.
+
+6. Documents Section
+Download cards for:
+
+Dossier synthèse
+
+Dossier de presse
+
+Dossier technique
+
+Each with animated hover & download icon.
+
+7. Footer
+Contact info:
+
+Adresse
+
+Email
+
+Téléphone
+
+Social media icons (Facebook, LinkedIn, Instagram, YouTube) with hover animations.
+
+Design & UX Requirements
+Style: Modern, premium, elegant.
+
+Animations: CSS fade-ins, scroll-triggered effects, subtle button hover glows, and animated backgrounds.
+
+Colors: Dark purple base #1c1335 with accent gradients (blue-cyan, violet-pink).
+
+Icons: Distinctive vector icons (tech-oriented).
+
+Layout: Fully responsive for mobile, tablet, desktop.
+logo based animation 
+
+Scrolling: Smooth scroll, consistent spacing, and well-structured sections.
