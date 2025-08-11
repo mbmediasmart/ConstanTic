@@ -373,7 +373,7 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.8 }}
             >
-              <p className="text-lg mb-4 text-constantic-teal font-semibold">الوقت المتبقي للحدث</p>
+              <p className="text-lg mb-4 text-constantic-teal font-semibold">Temps restant pour l'événement</p>
               <CountdownTimer targetDate="November 2, 2025 09:00:00" />
             </motion.div>
             
