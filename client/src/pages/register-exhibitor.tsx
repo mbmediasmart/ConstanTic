@@ -7,6 +7,9 @@ import { ScrollReveal } from '@/components/scroll-reveal';
 
 const SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxtgessKOjvW4-_JN8K5EvRzzJk93YLwLaeqqXxmF9-v0aJj5OcrqK59fG7KyHP_wXR/exec";
 
+// Mode de test pour bypasser Google Sheets temporairement
+const TEST_MODE = true;
+
 export default function RegisterExhibitor() {
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
@@ -34,6 +37,17 @@ export default function RegisterExhibitor() {
 
     try {
       setSending(true);
+      
+      // Mode test : simulation d'envoi réussi
+      if (TEST_MODE) {
+        console.log("MODE TEST EXPOSANT - Données qui auraient été envoyées:", payload);
+        await new Promise(resolve => setTimeout(resolve, 1500)); // Simulation délai
+        setSubmitted(true);
+        setTimeout(() => {
+          window.location.href = '/';
+        }, 3000);
+        return;
+      }
       
       // Configuration pour Google Apps Script avec gestion des redirections
       const res = await fetch(SHEETS_WEBAPP_URL, {
@@ -151,6 +165,11 @@ export default function RegisterExhibitor() {
           </ScrollReveal>
         ) : (
           <ScrollReveal>
+            {TEST_MODE && (
+              <div className="mb-6 rounded-lg border border-yellow-500/30 bg-yellow-500/10 p-4 text-yellow-200">
+                ⚠️ Mode test activé - Les données seront affichées dans la console mais pas envoyées à Google Sheets
+              </div>
+            )}
             <form 
               onSubmit={handleSubmit} 
               className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 space-y-5" 
