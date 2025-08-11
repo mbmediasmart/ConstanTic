@@ -74,6 +74,7 @@ const AnimatedCounter = ({ value, suffix = "", duration = 2 }: {
 };
 
 export default function Home() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const stats = [
     { icon: Users, count: "4000+", label: "Participants", gradient: "gradient-to-r from-emerald-400 to-cyan-400", countNumber: 4000, bgGradient: "from-emerald-500/20 to-cyan-500/20" },
@@ -211,39 +212,37 @@ export default function Home() {
       </motion.div>
 
       {/* Navigation */}
-      <nav className="fixed top-32 md:top-40 w-full z-50 py-3 md:py-4 glass-effect border-b border-white/10 shadow-xl backdrop-blur-xl bg-[#1c1335]/90">
+      <nav className="fixed top-32 md:top-40 w-full z-50 py-3 md:py-4 glass-effect border-b border-white/10 shadow-xl">
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between">
-            {/* Logo Section - Responsive sizing */}
-            <div className="flex items-center">
-              <motion.button
-                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                className="cursor-pointer"
-                whileHover={{ 
-                  scale: 1.05,
-                  rotate: [0, -2, 2, -2, 0],
-                  transition: { duration: 0.6 }
+            {/* Logo Section */}
+            <motion.button
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="cursor-pointer"
+              whileHover={{ 
+                scale: 1.05,
+                rotate: [0, -2, 2, -2, 0],
+                transition: { duration: 0.6 }
+              }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <motion.img
+                src={constanticLogoPath}
+                alt="ConstanTIC Logo"
+                className="w-28 h-10 md:w-32 md:h-12 object-contain"
+                animate={{
+                  filter: ["brightness(1)", "brightness(1.2)", "brightness(1)"],
+                  y: [0, -2, 0],
                 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <motion.img
-                  src={constanticLogoPath}
-                  alt="ConstanTIC Logo"
-                  className="w-28 h-10 md:w-32 md:h-12 object-contain"
-                  animate={{
-                    filter: ["brightness(1)", "brightness(1.2)", "brightness(1)"],
-                    y: [0, -2, 0],
-                  }}
-                  transition={{
-                    duration: 3,
-                    repeat: Infinity,
-                    ease: "easeInOut"
-                  }}
-                />
-              </motion.button>
-            </div>
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+              />
+            </motion.button>
             
-            {/* Desktop Navigation - Responsive spacing */}
+            {/* Desktop Navigation */}
             <div className="hidden md:flex items-center space-x-6 lg:space-x-8">
               <button onClick={() => scrollToSection('about')} className="hover:text-constantic-teal transition-colors duration-300">À propos</button>
               <button onClick={() => scrollToSection('exposants')} className="hover:text-constantic-teal transition-colors duration-300">Exposants</button>
@@ -252,7 +251,7 @@ export default function Home() {
               <button onClick={() => scrollToSection('contact')} className="hover:text-constantic-teal transition-colors duration-300">Contact</button>
             </div>
             
-            {/* Registration Buttons - Responsive sizing and visibility */}
+            {/* Registration Buttons for Desktop */}
             <div className="hidden lg:flex items-center space-x-3">
               <a href="/register-visitor" className="px-4 py-2 bg-gradient-to-r from-constantic-teal to-constantic-blue text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all duration-300">
                 S'inscrire visiteur
@@ -262,12 +261,91 @@ export default function Home() {
               </a>
             </div>
             
-            {/* Mobile Menu Button - Enhanced */}
-            <button className="md:hidden p-2 rounded-lg bg-white/5 hover:bg-white/15 transition-all duration-300">
-              <ChevronDown className="text-xl" />
+            {/* Mobile Menu Button */}
+            <button
+              className="md:hidden p-2 rounded-lg bg-white/5 hover:bg-white/15 transition-all duration-300"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-label="Ouvrir le menu"
+            >
+              <ChevronDown
+                className={`text-xl transition-transform duration-300 ${
+                  isMenuOpen ? "rotate-180" : ""
+                }`}
+              />
             </button>
           </div>
         </div>
+
+        {/* Mobile Navigation Menu */}
+        {isMenuOpen && (
+          <motion.div 
+            className="absolute top-full left-0 w-full glass-effect backdrop-blur-xl border-t border-white/10 md:hidden"
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.3 }}
+          >
+            <div className="flex flex-col p-4 space-y-4">
+              <button 
+                onClick={() => {
+                  scrollToSection('about');
+                  setIsMenuOpen(false);
+                }} 
+                className="text-left py-2 hover:text-constantic-teal transition-colors duration-300"
+              >
+                À propos
+              </button>
+              <button 
+                onClick={() => {
+                  scrollToSection('exposants');
+                  setIsMenuOpen(false);
+                }} 
+                className="text-left py-2 hover:text-constantic-teal transition-colors duration-300"
+              >
+                Exposants
+              </button>
+              <button 
+                onClick={() => {
+                  scrollToSection('conferences');
+                  setIsMenuOpen(false);
+                }} 
+                className="text-left py-2 hover:text-constantic-teal transition-colors duration-300"
+              >
+                Conférences
+              </button>
+              <button 
+                onClick={() => {
+                  scrollToSection('galerie');
+                  setIsMenuOpen(false);
+                }} 
+                className="text-left py-2 hover:text-constantic-teal transition-colors duration-300"
+              >
+                Galerie
+              </button>
+              <button 
+                onClick={() => {
+                  scrollToSection('contact');
+                  setIsMenuOpen(false);
+                }} 
+                className="text-left py-2 hover:text-constantic-teal transition-colors duration-300"
+              >
+                Contact
+              </button>
+              <a 
+                href="/register-visitor" 
+                className="px-4 py-2 bg-gradient-to-r from-constantic-teal to-constantic-blue text-white rounded-lg font-medium text-center hover:shadow-lg transition-all duration-300"
+              >
+                S'inscrire visiteur
+              </a>
+              <a 
+                href="/register-exhibitor" 
+                className="px-4 py-2 bg-gradient-to-r from-constantic-violet to-constantic-pink text-white rounded-lg font-medium text-center hover:shadow-lg transition-all duration-300"
+              >
+                S'inscrire exposant
+              </a>
+            </div>
+          </motion.div>
+        )}
       </nav>
 
       {/* Hero Section */}
