@@ -536,6 +536,16 @@ export default function Home() {
                   S'inscrire comme visiteur
                 </Button>
               </Link>
+              <a 
+                href="/api/download/dossier-synthese" 
+                download="Dossier-Synthese-ConstanTIC-2025.pdf"
+                className="inline-block"
+              >
+                <Button variant="outline" className="group border-2 border-constantic-violet hover:bg-constantic-violet px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 hover-glow">
+                  <Download className="mr-2 group-hover:rotate-12 transition-transform" />
+                  Télécharger le dossier
+                </Button>
+              </a>
             </motion.div>
           </div>
         </div>
