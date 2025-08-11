@@ -25,6 +25,7 @@ import {
   ChevronDown
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Link } from 'wouter';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { CountdownTimer } from '@/components/countdown-timer';
 import { Lightbox } from '@/components/lightbox';
@@ -343,14 +344,18 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 1 }}
             >
-              <Button className="group bg-gradient-to-r from-constantic-teal to-constantic-blue hover:from-constantic-blue hover:to-constantic-violet px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 hover-glow">
-                <Building className="mr-2 group-hover:rotate-12 transition-transform" />
-                S'inscrire comme exposant
-              </Button>
-              <Button variant="outline" className="group border-2 border-constantic-teal hover:bg-constantic-teal px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 hover-glow">
-                <Users className="mr-2 group-hover:rotate-12 transition-transform" />
-                S'inscrire comme visiteur
-              </Button>
+              <Link href="/register-exhibitor">
+                <Button className="group bg-gradient-to-r from-constantic-teal to-constantic-blue hover:from-constantic-blue hover:to-constantic-violet px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 hover-glow">
+                  <Building className="mr-2 group-hover:rotate-12 transition-transform" />
+                  S'inscrire comme exposant
+                </Button>
+              </Link>
+              <Link href="/register-visitor">
+                <Button variant="outline" className="group border-2 border-constantic-teal hover:bg-constantic-teal px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 hover-glow">
+                  <Users className="mr-2 group-hover:rotate-12 transition-transform" />
+                  S'inscrire comme visiteur
+                </Button>
+              </Link>
             </motion.div>
           </div>
         </div>
