@@ -795,10 +795,10 @@ export default function Home() {
             <motion.div 
               className="flex space-x-12 items-center"
               animate={{
-                x: [0, -1200],
+                x: [0, -2000],
               }}
               transition={{
-                duration: 30,
+                duration: 50,
                 repeat: Infinity,
                 ease: "linear"
               }}
@@ -888,6 +888,62 @@ export default function Home() {
                   </div>
                   <span className="text-white font-semibold text-lg">Société Nationale de Leasing</span>
                 </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/logo-13.png" alt="A3 Architecture" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">A3 Architecture</span>
+                </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/logo-14.png" alt="Heetch" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">Heetch</span>
+                </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/logo-15.png" alt="DAS Automotive" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">DAS Automotive</span>
+                </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/logo-16.png" alt="Pointili" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">Pointili</span>
+                </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/logo-17.png" alt="SIOS.et" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">SIOS.et</span>
+                </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/logo-18.png" alt="CIS" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">Constructor Integrator Systems</span>
+                </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/logo-19.png" alt="B2B Lab" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">B2B Lab</span>
+                </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/logo-20.png" alt="ANPT" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">ANPT</span>
+                </div>
               </div>
               
               {/* Duplicate set for seamless loop */}
@@ -974,6 +1030,62 @@ export default function Home() {
                     <img src="/logo/snl.png" alt="SNL" className="h-16 w-auto object-contain" />
                   </div>
                   <span className="text-white font-semibold text-lg">Société Nationale de Leasing</span>
+                </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/logo-13.png" alt="A3 Architecture" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">A3 Architecture</span>
+                </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/logo-14.png" alt="Heetch" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">Heetch</span>
+                </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/logo-15.png" alt="DAS Automotive" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">DAS Automotive</span>
+                </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/logo-16.png" alt="Pointili" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">Pointili</span>
+                </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/logo-17.png" alt="SIOS.et" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">SIOS.et</span>
+                </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/logo-18.png" alt="CIS" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">Constructor Integrator Systems</span>
+                </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/logo-19.png" alt="B2B Lab" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">B2B Lab</span>
+                </div>
+                
+                <div className="flex flex-col items-center space-y-4 min-w-[200px]">
+                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-6 hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg">
+                    <img src="/logo/logo-20.png" alt="ANPT" className="h-16 w-auto object-contain" />
+                  </div>
+                  <span className="text-white font-semibold text-lg">ANPT</span>
                 </div>
               </div>
             </motion.div>
