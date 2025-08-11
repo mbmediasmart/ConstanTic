@@ -540,14 +540,7 @@ export default function Home() {
           </div>
         </div>
         
-        {/* Scroll Indicator */}
-        <motion.div 
-          className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
-        >
-          <ChevronDown className="text-2xl text-constantic-teal" />
-        </motion.div>
+
       </section>
       {/* Banner Section */}
       <section className="py-16 bg-gradient-to-br from-[#1c1335] via-[#1c1335] to-[#00ffce]">
