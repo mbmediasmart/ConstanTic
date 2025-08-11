@@ -88,7 +88,7 @@ export default function Home() {
   const stats = [
     { icon: Users, count: "4000+", label: "Participants", gradient: "gradient-teal-blue", countNumber: 4000 },
     { icon: Building, count: "50+", label: "Exposants", gradient: "gradient-purple-pink", countNumber: 50 },
-    { icon: CalendarDays, count: "1", label: "Jour d'innovation", gradient: "gradient-blue-violet", countNumber: 1 }
+    { icon: CalendarDays, count: "3", label: "Jours d'innovation", gradient: "gradient-blue-violet", countNumber: 3 }
   ];
 
   const exhibitors = [
@@ -104,7 +104,7 @@ export default function Home() {
     { icon: Eye, title: "Visibilité", description: "Augmentez votre visibilité auprès de 4000+ participants", gradient: "gradient-teal-blue" },
     { icon: Handshake, title: "Networking", description: "Créez des connexions précieuses avec les leaders du secteur", gradient: "gradient-purple-pink" },
     { icon: Briefcase, title: "Opportunités B2B", description: "Développez votre portefeuille client et partenaires", gradient: "gradient-blue-violet" },
-    { icon: Camera, title: "Couverture Média", description: "Bénéficiez d'une couverture médiatique complète", gradient: "gradient-pink-teal" }
+    { icon: Camera, title: "Couverture Média", description: "Bénéficiez d'une couverture médiatique complète sur 3 jours", gradient: "gradient-pink-teal" }
   ];
 
   const galleryImages = [
@@ -362,7 +362,7 @@ export default function Home() {
             >
               <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-md rounded-full px-6 py-3">
                 <CalendarDays className="text-constantic-teal" />
-                <span className="text-lg font-semibold">04 Novembre 2025</span>
+                <span className="text-lg font-semibold">02-04 Novembre 2025</span>
               </div>
             </motion.div>
             
@@ -374,7 +374,7 @@ export default function Home() {
               transition={{ duration: 0.8, delay: 0.8 }}
             >
               <p className="text-lg mb-4 text-constantic-teal font-semibold">الوقت المتبقي للحدث</p>
-              <CountdownTimer targetDate="November 4, 2025 09:00:00" />
+              <CountdownTimer targetDate="November 2, 2025 09:00:00" />
             </motion.div>
             
             {/* CTA Buttons */}
@@ -477,8 +477,8 @@ export default function Home() {
                     <div className="text-gray-300">Troisième édition de l'événement tech majeur d'Algérie</div>
                   </div>
                   <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-xl p-6 hover:bg-white/10 transition-all duration-300">
-                    <div className="text-2xl font-bold text-constantic-blue mb-2">04 NOV 2025</div>
-                    <div className="text-gray-300">Une journée d'innovation et de découvertes technologiques</div>
+                    <div className="text-2xl font-bold text-constantic-blue mb-2">02-04 NOV 2025</div>
+                    <div className="text-gray-300">Trois jours d'innovation et de découvertes technologiques</div>
                   </div>
                   <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-xl p-6 hover:bg-white/10 transition-all duration-300">
                     <div className="text-2xl font-bold text-constantic-violet mb-2">MARRIOTT HOTEL</div>
