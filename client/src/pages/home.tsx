@@ -567,12 +567,26 @@ export default function Home() {
                 <motion.img
                   src={constanticLogoPath}
                   alt="ConstanTIC 2025 Logo"
-                  className="w-74 h-auto object-contain max-w-full select-none"
+                  className="w-72 h-auto object-contain max-w-full select-none"
                   initial={{ filter: "blur(2px)" }}
                   animate={{ filter: "blur(0px)" }}
                   transition={{ duration: 0.8, delay: 0.5 }}
                 />
-
+                
+                {/* Subtle glow ring around logo */}
+                <motion.div
+                  className="absolute inset-0 rounded-full border-2 border-transparent bg-gradient-to-r from-[#00ffce] via-transparent to-[#1c1335] opacity-30"
+                  animate={{
+                    rotate: 360,
+                    scale: [1, 1.05, 1],
+                    opacity: [0.3, 0.6, 0.3]
+                  }}
+                  transition={{
+                    duration: 12,
+                    repeat: Infinity,
+                    ease: "linear"
+                  }}
+                />
               </motion.div>
             </motion.div>
             
@@ -688,12 +702,7 @@ export default function Home() {
                 {/* Overlay content for better text contrast */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-black/10 rounded-2xl z-20"></div>
                 
-                {/* Interactive hover overlay */}
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-br from-constantic-teal/10 via-transparent to-constantic-violet/10 opacity-0 rounded-2xl z-30"
-                  whileHover={{ opacity: 1 }}
-                  transition={{ duration: 0.3 }}
-                />
+
               </motion.div>
               
               {/* Banner details below */}
