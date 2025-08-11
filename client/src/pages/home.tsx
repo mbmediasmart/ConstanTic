@@ -2012,7 +2012,7 @@ export default function Home() {
                 <img 
                   src={constanticLogoPath} 
                   alt="ConstanTIC Logo" 
-                  className="w-12 h-12 object-contain"
+                  className="w-16 h-16 object-contain"
                 />
                 <span className="text-2xl font-bold">ConstanTIC</span>
               </div>
