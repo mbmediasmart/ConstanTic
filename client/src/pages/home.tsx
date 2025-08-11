@@ -845,22 +845,189 @@ export default function Home() {
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
             {documents.map((doc, index) => (
-              <ScrollReveal key={index} delay={index * 100}>
-                <div className="group cursor-pointer">
-                  <div className="bg-gradient-to-r from-white/5 to-white/10 backdrop-blur-md border border-white/10 rounded-2xl p-8 hover:scale-105 transition-all duration-300 hover-glow">
-                    <div className="text-center">
-                      <div className={`w-16 h-16 bg-${doc.gradient} rounded-full flex items-center justify-center mx-auto mb-6 group-hover:rotate-12 transition-transform`}>
-                        <doc.icon className="text-2xl text-white" />
-                      </div>
-                      <h3 className="text-xl font-semibold mb-4">{doc.title}</h3>
-                      <p className="text-gray-300 text-sm mb-6">{doc.description}</p>
-                      <Button className={`bg-${doc.gradient} hover:opacity-80 px-6 py-3 rounded-full font-semibold transition-all duration-300 mx-auto`}>
-                        <Download className="mr-2" />
-                        Télécharger
-                      </Button>
+              <ScrollReveal key={index} delay={index * 200}>
+                <motion.div 
+                  className="group cursor-pointer"
+                  initial={{ opacity: 0, y: 50, rotateX: 20 }}
+                  whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ 
+                    duration: 0.8, 
+                    delay: index * 0.2,
+                    type: "spring",
+                    stiffness: 100,
+                    damping: 20
+                  }}
+                  whileHover={{ 
+                    scale: 1.05,
+                    rotateY: [0, -5, 5, 0],
+                    transition: { duration: 0.8, ease: "easeInOut" }
+                  }}
+                >
+                  <motion.div 
+                    className="bg-gradient-to-r from-white/5 to-white/10 backdrop-blur-md border border-white/10 rounded-2xl p-8 transition-all duration-500 hover-glow relative overflow-hidden"
+                    initial={{ borderColor: 'rgba(255,255,255,0.1)' }}
+                    whileHover={{ 
+                      borderColor: index === 0 ? '#10B981' : index === 1 ? '#8B5CF6' : '#3B82F6',
+                      boxShadow: `0 20px 40px ${index === 0 ? 'rgba(16, 185, 129, 0.3)' : index === 1 ? 'rgba(139, 92, 246, 0.3)' : 'rgba(59, 130, 246, 0.3)'}`
+                    }}
+                  >
+                    {/* Animated background particles */}
+                    <motion.div 
+                      className="absolute inset-0 pointer-events-none"
+                      initial={{ opacity: 0 }}
+                      whileHover={{ opacity: 1 }}
+                      transition={{ duration: 0.3 }}
+                    >
+                      <motion.div
+                        className={`absolute top-4 right-4 w-2 h-2 rounded-full ${
+                          index === 0 ? 'bg-emerald-400' : 
+                          index === 1 ? 'bg-purple-400' : 
+                          'bg-blue-400'
+                        } opacity-60`}
+                        animate={{
+                          scale: [1, 1.5, 1],
+                          opacity: [0.6, 1, 0.6],
+                          x: [0, 10, -5, 0],
+                          y: [0, -5, 10, 0]
+                        }}
+                        transition={{
+                          duration: 3 + index,
+                          repeat: Infinity,
+                          ease: "easeInOut"
+                        }}
+                      />
+                      <motion.div
+                        className={`absolute bottom-6 left-4 w-1.5 h-1.5 rounded-full ${
+                          index === 0 ? 'bg-cyan-400' : 
+                          index === 1 ? 'bg-pink-400' : 
+                          'bg-indigo-400'
+                        } opacity-40`}
+                        animate={{
+                          scale: [1, 1.2, 1],
+                          opacity: [0.4, 0.8, 0.4],
+                          x: [0, -8, 12, 0],
+                          y: [0, 8, -4, 0]
+                        }}
+                        transition={{
+                          duration: 4 + index * 0.5,
+                          repeat: Infinity,
+                          ease: "easeInOut",
+                          delay: index * 0.5
+                        }}
+                      />
+                    </motion.div>
+
+                    <div className="text-center relative z-10">
+                      {/* Enhanced icon with 3D effects */}
+                      <motion.div 
+                        className={`w-16 h-16 bg-gradient-to-r ${
+                          index === 0 ? 'from-emerald-400 to-cyan-400' :
+                          index === 1 ? 'from-purple-400 to-pink-400' :
+                          'from-blue-400 to-indigo-400'
+                        } rounded-full flex items-center justify-center mx-auto mb-6 relative shadow-lg`}
+                        initial={{ rotateY: 0, rotateX: 0 }}
+                        whileHover={{
+                          rotateY: [0, 180, 360],
+                          rotateX: [0, 10, 0],
+                          scale: [1, 1.1, 1],
+                        }}
+                        transition={{ 
+                          duration: 1.2,
+                          ease: "easeInOut"
+                        }}
+                      >
+                        <motion.div
+                          initial={{ scale: 1, rotate: 0 }}
+                          whileHover={{ 
+                            scale: 1.2,
+                            rotate: [0, -10, 10, 0]
+                          }}
+                          transition={{ duration: 0.6 }}
+                        >
+                          <doc.icon className="text-2xl text-white drop-shadow-lg" />
+                        </motion.div>
+                        
+                        {/* Glow effect */}
+                        <motion.div
+                          className="absolute inset-0 rounded-full opacity-0 bg-white/20 blur-md"
+                          whileHover={{ 
+                            opacity: [0, 0.6, 0],
+                            scale: [1, 1.3, 1]
+                          }}
+                          transition={{ duration: 0.8, repeat: Infinity }}
+                        />
+                      </motion.div>
+                      
+                      {/* Animated title */}
+                      <motion.h3 
+                        className="text-xl font-semibold mb-4"
+                        initial={{ opacity: 0.8 }}
+                        whileHover={{ 
+                          opacity: 1,
+                          y: [-2, 0, -2, 0],
+                          color: index === 0 ? '#10B981' : index === 1 ? '#8B5CF6' : '#3B82F6'
+                        }}
+                        transition={{ duration: 0.5 }}
+                      >
+                        {doc.title}
+                      </motion.h3>
+                      
+                      {/* Description with subtle animation */}
+                      <motion.p 
+                        className="text-gray-300 text-sm mb-6"
+                        initial={{ opacity: 0.7 }}
+                        whileHover={{ opacity: 1 }}
+                        transition={{ duration: 0.3 }}
+                      >
+                        {doc.description}
+                      </motion.p>
+                      
+                      {/* Enhanced download button */}
+                      <motion.div
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
+                        transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                      >
+                        <Button 
+                          className={`bg-gradient-to-r ${
+                            index === 0 ? 'from-emerald-400 to-cyan-400 hover:from-emerald-500 hover:to-cyan-500' :
+                            index === 1 ? 'from-purple-400 to-pink-400 hover:from-purple-500 hover:to-pink-500' :
+                            'from-blue-400 to-indigo-400 hover:from-blue-500 hover:to-indigo-500'
+                          } px-6 py-3 rounded-full font-semibold transition-all duration-300 mx-auto shadow-lg hover:shadow-xl group/btn`}
+                        >
+                          <motion.div
+                            className="mr-2"
+                            animate={{ 
+                              y: [0, -2, 0],
+                            }}
+                            transition={{ 
+                              duration: 2,
+                              repeat: Infinity,
+                              ease: "easeInOut"
+                            }}
+                          >
+                            <Download className="group-hover/btn:rotate-12 transition-transform duration-300" />
+                          </motion.div>
+                          <span className="group-hover/btn:tracking-wide transition-all duration-300">
+                            Télécharger
+                          </span>
+                        </Button>
+                      </motion.div>
                     </div>
-                  </div>
-                </div>
+                    
+                    {/* Hover overlay with gradient effect */}
+                    <motion.div
+                      className={`absolute inset-0 bg-gradient-to-br ${
+                        index === 0 ? 'from-emerald-500/10 to-cyan-500/10' :
+                        index === 1 ? 'from-purple-500/10 to-pink-500/10' :
+                        'from-blue-500/10 to-indigo-500/10'
+                      } opacity-0 rounded-2xl`}
+                      whileHover={{ opacity: 1 }}
+                      transition={{ duration: 0.3 }}
+                    />
+                  </motion.div>
+                </motion.div>
               </ScrollReveal>
             ))}
           </div>
