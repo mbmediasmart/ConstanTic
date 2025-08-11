@@ -1236,9 +1236,400 @@ export default function Home() {
             </ScrollReveal>
           </div>
           
-          <ScrollReveal>
-            <Lightbox images={galleryImages} />
-          </ScrollReveal>
+          {/* Moving Gallery Bar */}
+          <div className="relative overflow-hidden mb-20">
+            <motion.div 
+              className="flex space-x-8 items-center"
+              animate={{
+                x: [0, -3000],
+              }}
+              transition={{
+                duration: 60,
+                repeat: Infinity,
+                ease: "linear"
+              }}
+            >
+              {/* First set of gallery items */}
+              <div className="flex space-x-8 items-center min-w-max">
+                <div className="group cursor-pointer min-w-[300px]">
+                  <div className="relative bg-white/10 backdrop-blur-md rounded-2xl p-4 hover:bg-white/20 transition-all duration-300 hover:scale-105 shadow-lg overflow-hidden">
+                    <img 
+                      src="/gallery/constantic-conference-1.jpg" 
+                      alt="ConstanTIC Conference 2024" 
+                      className="w-full h-48 object-cover rounded-xl"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-xl"></div>
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <h3 className="text-white font-semibold text-lg">Conférence Principale</h3>
+                      <p className="text-gray-200 text-sm">ConstanTIC 2024</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="group cursor-pointer min-w-[300px]">
+                  <div className="relative bg-white/10 backdrop-blur-md rounded-2xl p-4 hover:bg-white/20 transition-all duration-300 hover:scale-105 shadow-lg overflow-hidden">
+                    <img 
+                      src="/gallery/constantic-exhibition-1.jpg" 
+                      alt="ConstanTIC Exhibition" 
+                      className="w-full h-48 object-cover rounded-xl"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-xl"></div>
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <h3 className="text-white font-semibold text-lg">Stands d'Exposition</h3>
+                      <p className="text-gray-200 text-sm">Showcase Technologique</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="group cursor-pointer min-w-[300px]">
+                  <div className="relative bg-white/10 backdrop-blur-md rounded-2xl p-4 hover:bg-white/20 transition-all duration-300 hover:scale-105 shadow-lg overflow-hidden">
+                    <div className="relative">
+                      <img 
+                        src="/gallery/video-thumbnail.png" 
+                        alt="ConstanTIC Video Highlights" 
+                        className="w-full h-48 object-cover rounded-xl"
+                      />
+                      <div className="absolute inset-0 bg-black/30 rounded-xl flex items-center justify-center">
+                        <div className="w-16 h-16 bg-white/90 rounded-full flex items-center justify-center backdrop-blur-sm">
+                          <div className="w-0 h-0 border-l-[12px] border-l-[#1c1335] border-t-[8px] border-t-transparent border-b-[8px] border-b-transparent ml-1"></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-xl"></div>
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <h3 className="text-white font-semibold text-lg">Highlights Vidéo</h3>
+                      <p className="text-gray-200 text-sm">Moments Marquants</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="group cursor-pointer min-w-[300px]">
+                  <div className="relative bg-white/10 backdrop-blur-md rounded-2xl p-4 hover:bg-white/20 transition-all duration-300 hover:scale-105 shadow-lg overflow-hidden">
+                    <img 
+                      src="/gallery/constantic-interview-1.jpg" 
+                      alt="ConstanTIC Interview" 
+                      className="w-full h-48 object-cover rounded-xl"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-xl"></div>
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <h3 className="text-white font-semibold text-lg">Interviews</h3>
+                      <p className="text-gray-200 text-sm">Leaders Tech</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="group cursor-pointer min-w-[300px]">
+                  <div className="relative bg-white/10 backdrop-blur-md rounded-2xl p-4 hover:bg-white/20 transition-all duration-300 hover:scale-105 shadow-lg overflow-hidden">
+                    <img 
+                      src="/gallery/constantic-exhibition-2.jpg" 
+                      alt="ConstanTIC Exhibition Floor" 
+                      className="w-full h-48 object-cover rounded-xl"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-xl"></div>
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <h3 className="text-white font-semibold text-lg">Floor Exhibition</h3>
+                      <p className="text-gray-200 text-sm">Espace Expo</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="group cursor-pointer min-w-[300px]">
+                  <div className="relative bg-white/10 backdrop-blur-md rounded-2xl p-4 hover:bg-white/20 transition-all duration-300 hover:scale-105 shadow-lg overflow-hidden">
+                    <img 
+                      src="/gallery/constantic-exhibition-3.jpg" 
+                      alt="ConstanTIC Networking" 
+                      className="w-full h-48 object-cover rounded-xl"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-xl"></div>
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <h3 className="text-white font-semibold text-lg">Networking</h3>
+                      <p className="text-gray-200 text-sm">Échanges Professionnels</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="group cursor-pointer min-w-[300px]">
+                  <div className="relative bg-white/10 backdrop-blur-md rounded-2xl p-4 hover:bg-white/20 transition-all duration-300 hover:scale-105 shadow-lg overflow-hidden">
+                    <img 
+                      src="/gallery/constantic-awards-1.jpg" 
+                      alt="ConstanTIC Awards Ceremony" 
+                      className="w-full h-48 object-cover rounded-xl"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-xl"></div>
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <h3 className="text-white font-semibold text-lg">Cérémonie de Remise</h3>
+                      <p className="text-gray-200 text-sm">Prix d'Excellence</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="group cursor-pointer min-w-[300px]">
+                  <div className="relative bg-white/10 backdrop-blur-md rounded-2xl p-4 hover:bg-white/20 transition-all duration-300 hover:scale-105 shadow-lg overflow-hidden">
+                    <img 
+                      src="/gallery/constantic-exhibition-4.jpg" 
+                      alt="ConstanTIC Exhibition Hall" 
+                      className="w-full h-48 object-cover rounded-xl"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-xl"></div>
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <h3 className="text-white font-semibold text-lg">Hall d'Exposition</h3>
+                      <p className="text-gray-200 text-sm">Vue d'Ensemble</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="group cursor-pointer min-w-[300px]">
+                  <div className="relative bg-white/10 backdrop-blur-md rounded-2xl p-4 hover:bg-white/20 transition-all duration-300 hover:scale-105 shadow-lg overflow-hidden">
+                    <img 
+                      src="/gallery/constantic-conference-2.jpg" 
+                      alt="ConstanTIC Conference Hall" 
+                      className="w-full h-48 object-cover rounded-xl"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-xl"></div>
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <h3 className="text-white font-semibold text-lg">Salle de Conférence</h3>
+                      <p className="text-gray-200 text-sm">Sessions Plénières</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="group cursor-pointer min-w-[300px]">
+                  <div className="relative bg-white/10 backdrop-blur-md rounded-2xl p-4 hover:bg-white/20 transition-all duration-300 hover:scale-105 shadow-lg overflow-hidden">
+                    <img 
+                      src="/gallery/constantic-networking-1.jpg" 
+                      alt="ConstanTIC Tech Showcase" 
+                      className="w-full h-48 object-cover rounded-xl"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-xl"></div>
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <h3 className="text-white font-semibold text-lg">Showcase Tech</h3>
+                      <p className="text-gray-200 text-sm">Innovations Algériennes</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="group cursor-pointer min-w-[300px]">
+                  <div className="relative bg-white/10 backdrop-blur-md rounded-2xl p-4 hover:bg-white/20 transition-all duration-300 hover:scale-105 shadow-lg overflow-hidden">
+                    <img 
+                      src="/gallery/constantic-conference-3.jpg" 
+                      alt="ConstanTIC Conference Attendees" 
+                      className="w-full h-48 object-cover rounded-xl"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-xl"></div>
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <h3 className="text-white font-semibold text-lg">Participants</h3>
+                      <p className="text-gray-200 text-sm">Communauté Tech</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="group cursor-pointer min-w-[300px]">
+                  <div className="relative bg-white/10 backdrop-blur-md rounded-2xl p-4 hover:bg-white/20 transition-all duration-300 hover:scale-105 shadow-lg overflow-hidden">
+                    <img 
+                      src="/gallery/constantic-exhibition-5.jpg" 
+                      alt="ConstanTIC Innovation Hub" 
+                      className="w-full h-48 object-cover rounded-xl"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-xl"></div>
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <h3 className="text-white font-semibold text-lg">Hub Innovation</h3>
+                      <p className="text-gray-200 text-sm">Startups & Tech</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Duplicate set for seamless loop */}
+              <div className="flex space-x-8 items-center min-w-max">
+                <div className="group cursor-pointer min-w-[300px]">
+                  <div className="relative bg-white/10 backdrop-blur-md rounded-2xl p-4 hover:bg-white/20 transition-all duration-300 hover:scale-105 shadow-lg overflow-hidden">
+                    <img 
+                      src="/gallery/constantic-conference-1.jpg" 
+                      alt="ConstanTIC Conference 2024" 
+                      className="w-full h-48 object-cover rounded-xl"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-xl"></div>
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <h3 className="text-white font-semibold text-lg">Conférence Principale</h3>
+                      <p className="text-gray-200 text-sm">ConstanTIC 2024</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="group cursor-pointer min-w-[300px]">
+                  <div className="relative bg-white/10 backdrop-blur-md rounded-2xl p-4 hover:bg-white/20 transition-all duration-300 hover:scale-105 shadow-lg overflow-hidden">
+                    <img 
+                      src="/gallery/constantic-exhibition-1.jpg" 
+                      alt="ConstanTIC Exhibition" 
+                      className="w-full h-48 object-cover rounded-xl"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-xl"></div>
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <h3 className="text-white font-semibold text-lg">Stands d'Exposition</h3>
+                      <p className="text-gray-200 text-sm">Showcase Technologique</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="group cursor-pointer min-w-[300px]">
+                  <div className="relative bg-white/10 backdrop-blur-md rounded-2xl p-4 hover:bg-white/20 transition-all duration-300 hover:scale-105 shadow-lg overflow-hidden">
+                    <div className="relative">
+                      <img 
+                        src="/gallery/video-thumbnail.png" 
+                        alt="ConstanTIC Video Highlights" 
+                        className="w-full h-48 object-cover rounded-xl"
+                      />
+                      <div className="absolute inset-0 bg-black/30 rounded-xl flex items-center justify-center">
+                        <div className="w-16 h-16 bg-white/90 rounded-full flex items-center justify-center backdrop-blur-sm">
+                          <div className="w-0 h-0 border-l-[12px] border-l-[#1c1335] border-t-[8px] border-t-transparent border-b-[8px] border-b-transparent ml-1"></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-xl"></div>
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <h3 className="text-white font-semibold text-lg">Highlights Vidéo</h3>
+                      <p className="text-gray-200 text-sm">Moments Marquants</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="group cursor-pointer min-w-[300px]">
+                  <div className="relative bg-white/10 backdrop-blur-md rounded-2xl p-4 hover:bg-white/20 transition-all duration-300 hover:scale-105 shadow-lg overflow-hidden">
+                    <img 
+                      src="/gallery/constantic-interview-1.jpg" 
+                      alt="ConstanTIC Interview" 
+                      className="w-full h-48 object-cover rounded-xl"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-xl"></div>
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <h3 className="text-white font-semibold text-lg">Interviews</h3>
+                      <p className="text-gray-200 text-sm">Leaders Tech</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="group cursor-pointer min-w-[300px]">
+                  <div className="relative bg-white/10 backdrop-blur-md rounded-2xl p-4 hover:bg-white/20 transition-all duration-300 hover:scale-105 shadow-lg overflow-hidden">
+                    <img 
+                      src="/gallery/constantic-exhibition-2.jpg" 
+                      alt="ConstanTIC Exhibition Floor" 
+                      className="w-full h-48 object-cover rounded-xl"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-xl"></div>
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <h3 className="text-white font-semibold text-lg">Floor Exhibition</h3>
+                      <p className="text-gray-200 text-sm">Espace Expo</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="group cursor-pointer min-w-[300px]">
+                  <div className="relative bg-white/10 backdrop-blur-md rounded-2xl p-4 hover:bg-white/20 transition-all duration-300 hover:scale-105 shadow-lg overflow-hidden">
+                    <img 
+                      src="/gallery/constantic-exhibition-3.jpg" 
+                      alt="ConstanTIC Networking" 
+                      className="w-full h-48 object-cover rounded-xl"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-xl"></div>
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <h3 className="text-white font-semibold text-lg">Networking</h3>
+                      <p className="text-gray-200 text-sm">Échanges Professionnels</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="group cursor-pointer min-w-[300px]">
+                  <div className="relative bg-white/10 backdrop-blur-md rounded-2xl p-4 hover:bg-white/20 transition-all duration-300 hover:scale-105 shadow-lg overflow-hidden">
+                    <img 
+                      src="/gallery/constantic-awards-1.jpg" 
+                      alt="ConstanTIC Awards Ceremony" 
+                      className="w-full h-48 object-cover rounded-xl"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-xl"></div>
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <h3 className="text-white font-semibold text-lg">Cérémonie de Remise</h3>
+                      <p className="text-gray-200 text-sm">Prix d'Excellence</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="group cursor-pointer min-w-[300px]">
+                  <div className="relative bg-white/10 backdrop-blur-md rounded-2xl p-4 hover:bg-white/20 transition-all duration-300 hover:scale-105 shadow-lg overflow-hidden">
+                    <img 
+                      src="/gallery/constantic-exhibition-4.jpg" 
+                      alt="ConstanTIC Exhibition Hall" 
+                      className="w-full h-48 object-cover rounded-xl"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-xl"></div>
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <h3 className="text-white font-semibold text-lg">Hall d'Exposition</h3>
+                      <p className="text-gray-200 text-sm">Vue d'Ensemble</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="group cursor-pointer min-w-[300px]">
+                  <div className="relative bg-white/10 backdrop-blur-md rounded-2xl p-4 hover:bg-white/20 transition-all duration-300 hover:scale-105 shadow-lg overflow-hidden">
+                    <img 
+                      src="/gallery/constantic-conference-2.jpg" 
+                      alt="ConstanTIC Conference Hall" 
+                      className="w-full h-48 object-cover rounded-xl"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-xl"></div>
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <h3 className="text-white font-semibold text-lg">Salle de Conférence</h3>
+                      <p className="text-gray-200 text-sm">Sessions Plénières</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="group cursor-pointer min-w-[300px]">
+                  <div className="relative bg-white/10 backdrop-blur-md rounded-2xl p-4 hover:bg-white/20 transition-all duration-300 hover:scale-105 shadow-lg overflow-hidden">
+                    <img 
+                      src="/gallery/constantic-networking-1.jpg" 
+                      alt="ConstanTIC Tech Showcase" 
+                      className="w-full h-48 object-cover rounded-xl"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-xl"></div>
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <h3 className="text-white font-semibold text-lg">Showcase Tech</h3>
+                      <p className="text-gray-200 text-sm">Innovations Algériennes</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="group cursor-pointer min-w-[300px]">
+                  <div className="relative bg-white/10 backdrop-blur-md rounded-2xl p-4 hover:bg-white/20 transition-all duration-300 hover:scale-105 shadow-lg overflow-hidden">
+                    <img 
+                      src="/gallery/constantic-conference-3.jpg" 
+                      alt="ConstanTIC Conference Attendees" 
+                      className="w-full h-48 object-cover rounded-xl"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-xl"></div>
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <h3 className="text-white font-semibold text-lg">Participants</h3>
+                      <p className="text-gray-200 text-sm">Communauté Tech</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="group cursor-pointer min-w-[300px]">
+                  <div className="relative bg-white/10 backdrop-blur-md rounded-2xl p-4 hover:bg-white/20 transition-all duration-300 hover:scale-105 shadow-lg overflow-hidden">
+                    <img 
+                      src="/gallery/constantic-exhibition-5.jpg" 
+                      alt="ConstanTIC Innovation Hub" 
+                      className="w-full h-48 object-cover rounded-xl"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-xl"></div>
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <h3 className="text-white font-semibold text-lg">Hub Innovation</h3>
+                      <p className="text-gray-200 text-sm">Startups & Tech</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </section>
       {/* Documents Section */}
