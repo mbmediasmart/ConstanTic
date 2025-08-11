@@ -348,26 +348,143 @@ export default function Home() {
         
         {/* Floating Tech Elements */}
         <div className="absolute inset-0 overflow-hidden">
+          {/* Circuit Board Pattern */}
           <motion.div 
-            className="absolute top-20 left-10 w-20 h-20 border border-constantic-teal/30 rounded-full"
-            animate={{ y: [0, -10, 0] }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-          />
+            className="absolute top-20 left-10 w-20 h-20 border-2 border-[#00ffce]/40 rounded-lg"
+            animate={{ 
+              y: [0, -15, 0],
+              rotate: [0, 90, 0],
+              borderColor: ["rgba(0, 255, 206, 0.4)", "rgba(28, 19, 53, 0.6)", "rgba(0, 255, 206, 0.4)"]
+            }}
+            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          >
+            {/* Inner circuit lines */}
+            <div className="absolute inset-2 border border-[#00ffce]/20 rounded-sm">
+              <div className="absolute top-1/2 left-0 right-0 h-0.5 bg-[#00ffce]/30"></div>
+              <div className="absolute left-1/2 top-0 bottom-0 w-0.5 bg-[#00ffce]/30"></div>
+            </div>
+          </motion.div>
+
+          {/* Hexagonal Tech Form */}
           <motion.div 
-            className="absolute top-40 right-20 w-16 h-16 border border-constantic-violet/30 rounded-lg rotate-45"
-            animate={{ y: [0, -10, 0] }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-          />
+            className="absolute top-40 right-20 w-16 h-16 rotate-45"
+            animate={{ 
+              y: [0, -12, 0],
+              rotate: [45, 135, 45],
+              scale: [1, 1.1, 1]
+            }}
+            transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+          >
+            <div className="w-full h-full border-2 border-[#1c1335]/50 bg-[#00ffce]/10 backdrop-blur-sm" 
+                 style={{ clipPath: "polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%)" }}>
+            </div>
+          </motion.div>
+
+          {/* Processor Chip Design */}
           <motion.div 
-            className="absolute bottom-40 left-20 w-12 h-12 border border-constantic-pink/30 rounded-full"
-            animate={{ y: [0, -10, 0] }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-          />
+            className="absolute bottom-40 left-20 w-14 h-14 border-2 border-[#00ffce]/50 bg-[#1c1335]/20 backdrop-blur-md rounded-sm"
+            animate={{ 
+              y: [0, -10, 0],
+              boxShadow: [
+                "0 0 10px rgba(0, 255, 206, 0.2)",
+                "0 0 20px rgba(0, 255, 206, 0.5)",
+                "0 0 10px rgba(0, 255, 206, 0.2)"
+              ]
+            }}
+            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+          >
+            {/* Processor pins */}
+            <div className="absolute -left-1 top-1 bottom-1 w-0.5 bg-[#00ffce]/40"></div>
+            <div className="absolute -right-1 top-1 bottom-1 w-0.5 bg-[#00ffce]/40"></div>
+            <div className="absolute left-1 -top-1 right-1 h-0.5 bg-[#00ffce]/40"></div>
+            <div className="absolute left-1 -bottom-1 right-1 h-0.5 bg-[#00ffce]/40"></div>
+            {/* Inner grid */}
+            <div className="absolute inset-2 border border-[#00ffce]/30 rounded-sm">
+              <div className="absolute top-1/3 left-0 right-0 h-px bg-[#00ffce]/20"></div>
+              <div className="absolute top-2/3 left-0 right-0 h-px bg-[#00ffce]/20"></div>
+              <div className="absolute left-1/3 top-0 bottom-0 w-px bg-[#00ffce]/20"></div>
+              <div className="absolute left-2/3 top-0 bottom-0 w-px bg-[#00ffce]/20"></div>
+            </div>
+          </motion.div>
+
+          {/* Digital Display Frame */}
           <motion.div 
-            className="absolute bottom-20 right-40 w-24 h-24 border border-constantic-blue/30 rounded-lg"
-            animate={{ y: [0, -10, 0] }}
+            className="absolute bottom-20 right-40 w-24 h-16 border-2 border-[#00ffce]/40 bg-[#1c1335]/30 backdrop-blur-sm rounded-md"
+            animate={{ 
+              y: [0, -8, 0],
+              borderColor: ["rgba(0, 255, 206, 0.4)", "rgba(0, 255, 206, 0.8)", "rgba(0, 255, 206, 0.4)"]
+            }}
             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
-          />
+          >
+            {/* Screen content */}
+            <div className="absolute inset-1 bg-[#1c1335]/50 rounded-sm flex items-center justify-center">
+              <div className="w-4 h-4 border border-[#00ffce]/60 rounded-full animate-pulse"></div>
+            </div>
+            {/* Screen bezel */}
+            <div className="absolute -top-0.5 left-2 right-2 h-1 bg-[#00ffce]/20 rounded-t"></div>
+          </motion.div>
+
+          {/* Network Node Connector */}
+          <motion.div 
+            className="absolute top-32 right-32 w-12 h-12"
+            animate={{ 
+              rotate: [0, 360],
+              scale: [1, 1.2, 1]
+            }}
+            transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+          >
+            <div className="w-full h-full border-2 border-[#00ffce]/50 rounded-full bg-[#1c1335]/20 backdrop-blur-sm relative">
+              {/* Connection points */}
+              <div className="absolute top-0 left-1/2 w-2 h-2 bg-[#00ffce]/70 rounded-full transform -translate-x-1/2 -translate-y-1"></div>
+              <div className="absolute bottom-0 left-1/2 w-2 h-2 bg-[#00ffce]/70 rounded-full transform -translate-x-1/2 translate-y-1"></div>
+              <div className="absolute left-0 top-1/2 w-2 h-2 bg-[#00ffce]/70 rounded-full transform -translate-x-1 -translate-y-1/2"></div>
+              <div className="absolute right-0 top-1/2 w-2 h-2 bg-[#00ffce]/70 rounded-full transform translate-x-1 -translate-y-1/2"></div>
+            </div>
+          </motion.div>
+
+          {/* Data Stream Visualization */}
+          <motion.div 
+            className="absolute bottom-32 left-32 w-18 h-8"
+            animate={{ 
+              opacity: [0.3, 0.8, 0.3],
+              y: [0, -5, 0]
+            }}
+            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 2.5 }}
+          >
+            <div className="flex space-x-1 items-center">
+              <motion.div 
+                className="w-2 h-6 bg-[#00ffce]/60 rounded-sm"
+                animate={{ height: ["1.5rem", "1rem", "1.5rem"] }}
+                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+              ></motion.div>
+              <motion.div 
+                className="w-2 h-4 bg-[#00ffce]/40 rounded-sm"
+                animate={{ height: ["1rem", "1.5rem", "1rem"] }}
+                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
+              ></motion.div>
+              <motion.div 
+                className="w-2 h-5 bg-[#00ffce]/50 rounded-sm"
+                animate={{ height: ["1.25rem", "0.75rem", "1.25rem"] }}
+                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
+              ></motion.div>
+            </div>
+          </motion.div>
+
+          {/* Binary Code Animation */}
+          <motion.div 
+            className="absolute top-60 left-40 text-[#00ffce]/30 font-mono text-xs"
+            animate={{ 
+              opacity: [0.3, 0.7, 0.3],
+              y: [0, -20, 0]
+            }}
+            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+          >
+            <div className="space-y-1">
+              <div>1010</div>
+              <div>0110</div>
+              <div>1101</div>
+            </div>
+          </motion.div>
         </div>
         
         <div className="container mx-auto px-4 text-center relative z-10">
