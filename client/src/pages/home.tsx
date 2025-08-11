@@ -1143,12 +1143,36 @@ export default function Home() {
                               </span>
                             </Button>
                           </a>
+                        ) : index === 1 ? (
+                          <a 
+                            href="/api/download/dossier-presse" 
+                            download="Dossier-Presse-ConstanTIC-2025.pdf"
+                            className="inline-block"
+                          >
+                            <Button 
+                              className={`bg-gradient-to-r from-purple-400 to-pink-400 hover:from-purple-500 hover:to-pink-500 px-6 py-3 rounded-full font-semibold transition-all duration-300 mx-auto shadow-lg hover:shadow-xl group/btn`}
+                            >
+                              <motion.div
+                                className="mr-2"
+                                animate={{ 
+                                  y: [0, -2, 0],
+                                }}
+                                transition={{ 
+                                  duration: 2,
+                                  repeat: Infinity,
+                                  ease: "easeInOut"
+                                }}
+                              >
+                                <Download className="group-hover/btn:rotate-12 transition-transform duration-300" />
+                              </motion.div>
+                              <span className="group-hover/btn:tracking-wide transition-all duration-300">
+                                Télécharger
+                              </span>
+                            </Button>
+                          </a>
                         ) : (
                           <Button 
-                            className={`bg-gradient-to-r ${
-                              index === 1 ? 'from-purple-400 to-pink-400 hover:from-purple-500 hover:to-pink-500' :
-                              'from-blue-400 to-indigo-400 hover:from-blue-500 hover:to-indigo-500'
-                            } px-6 py-3 rounded-full font-semibold transition-all duration-300 mx-auto shadow-lg hover:shadow-xl group/btn opacity-50 cursor-not-allowed`}
+                            className={`bg-gradient-to-r from-blue-400 to-indigo-400 hover:from-blue-500 hover:to-indigo-500 px-6 py-3 rounded-full font-semibold transition-all duration-300 mx-auto shadow-lg hover:shadow-xl group/btn opacity-50 cursor-not-allowed`}
                             disabled
                           >
                             <motion.div

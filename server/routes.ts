@@ -25,6 +25,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
     });
   });
 
+  // Route for downloading the ConstanTIC 2025 press kit
+  app.get('/api/download/dossier-presse', (req, res) => {
+    const filePath = path.join(process.cwd(), 'attached_assets', 'Dossier-Presse-ConstanTIC-2025_1754913355416.pdf');
+    
+    res.setHeader('Content-Disposition', 'attachment; filename="Dossier-Presse-ConstanTIC-2025.pdf"');
+    res.setHeader('Content-Type', 'application/pdf');
+    
+    res.download(filePath, 'Dossier-Presse-ConstanTIC-2025.pdf', (err) => {
+      if (err) {
+        console.error('Error downloading file:', err);
+        res.status(404).json({ error: 'Fichier non trouvé' });
+      }
+    });
+  });
+
   const httpServer = createServer(app);
 
   return httpServer;
