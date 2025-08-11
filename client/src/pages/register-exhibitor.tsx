@@ -121,7 +121,7 @@ export default function RegisterExhibitor() {
             </span>
           </h1>
           <p className="text-xl text-white/80 max-w-3xl mx-auto">
-            Rejoignez ConstanTIC 2025 et présentez vos innovations à plus de 4000 professionnels du secteur technologique algérien.
+            Merci de renseigner les informations ci-dessous. (*) champs obligatoires.
           </p>
         </motion.div>
 
@@ -142,7 +142,7 @@ export default function RegisterExhibitor() {
               </motion.div>
               <h2 className="text-3xl font-bold text-white mb-4">Demande envoyée avec succès !</h2>
               <p className="text-white/80 text-lg mb-6">
-                Merci pour votre inscription. Notre équipe vous contactera sous 48h pour finaliser votre participation à ConstanTIC 2025.
+                ✅ Merci ! Votre demande a été envoyée. Nous vous contacterons prochainement.
               </p>
               <p className="text-[#00ffce] text-sm">
                 Redirection vers l'accueil dans quelques secondes...
@@ -153,169 +153,124 @@ export default function RegisterExhibitor() {
           <ScrollReveal>
             <form 
               onSubmit={handleSubmit} 
-              className="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 space-y-6" 
+              className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 space-y-5" 
               noValidate
             >
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* Responsable */}
-                <div>
-                  <label className="flex items-center text-white mb-3 font-semibold">
-                    <User className="mr-2 text-[#00ffce]" size={20} />
-                    Nom & prénom du responsable *
-                  </label>
-                  <input 
-                    name="responsable" 
-                    type="text" 
-                    required 
-                    className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-[#00ffce] transition-all duration-300" 
-                    placeholder="Ex: Ahmed Ben Ali" 
-                  />
-                </div>
-
-                {/* Société */}
-                <div>
-                  <label className="flex items-center text-white mb-3 font-semibold">
-                    <Building className="mr-2 text-[#00ffce]" size={20} />
-                    Nom de la société / marque *
-                  </label>
-                  <input 
-                    name="societe" 
-                    type="text" 
-                    required 
-                    className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-[#00ffce] transition-all duration-300" 
-                    placeholder="Ex: TechPlus Algeria" 
-                  />
-                </div>
-
-                {/* Secteur */}
-                <div>
-                  <label className="flex items-center text-white mb-3 font-semibold">
-                    <Briefcase className="mr-2 text-[#00ffce]" size={20} />
-                    Secteur d'activité *
-                  </label>
-                  <input 
-                    name="secteur" 
-                    type="text" 
-                    required 
-                    className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-[#00ffce] transition-all duration-300" 
-                    placeholder="Ex: Cybersécurité, Cloud, IA, IoT..." 
-                  />
-                </div>
-
-                {/* Email */}
-                <div>
-                  <label className="flex items-center text-white mb-3 font-semibold">
-                    <Mail className="mr-2 text-[#00ffce]" size={20} />
-                    Adresse email *
-                  </label>
-                  <input 
-                    name="email" 
-                    type="email" 
-                    required 
-                    className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-[#00ffce] transition-all duration-300" 
-                    placeholder="contact@votresociete.dz" 
-                  />
-                </div>
-
-                {/* Téléphone */}
-                <div>
-                  <label className="flex items-center text-white mb-3 font-semibold">
-                    <Phone className="mr-2 text-[#00ffce]" size={20} />
-                    Numéro de téléphone *
-                  </label>
-                  <input 
-                    name="telephone" 
-                    type="tel" 
-                    required 
-                    className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-[#00ffce] transition-all duration-300" 
-                    placeholder="+213 560 00 00 00" 
-                  />
-                </div>
-
-                {/* Site web */}
-                <div>
-                  <label className="flex items-center text-white mb-3 font-semibold">
-                    <Globe className="mr-2 text-[#00ffce]" size={20} />
-                    Site web ou page réseau social *
-                  </label>
-                  <input 
-                    name="site" 
-                    type="url" 
-                    required 
-                    className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-[#00ffce] transition-all duration-300" 
-                    placeholder="https://votresite.dz" 
-                  />
-                </div>
-              </div>
-
-              {/* Type de stand */}
               <div>
-                <label className="flex items-center text-white mb-4 font-semibold">
-                  <FileText className="mr-2 text-[#00ffce]" size={20} />
-                  Type de stand souhaité *
-                </label>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <label className="flex items-center gap-3 text-white bg-white/5 rounded-lg p-4 border border-white/20 hover:bg-white/10 transition-all cursor-pointer">
+                <label className="block text-white mb-2">Nom & prénom du responsable *</label>
+                <input 
+                  name="responsable" 
+                  type="text" 
+                  required 
+                  className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-[#00ffce]" 
+                  placeholder="Ex: Ahmed Ben Ali" 
+                />
+              </div>
+              
+              <div>
+                <label className="block text-white mb-2">Nom de la société / marque *</label>
+                <input 
+                  name="societe" 
+                  type="text" 
+                  required 
+                  className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-[#00ffce]" 
+                  placeholder="Ex: TechPlus" 
+                />
+              </div>
+              
+              <div>
+                <label className="block text-white mb-2">Secteur d'activité *</label>
+                <input 
+                  name="secteur" 
+                  type="text" 
+                  required 
+                  className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-[#00ffce]" 
+                  placeholder="Ex: Cybersécurité, Cloud, IA..." 
+                />
+              </div>
+              
+              <div>
+                <label className="block text-white mb-2">Email *</label>
+                <input 
+                  name="email" 
+                  type="email" 
+                  required 
+                  className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-[#00ffce]" 
+                  placeholder="exemple@domaine.com" 
+                />
+              </div>
+              
+              <div>
+                <label className="block text-white mb-2">Numéro de téléphone *</label>
+                <input 
+                  name="telephone" 
+                  type="tel" 
+                  required 
+                  className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-[#00ffce]" 
+                  placeholder="Ex: +213 560 00 00 00" 
+                />
+              </div>
+              
+              <div>
+                <label className="block text-white mb-2">Site web ou page réseau social *</label>
+                <input 
+                  name="site" 
+                  type="url" 
+                  required 
+                  className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-[#00ffce]" 
+                  placeholder="https://votresite.dz ou lien de page" 
+                />
+              </div>
+              
+              <div>
+                <label className="block text-white mb-2">Type de stand souhaité *</label>
+                <div className="flex gap-4">
+                  <label className="inline-flex items-center gap-2 text-white">
                     <input type="radio" name="standType" value="amenage" required className="accent-[#00ffce]" />
-                    <div>
-                      <div className="font-semibold">Stand Aménagé</div>
-                      <div className="text-sm text-white/70">Clé en main</div>
-                    </div>
+                    <span>Aménagé</span>
                   </label>
-                  <label className="flex items-center gap-3 text-white bg-white/5 rounded-lg p-4 border border-white/20 hover:bg-white/10 transition-all cursor-pointer">
+                  <label className="inline-flex items-center gap-2 text-white">
                     <input type="radio" name="standType" value="nu" required className="accent-[#00ffce]" />
-                    <div>
-                      <div className="font-semibold">Stand Nu</div>
-                      <div className="text-sm text-white/70">À aménager</div>
-                    </div>
-                  </label>
-                  <label className="flex items-center gap-3 text-white bg-white/5 rounded-lg p-4 border border-white/20 hover:bg-white/10 transition-all cursor-pointer">
-                    <input type="radio" name="standType" value="premium" required className="accent-[#00ffce]" />
-                    <div>
-                      <div className="font-semibold">Stand Premium</div>
-                      <div className="text-sm text-white/70">Luxe</div>
-                    </div>
+                    <span>Nu</span>
                   </label>
                 </div>
               </div>
-
-              {/* Description */}
+              
               <div>
-                <label className="flex items-center text-white mb-3 font-semibold">
-                  <FileText className="mr-2 text-[#00ffce]" size={20} />
-                  Description de votre activité (optionnel)
-                </label>
+                <label className="block text-white mb-2">Description de vos services / produits (optionnel)</label>
                 <textarea 
                   name="description" 
-                  rows={4}
-                  className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-[#00ffce] transition-all duration-300 resize-none" 
-                  placeholder="Décrivez brièvement vos produits/services et ce que vous souhaitez présenter au salon..."
+                  rows={4} 
+                  className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-[#00ffce]" 
+                  placeholder="Détaillez brièvement vos solutions..." 
                 />
               </div>
 
-              {/* Submit Button */}
-              <div className="text-center pt-6">
-                <Button
-                  type="submit"
-                  disabled={sending}
-                  className="bg-gradient-to-r from-[#00ffce] to-blue-500 hover:from-blue-500 hover:to-[#00ffce] px-12 py-4 rounded-full font-bold text-lg text-white shadow-lg hover:shadow-xl transition-all duration-300 disabled:opacity-50"
+              <div className="flex items-center justify-between gap-4 pt-2">
+                <Link href="/">
+                  <Button 
+                    type="button" 
+                    variant="ghost" 
+                    className="px-5 py-3 rounded-lg border border-white/20 text-white hover:bg-white/10"
+                  >
+                    Annuler
+                  </Button>
+                </Link>
+                <Button 
+                  type="submit" 
+                  disabled={sending} 
+                  className="px-6 py-3 rounded-lg bg-gradient-to-r from-[#00ffce] to-[#1c1335] text-white font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300 disabled:opacity-60"
                 >
                   {sending ? (
                     <motion.div
                       animate={{ rotate: 360 }}
                       transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                      className="w-6 h-6 border-2 border-white border-t-transparent rounded-full mr-2"
+                      className="w-5 h-5 border-2 border-white border-t-transparent rounded-full mr-2"
                     />
-                  ) : (
-                    <Building className="mr-2" />
-                  )}
-                  {sending ? "Envoi en cours..." : "Envoyer ma demande"}
+                  ) : null}
+                  {sending ? "Envoi..." : "Envoyer la demande"}
                 </Button>
               </div>
-
-              <p className="text-center text-white/60 text-sm">
-                * Champs obligatoires. Vos données sont traitées en conformité avec notre politique de confidentialité.
-              </p>
             </form>
           </ScrollReveal>
         )}
