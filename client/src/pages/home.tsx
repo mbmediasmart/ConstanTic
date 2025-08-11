@@ -175,11 +175,11 @@ export default function Home() {
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
         />
         
-        <div className="container mx-auto px-4 py-2 relative z-10">
+        <div className="container mx-auto px-4 py-4 relative z-10">
           <motion.img
             src={bannerImagePath}
             alt="ConstanTIC 2025 Banner"
-            className="w-full h-16 md:h-20 object-cover rounded-lg shadow-lg"
+            className="w-full h-24 md:h-32 object-cover rounded-lg shadow-lg"
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 1, delay: 0.3 }}
@@ -221,7 +221,7 @@ export default function Home() {
       </motion.div>
 
       {/* Navigation */}
-      <nav className={`fixed top-16 md:top-20 w-full z-50 transition-all duration-300 ${navbarBg ? 'glass-effect border-b border-white/10' : ''}`}>
+      <nav className={`fixed top-32 md:top-40 w-full z-50 transition-all duration-300 ${navbarBg ? 'glass-effect border-b border-white/10' : ''}`}>
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
@@ -268,7 +268,7 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-[#1c1335] via-[#1c1335] to-[#00ffce] tech-pattern pt-32 md:pt-36">
+      <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-[#1c1335] via-[#1c1335] to-[#00ffce] tech-pattern pt-48 md:pt-56">
         <div className="absolute inset-0 bg-black/20"></div>
         
         {/* Floating Tech Elements */}
