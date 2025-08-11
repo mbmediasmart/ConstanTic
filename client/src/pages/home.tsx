@@ -573,20 +573,7 @@ export default function Home() {
                   transition={{ duration: 0.8, delay: 0.5 }}
                 />
                 
-                {/* Subtle glow ring around logo */}
-                <motion.div
-                  className="absolute inset-0 rounded-full border-2 border-transparent bg-gradient-to-r from-[#00ffce] via-transparent to-[#1c1335] opacity-30"
-                  animate={{
-                    rotate: 360,
-                    scale: [1, 1.05, 1],
-                    opacity: [0.3, 0.6, 0.3]
-                  }}
-                  transition={{
-                    duration: 12,
-                    repeat: Infinity,
-                    ease: "linear"
-                  }}
-                />
+
               </motion.div>
             </motion.div>
             
@@ -2012,9 +1999,8 @@ export default function Home() {
                 <img 
                   src={constanticLogoPath} 
                   alt="ConstanTIC Logo" 
-                  className="w-16 h-16 object-contain"
+                  className="w-25 h-16 object-contain"
                 />
-                <span className="text-2xl font-bold">ConstanTIC</span>
               </div>
               <p className="text-gray-300 mb-6 max-w-md">
                 L'événement technologique qui redéfinit l'avenir du numérique en Algérie. 
