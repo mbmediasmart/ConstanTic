@@ -29,7 +29,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { CountdownTimer } from '@/components/countdown-timer';
 import { Lightbox } from '@/components/lightbox';
 import { ScrollReveal } from '@/components/scroll-reveal';
-import constanticLogoPath from '@assets/Constantic logo BLANC-01-02[1]_1754901677432.png';
+import constanticLogoPath from '@assets/Constantic logo BLANC-01-02[1]_1754902337600.png';
 
 export default function Home() {
   const [navbarBg, setNavbarBg] = useState(false);
@@ -118,10 +118,31 @@ export default function Home() {
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              <div className="w-12 h-12 bg-gradient-to-r from-constantic-teal to-constantic-blue rounded-lg flex items-center justify-center">
-                <Microchip className="text-xl text-white" />
-              </div>
-              <span className="text-xl font-bold">ConstanTIC</span>
+              <motion.button
+                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                className="cursor-pointer"
+                whileHover={{ 
+                  scale: 1.05,
+                  rotate: [0, -2, 2, -2, 0],
+                  transition: { duration: 0.6 }
+                }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <motion.img
+                  src={constanticLogoPath}
+                  alt="ConstanTIC Logo"
+                  className="w-32 h-12 object-contain"
+                  animate={{
+                    filter: ["brightness(1)", "brightness(1.2)", "brightness(1)"],
+                    y: [0, -2, 0],
+                  }}
+                  transition={{
+                    duration: 3,
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                  }}
+                />
+              </motion.button>
             </div>
             
             <div className="hidden md:flex items-center space-x-8">
@@ -169,16 +190,105 @@ export default function Home() {
         
         <div className="container mx-auto px-4 text-center relative z-10">
           <div className="max-w-4xl mx-auto">
-            {/* Logo Animation */}
+            {/* Logo Animation with Floating Particles */}
             <motion.div 
-              className="mb-8"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
+              className="mb-8 relative"
+              initial={{ opacity: 0, y: 30, scale: 0.8 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 1, ease: "easeOut" }}
             >
-              <div className="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-r from-constantic-teal to-constantic-blue rounded-2xl mb-6 animate-glow">
-                <Microchip className="text-3xl text-white" />
+              {/* Floating particles around logo */}
+              <div className="absolute inset-0 overflow-hidden pointer-events-none">
+                <motion.div
+                  className="absolute -top-10 -left-10 w-4 h-4 bg-gradient-to-r from-constantic-teal to-constantic-blue rounded-full opacity-60"
+                  animate={{
+                    x: [0, 20, -10, 0],
+                    y: [0, -15, 10, 0],
+                    scale: [1, 1.2, 0.8, 1],
+                    opacity: [0.6, 1, 0.4, 0.6]
+                  }}
+                  transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                />
+                <motion.div
+                  className="absolute -top-5 -right-8 w-3 h-3 bg-gradient-to-r from-constantic-violet to-constantic-pink rounded-full opacity-70"
+                  animate={{
+                    x: [0, -15, 25, 0],
+                    y: [0, 20, -5, 0],
+                    scale: [1, 0.8, 1.3, 1],
+                    opacity: [0.7, 1, 0.3, 0.7]
+                  }}
+                  transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+                />
+                <motion.div
+                  className="absolute -bottom-8 -left-12 w-5 h-5 bg-gradient-to-r from-constantic-blue to-constantic-violet rounded-full opacity-50"
+                  animate={{
+                    x: [0, 30, -20, 0],
+                    y: [0, -25, 15, 0],
+                    scale: [1, 1.5, 0.7, 1],
+                    opacity: [0.5, 0.9, 0.2, 0.5]
+                  }}
+                  transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+                />
+                <motion.div
+                  className="absolute -bottom-6 -right-10 w-2 h-2 bg-gradient-to-r from-constantic-pink to-constantic-teal rounded-full opacity-80"
+                  animate={{
+                    x: [0, -25, 15, 0],
+                    y: [0, 30, -10, 0],
+                    scale: [1, 1.4, 0.6, 1],
+                    opacity: [0.8, 1, 0.4, 0.8]
+                  }}
+                  transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+                />
               </div>
+
+              <motion.div
+                className="inline-block mb-6 relative z-10 logo-3d"
+                animate={{
+                  y: [0, -12, 0],
+                  rotateY: [0, 8, -8, 0],
+                  rotateX: [0, 3, -3, 0],
+                  filter: [
+                    "drop-shadow(0 0 15px rgba(26, 188, 200, 0.4)) brightness(1)",
+                    "drop-shadow(0 0 35px rgba(26, 188, 200, 0.7)) drop-shadow(0 0 15px rgba(139, 92, 246, 0.3)) brightness(1.1)",
+                    "drop-shadow(0 0 15px rgba(26, 188, 200, 0.4)) brightness(1)"
+                  ]
+                }}
+                transition={{
+                  duration: 5,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+                whileHover={{
+                  scale: 1.08,
+                  rotateZ: [0, -3, 3, -3, 0],
+                  filter: "drop-shadow(0 0 25px rgba(26, 188, 200, 0.9)) drop-shadow(0 0 15px rgba(139, 92, 246, 0.5)) brightness(1.2)",
+                  transition: { duration: 1, ease: "easeInOut" }
+                }}
+              >
+                <motion.img
+                  src={constanticLogoPath}
+                  alt="ConstanTIC 2025 Logo"
+                  className="w-72 h-auto object-contain max-w-full select-none"
+                  initial={{ filter: "blur(2px)" }}
+                  animate={{ filter: "blur(0px)" }}
+                  transition={{ duration: 0.8, delay: 0.5 }}
+                />
+                
+                {/* Subtle glow ring around logo */}
+                <motion.div
+                  className="absolute inset-0 rounded-full border-2 border-transparent bg-gradient-to-r from-constantic-teal via-transparent to-constantic-violet opacity-30"
+                  animate={{
+                    rotate: 360,
+                    scale: [1, 1.05, 1],
+                    opacity: [0.3, 0.6, 0.3]
+                  }}
+                  transition={{
+                    duration: 12,
+                    repeat: Infinity,
+                    ease: "linear"
+                  }}
+                />
+              </motion.div>
             </motion.div>
             
             {/* Main Title */}
