@@ -223,7 +223,7 @@ export default function Home() {
       {/* Navigation */}
       <nav className={`fixed top-32 md:top-40 w-full z-50 transition-all duration-500 ease-in-out ${
         navbarBg 
-          ? 'glass-effect border-b border-white/10 py-2 md:py-3 shadow-xl backdrop-blur-xl bg-[#1c1335]/90' 
+          ? 'glass-effect border-b border-white/10 py-3 md:py-4 shadow-xl backdrop-blur-xl bg-[#1c1335]/90' 
           : 'py-3 md:py-4 bg-transparent'
       }`}>
         <div className="container mx-auto px-4">
@@ -243,11 +243,7 @@ export default function Home() {
                 <motion.img
                   src={constanticLogoPath}
                   alt="ConstanTIC Logo"
-                  className={`object-contain transition-all duration-300 ${
-                    navbarBg 
-                      ? 'w-24 h-8 md:w-28 md:h-10' 
-                      : 'w-28 h-10 md:w-32 md:h-12'
-                  }`}
+                  className="w-28 h-10 md:w-32 md:h-12 object-contain"
                   animate={{
                     filter: ["brightness(1)", "brightness(1.2)", "brightness(1)"],
                     y: [0, -2, 0],
@@ -262,104 +258,27 @@ export default function Home() {
             </div>
             
             {/* Desktop Navigation - Responsive spacing */}
-            <div className={`hidden md:flex items-center transition-all duration-300 ${
-              navbarBg ? 'space-x-4 lg:space-x-6' : 'space-x-6 lg:space-x-8'
-            }`}>
-              <button 
-                onClick={() => scrollToSection('about')} 
-                className={`hover:text-constantic-teal transition-all duration-300 ${
-                  navbarBg ? 'text-sm font-medium' : 'text-base'
-                }`}
-              >
-                À propos
-              </button>
-              <button 
-                onClick={() => scrollToSection('exposants')} 
-                className={`hover:text-constantic-teal transition-all duration-300 ${
-                  navbarBg ? 'text-sm font-medium' : 'text-base'
-                }`}
-              >
-                Exposants
-              </button>
-              <button 
-                onClick={() => scrollToSection('conferences')} 
-                className={`hover:text-constantic-teal transition-all duration-300 ${
-                  navbarBg ? 'text-sm font-medium' : 'text-base'
-                }`}
-              >
-                Conférences
-              </button>
-              <button 
-                onClick={() => scrollToSection('galerie')} 
-                className={`hover:text-constantic-teal transition-all duration-300 ${
-                  navbarBg ? 'text-sm font-medium' : 'text-base'
-                }`}
-              >
-                Galerie
-              </button>
-              <button 
-                onClick={() => scrollToSection('contact')} 
-                className={`hover:text-constantic-teal transition-all duration-300 ${
-                  navbarBg ? 'text-sm font-medium' : 'text-base'
-                }`}
-              >
-                Contact
-              </button>
+            <div className="hidden md:flex items-center space-x-6 lg:space-x-8">
+              <button onClick={() => scrollToSection('about')} className="hover:text-constantic-teal transition-colors duration-300">À propos</button>
+              <button onClick={() => scrollToSection('exposants')} className="hover:text-constantic-teal transition-colors duration-300">Exposants</button>
+              <button onClick={() => scrollToSection('conferences')} className="hover:text-constantic-teal transition-colors duration-300">Conférences</button>
+              <button onClick={() => scrollToSection('galerie')} className="hover:text-constantic-teal transition-colors duration-300">Galerie</button>
+              <button onClick={() => scrollToSection('contact')} className="hover:text-constantic-teal transition-colors duration-300">Contact</button>
             </div>
             
             {/* Registration Buttons - Responsive sizing and visibility */}
-            <div className={`hidden lg:flex items-center transition-all duration-300 ${
-              navbarBg ? 'space-x-2' : 'space-x-3'
-            }`}>
-              <a 
-                href="/register-visitor" 
-                className={`bg-gradient-to-r from-constantic-teal to-constantic-blue text-white rounded-lg font-medium hover:shadow-lg transition-all duration-300 ${
-                  navbarBg 
-                    ? 'px-3 py-1.5 text-xs' 
-                    : 'px-4 py-2 text-sm'
-                }`}
-              >
+            <div className="hidden lg:flex items-center space-x-3">
+              <a href="/register-visitor" className="px-4 py-2 bg-gradient-to-r from-constantic-teal to-constantic-blue text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all duration-300">
                 S'inscrire visiteur
               </a>
-              <a 
-                href="/register-exhibitor" 
-                className={`bg-gradient-to-r from-constantic-violet to-constantic-pink text-white rounded-lg font-medium hover:shadow-lg transition-all duration-300 ${
-                  navbarBg 
-                    ? 'px-3 py-1.5 text-xs' 
-                    : 'px-4 py-2 text-sm'
-                }`}
-              >
+              <a href="/register-exhibitor" className="px-4 py-2 bg-gradient-to-r from-constantic-violet to-constantic-pink text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all duration-300">
                 S'inscrire exposant
               </a>
             </div>
             
-            {/* Mobile Registration Buttons - Show on medium screens when navbar is scrolled */}
-            <div className={`hidden md:flex lg:hidden items-center space-x-2 transition-all duration-300 ${
-              navbarBg ? 'opacity-100' : 'opacity-0 pointer-events-none'
-            }`}>
-              <a 
-                href="/register-visitor" 
-                className="px-2 py-1 bg-gradient-to-r from-constantic-teal to-constantic-blue text-white rounded text-xs font-medium hover:shadow-lg transition-all duration-300"
-              >
-                Visiteur
-              </a>
-              <a 
-                href="/register-exhibitor" 
-                className="px-2 py-1 bg-gradient-to-r from-constantic-violet to-constantic-pink text-white rounded text-xs font-medium hover:shadow-lg transition-all duration-300"
-              >
-                Exposant
-              </a>
-            </div>
-            
             {/* Mobile Menu Button - Enhanced */}
-            <button className={`md:hidden p-2 rounded-lg transition-all duration-300 ${
-              navbarBg 
-                ? 'bg-white/10 hover:bg-white/20' 
-                : 'bg-white/5 hover:bg-white/15'
-            }`}>
-              <ChevronDown className={`transition-all duration-300 ${
-                navbarBg ? 'text-lg' : 'text-xl'
-              }`} />
+            <button className="md:hidden p-2 rounded-lg bg-white/5 hover:bg-white/15 transition-all duration-300">
+              <ChevronDown className="text-xl" />
             </button>
           </div>
         </div>
