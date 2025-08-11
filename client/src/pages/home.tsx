@@ -113,7 +113,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-constantic-purple text-white overflow-x-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-[#1c1335] via-[#1c1335] to-[#00ffce] text-white overflow-x-hidden">
       {/* Navigation */}
       <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${navbarBg ? 'glass-effect border-b border-white/10' : ''}`}>
         <div className="container mx-auto px-4 py-4">
@@ -162,7 +162,7 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center animated-bg tech-pattern">
+      <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-[#1c1335] via-[#1c1335] to-[#00ffce] tech-pattern">
         <div className="absolute inset-0 bg-black/20"></div>
         
         {/* Floating Tech Elements */}
@@ -366,7 +366,7 @@ export default function Home() {
       </section>
 
       {/* Banner Section */}
-      <section className="py-16 bg-gradient-to-b from-constantic-purple via-constantic-slate to-constantic-purple">
+      <section className="py-16 bg-gradient-to-br from-[#1c1335] via-[#1c1335] to-[#00ffce]">
         <div className="container mx-auto px-4">
           <ScrollReveal>
             <div className="max-w-6xl mx-auto">
@@ -447,7 +447,7 @@ export default function Home() {
       </section>
 
       {/* About Section */}
-      <section id="about" className="py-20 bg-gradient-to-b from-constantic-purple to-constantic-slate">
+      <section id="about" className="py-20 bg-gradient-to-br from-[#1c1335] via-[#2a1f47] to-[#00ffce]/20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <ScrollReveal>
@@ -480,7 +480,7 @@ export default function Home() {
       </section>
 
       {/* Exposants Section */}
-      <section id="exposants" className="py-20 bg-constantic-slate">
+      <section id="exposants" className="py-20 bg-gradient-to-br from-[#2a1f47] via-[#1c1335] to-[#00ffce]/30">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <ScrollReveal>
@@ -511,7 +511,7 @@ export default function Home() {
           
           {/* Why Exhibit Section */}
           <ScrollReveal>
-            <div className="bg-gradient-to-r from-constantic-purple/50 to-constantic-slate/50 backdrop-blur-md border border-white/10 rounded-3xl p-8 md:p-12">
+            <div className="bg-gradient-to-r from-[#1c1335]/80 to-[#00ffce]/10 backdrop-blur-md border border-white/10 rounded-3xl p-8 md:p-12">
               <h3 className="text-3xl font-bold text-center mb-12">Pourquoi exposer ?</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                 {benefits.map((benefit, index) => (
@@ -530,7 +530,7 @@ export default function Home() {
       </section>
 
       {/* Conferences Section */}
-      <section id="conferences" className="py-20 bg-gradient-to-b from-constantic-slate to-constantic-purple">
+      <section id="conferences" className="py-20 bg-gradient-to-br from-[#00ffce]/10 via-[#1c1335] to-[#2a1f47]">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <ScrollReveal>
@@ -645,7 +645,7 @@ export default function Home() {
       </section>
 
       {/* Gallery Section */}
-      <section id="galerie" className="py-20 bg-constantic-purple">
+      <section id="galerie" className="py-20 bg-gradient-to-br from-[#2a1f47] via-[#00ffce]/20 to-[#1c1335]">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <ScrollReveal>
@@ -663,7 +663,7 @@ export default function Home() {
       </section>
 
       {/* Documents Section */}
-      <section className="py-20 bg-gradient-to-b from-constantic-purple to-constantic-slate">
+      <section className="py-20 bg-gradient-to-br from-[#00ffce]/15 via-[#1c1335] to-[#2a1f47]">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <ScrollReveal>
@@ -699,7 +699,7 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer id="contact" className="py-20 bg-constantic-slate">
+      <footer id="contact" className="py-20 bg-gradient-to-br from-[#1c1335] via-[#2a1f47] to-[#00ffce]/25">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {/* Brand */}
