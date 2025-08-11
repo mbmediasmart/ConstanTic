@@ -86,9 +86,9 @@ export default function Home() {
   }, []);
 
   const stats = [
-    { icon: Users, count: "4000+", label: "Participants", gradient: "gradient-teal-blue", countNumber: 4000 },
-    { icon: Building, count: "50+", label: "Exposants", gradient: "gradient-purple-pink", countNumber: 50 },
-    { icon: CalendarDays, count: "3", label: "Jours d'innovation", gradient: "gradient-blue-violet", countNumber: 3 }
+    { icon: Users, count: "4000+", label: "Participants", gradient: "gradient-to-r from-emerald-400 to-cyan-400", countNumber: 4000, bgGradient: "from-emerald-500/20 to-cyan-500/20" },
+    { icon: Building, count: "50+", label: "Exposants", gradient: "gradient-to-r from-purple-400 to-pink-400", countNumber: 50, bgGradient: "from-purple-500/20 to-pink-500/20" },
+    { icon: CalendarDays, count: "3", label: "Jours d'innovation", gradient: "gradient-to-r from-blue-400 to-indigo-400", countNumber: 3, bgGradient: "from-blue-500/20 to-indigo-500/20" }
   ];
 
   const exhibitors = [
@@ -521,13 +521,13 @@ export default function Home() {
                   >
                     {/* Animated background glow */}
                     <motion.div 
-                      className={`absolute inset-0 opacity-0 bg-gradient-to-r from-constantic-teal/10 via-constantic-blue/10 to-constantic-violet/10 group-hover:opacity-100`}
+                      className={`absolute inset-0 opacity-0 bg-gradient-to-r ${stat.bgGradient} group-hover:opacity-100 rounded-2xl`}
                       transition={{ duration: 0.3 }}
                     />
                     
                     {/* Floating icon animation */}
                     <motion.div 
-                      className={`w-16 h-16 bg-${stat.gradient} rounded-full flex items-center justify-center mx-auto mb-6 relative z-10`}
+                      className={`w-16 h-16 bg-gradient-to-r ${stat.gradient} rounded-full flex items-center justify-center mx-auto mb-6 relative z-10 shadow-lg`}
                       animate={{ 
                         y: [0, -8, 0],
                         rotateY: [0, 180, 360]
@@ -563,7 +563,7 @@ export default function Home() {
                     </motion.div>
                     
                     {/* Animated counter */}
-                    <div className={`bg-${stat.gradient} bg-clip-text text-transparent relative z-10`}>
+                    <div className={`bg-gradient-to-r ${stat.gradient} bg-clip-text text-transparent relative z-10`}>
                       <AnimatedCounter 
                         value={stat.countNumber} 
                         suffix={stat.count.includes('+') ? '+' : ''} 
@@ -582,9 +582,13 @@ export default function Home() {
                       {stat.label}
                     </motion.div>
 
-                    {/* Particle effects */}
+                    {/* Enhanced particle effects with vibrant colors */}
                     <motion.div
-                      className="absolute top-4 right-4 w-2 h-2 bg-constantic-teal rounded-full opacity-60"
+                      className={`absolute top-4 right-4 w-2 h-2 rounded-full opacity-60 ${
+                        index === 0 ? 'bg-emerald-400' : 
+                        index === 1 ? 'bg-purple-400' : 
+                        'bg-blue-400'
+                      }`}
                       animate={{
                         x: [0, 10, -5, 0],
                         y: [0, -10, 5, 0],
@@ -599,7 +603,11 @@ export default function Home() {
                       }}
                     />
                     <motion.div
-                      className="absolute bottom-6 left-6 w-1.5 h-1.5 bg-constantic-violet rounded-full opacity-50"
+                      className={`absolute bottom-6 left-6 w-1.5 h-1.5 rounded-full opacity-50 ${
+                        index === 0 ? 'bg-cyan-400' : 
+                        index === 1 ? 'bg-pink-400' : 
+                        'bg-indigo-400'
+                      }`}
                       animate={{
                         x: [0, -8, 12, 0],
                         y: [0, 8, -12, 0],
@@ -611,6 +619,25 @@ export default function Home() {
                         repeat: Infinity,
                         ease: "easeInOut",
                         delay: (index * 0.5) + 1
+                      }}
+                    />
+                    
+                    {/* Additional floating elements */}
+                    <motion.div
+                      className={`absolute top-8 left-4 w-1 h-1 rounded-full opacity-40 ${
+                        index === 0 ? 'bg-emerald-300' : 
+                        index === 1 ? 'bg-purple-300' : 
+                        'bg-blue-300'
+                      }`}
+                      animate={{
+                        y: [0, -15, 0],
+                        opacity: [0.4, 0.8, 0.4]
+                      }}
+                      transition={{
+                        duration: 3 + index * 0.5,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                        delay: index * 0.3
                       }}
                     />
                   </motion.div>
