@@ -37,14 +37,14 @@ export default function RegisterVisitor() {
 
     const payload = {
       formType: "visiteur",
-      nomprenom: fd.get("nomprenom"),
+      nomPrenom: fd.get("nomprenom"),
       email: fd.get("email"),
-      telephone: fd.get("telephone"),
-      poste: fd.get("poste"),
+      phone: fd.get("telephone"),
+      fonction: fd.get("poste"),
       entreprise: fd.get("entreprise"),
       ville: fd.get("ville"),
-      programme: fd.get("programme"), // 'oui' | 'non'
-      sources, // array
+      programme: fd.get("programme"),
+      source: sources.join(", "), // Convert array to string
     };
 
     try {

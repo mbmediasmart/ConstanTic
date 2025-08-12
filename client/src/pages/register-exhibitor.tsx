@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Link } from 'wouter';
 import { ScrollReveal } from '@/components/scroll-reveal';
 
-const SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxtgessKOjvW4-_JN8K5EvRzzJk93YLwLaeqqXxmF9-v0aJj5OcrqK59fG7KyHP_wXR/exec";
+const SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycby2bwvtYsRolEy-OLsX-d2Z6kTQLg34hBLbm4ZhwcgugwiNnAx9aGI8vfaE7DXLSOKX/exec";
 
 // Mode de test pour bypasser Google Sheets temporairement
 const TEST_MODE = false;
@@ -27,14 +27,13 @@ export default function RegisterExhibitor() {
     
     const payload = {
       formType: "exposant",
-      nomprenom: fd.get("nomprenom"),
       email: fd.get("email"),
       telephone: fd.get("telephone"),
-      poste: fd.get("poste"),
-      entreprise: fd.get("entreprise"),
-      ville: fd.get("ville"),
-      programme: fd.get("programme"),
-      source: fd.get("source"),
+      societe: fd.get("entreprise"),
+      secteur: fd.get("secteur"),
+      site: fd.get("site"),
+      standType: fd.get("standType"),
+      description: fd.get("description"),
     };
 
     try {
@@ -245,20 +244,6 @@ export default function RegisterExhibitor() {
 
               <div>
                 <label className="block text-white mb-2">
-                  <User className="inline mr-2" size={16} />
-                  Nom et prénom *
-                </label>
-                <input
-                  type="text"
-                  name="nomprenom"
-                  required
-                  className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50"
-                  placeholder="Ex: Ahmed Ben Ali"
-                />
-              </div>
-
-              <div>
-                <label className="block text-white mb-2">
                   <Mail className="inline mr-2" size={16} />
                   Email *
                 </label>
@@ -287,22 +272,8 @@ export default function RegisterExhibitor() {
 
               <div>
                 <label className="block text-white mb-2">
-                  <Briefcase className="inline mr-2" size={16} />
-                  Fonction / Poste *
-                </label>
-                <input
-                  type="text"
-                  name="poste"
-                  required
-                  className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50"
-                  placeholder="Ex: CEO, Directeur Marketing"
-                />
-              </div>
-
-              <div>
-                <label className="block text-white mb-2">
                   <Building className="inline mr-2" size={16} />
-                  Entreprise / Organisation *
+                  Société / Marque *
                 </label>
                 <input
                   type="text"
@@ -315,46 +286,75 @@ export default function RegisterExhibitor() {
 
               <div>
                 <label className="block text-white mb-2">
-                  <MapPin className="inline mr-2" size={16} />
-                  Ville / Wilaya *
+                  <Briefcase className="inline mr-2" size={16} />
+                  Secteur d'activité *
+                </label>
+                <select
+                  name="secteur"
+                  required
+                  className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white"
+                >
+                  <option value="">Choisissez votre secteur</option>
+                  <option value="Intelligence Artificielle">Intelligence Artificielle</option>
+                  <option value="Cybersécurité">Cybersécurité</option>
+                  <option value="Cloud Computing">Cloud Computing</option>
+                  <option value="IoT / Objets connectés">IoT / Objets connectés</option>
+                  <option value="Blockchain">Blockchain</option>
+                  <option value="E-commerce">E-commerce</option>
+                  <option value="Fintech">Fintech</option>
+                  <option value="EdTech">EdTech</option>
+                  <option value="HealthTech">HealthTech</option>
+                  <option value="AgriTech">AgriTech</option>
+                  <option value="Smart Cities">Smart Cities</option>
+                  <option value="Réalité Virtuelle/Augmentée">Réalité Virtuelle/Augmentée</option>
+                  <option value="Développement Web/Mobile">Développement Web/Mobile</option>
+                  <option value="Consulting IT">Consulting IT</option>
+                  <option value="Autre">Autre</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-white mb-2">
+                  <Building className="inline mr-2" size={16} />
+                  Site web / Réseau social
                 </label>
                 <input
-                  type="text"
-                  name="ville"
-                  required
+                  type="url"
+                  name="site"
                   className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50"
-                  placeholder="Ex: Alger"
+                  placeholder="https://www.example.com"
                 />
               </div>
 
               <div>
                 <label className="block text-white mb-2">
-                  Souhaitez-vous recevoir le programme complet par mail ?
+                  Type de stand souhaité *
                 </label>
                 <select
-                  name="programme"
+                  name="standType"
+                  required
                   className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white"
                 >
-                  <option value="oui">Oui</option>
-                  <option value="non">Non</option>
+                  <option value="">Choisissez votre type de stand</option>
+                  <option value="Stand Standard (3x3m)">Stand Standard (3x3m)</option>
+                  <option value="Stand Premium (4x4m)">Stand Premium (4x4m)</option>
+                  <option value="Stand VIP (6x6m)">Stand VIP (6x6m)</option>
+                  <option value="Espace Startup">Espace Startup</option>
+                  <option value="Présentation uniquement">Présentation uniquement</option>
                 </select>
               </div>
 
               <div>
                 <label className="block text-white mb-2">
-                  Comment avez-vous entendu parler de l'événement ?
+                  Description de votre entreprise/produit *
                 </label>
-                <select
-                  name="source"
-                  className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white"
-                >
-                  <option value="Réseaux sociaux">Réseaux sociaux</option>
-                  <option value="Recommandation">Recommandation</option>
-                  <option value="Email">Email</option>
-                  <option value="Radio">Radio</option>
-                  <option value="Presse">Presse</option>
-                  <option value="Autre">Autre</option>
-                </select>
+                <textarea
+                  name="description"
+                  required
+                  rows={4}
+                  className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50 resize-vertical"
+                  placeholder="Décrivez brièvement votre entreprise, vos produits/services et ce que vous souhaitez présenter à ConstanTIC 2025..."
+                />
               </div>
 
               <div className="flex justify-end pt-4">
