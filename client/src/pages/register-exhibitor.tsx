@@ -27,7 +27,7 @@ export default function RegisterExhibitor() {
     
     const payload = {
       formType: "exposant",
-      responsable: fd.get("nomprenom"),
+      nomPrenom: fd.get("nomprenom"),
       email: fd.get("email"),
       telephone: fd.get("telephone"),
       societe: fd.get("societe"),
@@ -276,28 +276,13 @@ export default function RegisterExhibitor() {
                   <Briefcase className="inline mr-2" size={16} />
                   Secteur d'activité *
                 </label>
-                <select
+                <input
+                  type="text"
                   name="secteur"
                   required
-                  className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white"
-                >
-                  <option value="">Choisissez votre secteur</option>
-                  <option value="Intelligence Artificielle">Intelligence Artificielle</option>
-                  <option value="Cybersécurité">Cybersécurité</option>
-                  <option value="Cloud Computing">Cloud Computing</option>
-                  <option value="IoT / Objets connectés">IoT / Objets connectés</option>
-                  <option value="Blockchain">Blockchain</option>
-                  <option value="E-commerce">E-commerce</option>
-                  <option value="Fintech">Fintech</option>
-                  <option value="EdTech">EdTech</option>
-                  <option value="HealthTech">HealthTech</option>
-                  <option value="AgriTech">AgriTech</option>
-                  <option value="Smart Cities">Smart Cities</option>
-                  <option value="Réalité Virtuelle/Augmentée">Réalité Virtuelle/Augmentée</option>
-                  <option value="Développement Web/Mobile">Développement Web/Mobile</option>
-                  <option value="Consulting IT">Consulting IT</option>
-                  <option value="Autre">Autre</option>
-                </select>
+                  className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50"
+                  placeholder="Informatique etc ..."
+                />
               </div>
 
               <div>
@@ -349,11 +334,11 @@ export default function RegisterExhibitor() {
                 <select
                   name="standType"
                   required
-                  className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white"
+                  className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50"
                 >
-                  <option value="">Choisissez votre type de stand</option>
-                  <option value="Aménagé">Aménagé</option>
-                  <option value="Nu">Nu</option>
+                  <option value="" className="bg-[#1c1335] text-white">Choisissez votre type de stand</option>
+                  <option value="Aménagé" className="bg-[#1c1335] text-white">Aménagé</option>
+                  <option value="Nu" className="bg-[#1c1335] text-white">Nu</option>
                 </select>
               </div>
 
@@ -376,7 +361,7 @@ export default function RegisterExhibitor() {
                   disabled={sending}
                   className="px-8 py-3 rounded-lg bg-gradient-to-r from-[#00ffce] to-[#1c1335] text-white font-semibold hover:scale-105 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  {sending ? "Envoi en cours..." : "Soumettre ma candidature"}
+                  {sending ? "Envoi en cours..." : "Envoyer"}
                 </Button>
               </div>
             </form>

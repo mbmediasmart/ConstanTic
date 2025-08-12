@@ -14,6 +14,8 @@ export default function RegisterVisitor() {
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [sourceError, setSourceError] = useState("");
+  const [showAutreInput, setShowAutreInput] = useState(false);
+  const [autreText, setAutreText] = useState("");
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -35,6 +37,12 @@ export default function RegisterVisitor() {
     }
     setSourceError("");
 
+    // Si "autre" est sélectionné, inclure le texte personnalisé
+    let finalSources = [...sources];
+    if (sources.includes("autre") && autreText.trim()) {
+      finalSources = finalSources.map(s => s === "autre" ? `Autre: ${autreText.trim()}` : s);
+    }
+
     const payload = {
       formType: "visiteur",
       nomPrenom: fd.get("nomprenom"),
@@ -44,7 +52,7 @@ export default function RegisterVisitor() {
       entreprise: fd.get("entreprise"),
       ville: fd.get("ville"),
       programme: fd.get("programme"),
-      source: sources.join(", "), // Convert array to string
+      source: finalSources.join(", "), // Convert array to string
     };
 
     try {
@@ -486,12 +494,40 @@ export default function RegisterVisitor() {
                         name="sources" 
                         value={opt.value} 
                         className="accent-[#00ffce]" 
-                        onChange={() => setSourceError("")} 
+                        onChange={(e) => {
+                          setSourceError("");
+                          if (opt.value === "autre") {
+                            setShowAutreInput(e.target.checked);
+                            if (!e.target.checked) {
+                              setAutreText("");
+                            }
+                          }
+                        }} 
                       />
                       {opt.label}
                     </label>
                   ))}
                 </div>
+                
+                {/* Champ texte conditionnel pour "Autre" */}
+                {showAutreInput && (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.3 }}
+                    className="mt-3"
+                  >
+                    <input
+                      type="text"
+                      value={autreText}
+                      onChange={(e) => setAutreText(e.target.value)}
+                      placeholder="Précisez votre source..."
+                      className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50 focus:border-[#00ffce] focus:outline-none"
+                    />
+                  </motion.div>
+                )}
+                
                 {sourceError && <p className="mt-2 text-sm text-red-300">{sourceError}</p>}
               </div>
 
