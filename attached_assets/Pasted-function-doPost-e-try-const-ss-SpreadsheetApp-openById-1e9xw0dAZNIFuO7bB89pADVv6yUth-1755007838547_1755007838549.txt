@@ -1,0 +1,99 @@
+function doPost(e) {
+  try {
+    const ss = SpreadsheetApp.openById("1e9xw0dAZNIFuO7bB89pADVv6yUthemnC43PKKdzzRdQ");
+    const formType = (e.parameter.formType || "").toLowerCase();
+    let sheet;    
+
+    // اختيار الورقة حسب النوع
+    if (formType === "exposant") {
+      sheet = ss.getSheetByName("Exposants") || ss.getSheets().filter(s => s.getSheetId() === 1899273530)[0];
+    } else if (formType === "visiteur") {
+      sheet = ss.getSheetByName("Visiteurs") || ss.getSheets().filter(s => s.getSheetId() === 2021638192)[0];
+    } else {
+      throw new Error("Type de formulaire invalide");
+    }
+
+    // العناوين في حالة الورقة فارغة
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow([
+        "Date / Heure", "Type", "Nom & Prénom", "Email", "Téléphone",
+        "Fonction / Poste", "Entreprise / Organisation", "Ville / Wilaya",
+        "Programme complet par mail", "Source", "Société / Marque",
+        "Secteur d’activité", "Site web / Réseau social", "Type de stand", "Description"
+      ]);
+    }
+
+    // التحقق من الحقول المطلوبة
+    if (formType === "visiteur") {
+      let requiredFields = [
+        { name: "nomPrenom", label: "Nom et prénom" },
+        { name: "email", label: "Email" },
+        { name: "phone", label: "Numéro de téléphone" },
+        { name: "fonction", label: "Fonction / Poste" },
+        { name: "entreprise", label: "Entreprise / Organisation" },
+        { name: "ville", label: "Ville / Wilaya" }
+      ];
+      let missing = requiredFields.filter(f => !e.parameter[f.name] || e.parameter[f.name].trim() === "");
+      if (missing.length > 0) {
+        return ContentService.createTextOutput(JSON.stringify({ 
+          status: "error", 
+          message: "Champs obligatoires manquants: " + missing.map(m => m.label).join(", ") 
+        })).setMimeType(ContentService.MimeType.JSON);
+      }
+      // إضافة بيانات الزائر
+      sheet.appendRow([
+        new Date(), "Visiteur",
+        e.parameter.nomPrenom.trim(),
+        e.parameter.email.trim(),
+        e.parameter.phone.trim(),
+        e.parameter.fonction.trim(),
+        e.parameter.entreprise.trim(),
+        e.parameter.ville.trim(),
+        e.parameter.programme || "",
+        e.parameter.source || "",
+        "", "", "", "", ""
+      ]);
+
+    } else if (formType === "exposant") {
+      let requiredFields = [
+        { name: "responsable", label: "Nom & prénom du responsable" },
+        { name: "societe", label: "Nom de la société / marque" },
+        { name: "secteur", label: "Secteur d’activité" },
+        { name: "email", label: "Email" },
+        { name: "telephone", label: "Numéro de téléphone" },
+        { name: "site", label: "Site web ou page réseau social" },
+        { name: "standType", label: "Type de stand" }
+      ];
+      let missing = requiredFields.filter(f => !e.parameter[f.name] || e.parameter[f.name].trim() === "");
+      if (missing.length > 0) {
+        return ContentService.createTextOutput(JSON.stringify({ 
+          status: "error", 
+          message: "Champs obligatoires manquants: " + missing.map(m => m.label).join(", ") 
+        })).setMimeType(ContentService.MimeType.JSON);
+      }
+      // إضافة بيانات العارض
+      sheet.appendRow([
+        new Date(), "Exposant",
+        e.parameter.responsable.trim(),
+        e.parameter.email.trim(),
+        e.parameter.telephone.trim(),
+        "", "", "", "", "",
+        e.parameter.societe.trim(),
+        e.parameter.secteur.trim(),
+        e.parameter.site.trim(),
+        e.parameter.standType.trim(),
+        e.parameter.description || ""
+      ]);
+    }
+
+    // رد نجاح
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: "success" }))
+      .setMimeType(ContentService.MimeType.JSON);
+
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: "error", message: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}  
