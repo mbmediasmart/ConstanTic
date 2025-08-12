@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Link } from 'wouter';
 import { ScrollReveal } from '@/components/scroll-reveal';
 
-const SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycby7ktGOc5myiMGyBdVrjQmwoTAaQccU-F-1FQd6QtWEKnu3gGtqNmT0gnVSL3XaQ6Ws/exec";
+const SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzccTNW72VXyzaO16jaepWcZyRS9olHhOOZL2vmnGht_s67oKDFdxZKV8A-NS4Fc0e7/exec";
 
 // Mode de test pour bypasser Google Sheets temporairement
 const TEST_MODE = false;
@@ -27,7 +27,7 @@ export default function RegisterExhibitor() {
     
     const payload = {
       formType: "exposant",
-      nomPrenom: fd.get("nomprenom"),
+      responsable: fd.get("nomprenom"),
       email: fd.get("email"),
       telephone: fd.get("telephone"),
       societe: fd.get("societe"),
