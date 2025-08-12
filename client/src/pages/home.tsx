@@ -778,7 +778,6 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
-              <span className="gradient-text">ConstanTIC 2025</span>
             </motion.h1>
 
             {/* Subtitle */}
@@ -825,7 +824,7 @@ export default function Home() {
               transition={{ duration: 0.8, delay: 1 }}
             >
               <Link href="/register-exhibitor">
-                <Button className="group bg-gradient-to-r from-constantic-teal to-constantic-blue hover:from-constantic-blue hover:to-[#00cc99] px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 hover-glow">
+                <Button className="relative top-[-6px] group bg-gradient-to-r from-constantic-teal to-constantic-blue hover:from-constantic-blue hover:to-[#00cc99] px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 hover-glow">
                   <Building className="mr-2 group-hover:rotate-12 transition-transform" />
                   Exposant
                 </Button>
@@ -833,7 +832,7 @@ export default function Home() {
               <Link href="/register-visitor">
                 <Button
                   variant="outline"
-                  className="group border-2 border-constantic-teal hover:bg-constantic-teal px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 hover-glow"
+                  className="relative top-[-6px] group border-2 border-constantic-teal hover:bg-constantic-teal px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 hover-glow"
                 >
                   <Users className="mr-2 group-hover:rotate-12 transition-transform" />{" "}
                   Visiteur
