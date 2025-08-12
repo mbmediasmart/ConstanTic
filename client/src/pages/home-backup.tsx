@@ -1,1 +1,0 @@
-// Backup of the original home.tsx with syntax errors
