@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Link } from 'wouter';
 import { ScrollReveal } from '@/components/scroll-reveal';
 
-const SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxtgessKOjvW4-_JN8K5EvRzzJk93YLwLaeqqXxmF9-v0aJj5OcrqK59fG7KyHP_wXR/exec";
+const SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwsa39IPtoW5yrbvkNdAmwZR0ddhXEHQvdCVkre4vMrM2WWVwBTmOrBtE_jbhpDbR4M/exec";
 
 export default function RegisterExhibitor() {
   const [submitted, setSubmitted] = useState(false);
