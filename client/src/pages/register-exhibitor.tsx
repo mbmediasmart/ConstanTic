@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Link } from 'wouter';
 import { ScrollReveal } from '@/components/scroll-reveal';
 
-const SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycby2bwvtYsRolEy-OLsX-d2Z6kTQLg34hBLbm4ZhwcgugwiNnAx9aGI8vfaE7DXLSOKX/exec";
+const SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycby7ktGOc5myiMGyBdVrjQmwoTAaQccU-F-1FQd6QtWEKnu3gGtqNmT0gnVSL3XaQ6Ws/exec";
 
 // Mode de test pour bypasser Google Sheets temporairement
 const TEST_MODE = false;
@@ -27,9 +27,10 @@ export default function RegisterExhibitor() {
     
     const payload = {
       formType: "exposant",
+      nomPrenom: fd.get("nomprenom"),
       email: fd.get("email"),
       telephone: fd.get("telephone"),
-      societe: fd.get("entreprise"),
+      societe: fd.get("societe"),
       secteur: fd.get("secteur"),
       site: fd.get("site"),
       standType: fd.get("standType"),
@@ -244,40 +245,26 @@ export default function RegisterExhibitor() {
 
               <div>
                 <label className="block text-white mb-2">
-                  <Mail className="inline mr-2" size={16} />
-                  Email *
-                </label>
-                <input
-                  type="email"
-                  name="email"
-                  required
-                  className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50"
-                  placeholder="exemple@domaine.com"
-                />
-              </div>
-
-              <div>
-                <label className="block text-white mb-2">
-                  <Phone className="inline mr-2" size={16} />
-                  Numéro de téléphone *
+                  <User className="inline mr-2" size={16} />
+                  Nom & prénom du responsable *
                 </label>
                 <input
                   type="text"
-                  name="telephone"
+                  name="nomprenom"
                   required
                   className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50"
-                  placeholder="Ex: +213 560 00 00 00"
+                  placeholder="Ex: Ahmed Ben Ali"
                 />
               </div>
 
               <div>
                 <label className="block text-white mb-2">
                   <Building className="inline mr-2" size={16} />
-                  Société / Marque *
+                  Nom de la société / marque *
                 </label>
                 <input
                   type="text"
-                  name="entreprise"
+                  name="societe"
                   required
                   className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50"
                   placeholder="Ex: TechPlus Algeria"
@@ -315,14 +302,43 @@ export default function RegisterExhibitor() {
 
               <div>
                 <label className="block text-white mb-2">
+                  <Mail className="inline mr-2" size={16} />
+                  Email *
+                </label>
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50"
+                  placeholder="exemple@domaine.com"
+                />
+              </div>
+
+              <div>
+                <label className="block text-white mb-2">
+                  <Phone className="inline mr-2" size={16} />
+                  Numéro de téléphone *
+                </label>
+                <input
+                  type="text"
+                  name="telephone"
+                  required
+                  className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50"
+                  placeholder="Ex: +213 560 00 00 00"
+                />
+              </div>
+
+              <div>
+                <label className="block text-white mb-2">
                   <Building className="inline mr-2" size={16} />
-                  Site web / Réseau social
+                  Site web ou page réseau social *
                 </label>
                 <input
                   type="url"
                   name="site"
+                  required
                   className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50"
-                  placeholder="https://www.example.com"
+                  placeholder="https://www.example.com ou https://facebook.com/votre-page"
                 />
               </div>
 
@@ -336,24 +352,21 @@ export default function RegisterExhibitor() {
                   className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white"
                 >
                   <option value="">Choisissez votre type de stand</option>
-                  <option value="Stand Standard (3x3m)">Stand Standard (3x3m)</option>
-                  <option value="Stand Premium (4x4m)">Stand Premium (4x4m)</option>
-                  <option value="Stand VIP (6x6m)">Stand VIP (6x6m)</option>
-                  <option value="Espace Startup">Espace Startup</option>
-                  <option value="Présentation uniquement">Présentation uniquement</option>
+                  <option value="Aménagé">Aménagé</option>
+                  <option value="Nu">Nu</option>
                 </select>
               </div>
 
               <div>
                 <label className="block text-white mb-2">
-                  Description de votre entreprise/produit *
+                  Description de vos services / produits
+                  <span className="text-sm text-white/60 block mt-1">(optionnel)</span>
                 </label>
                 <textarea
                   name="description"
-                  required
                   rows={4}
                   className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50 resize-vertical"
-                  placeholder="Décrivez brièvement votre entreprise, vos produits/services et ce que vous souhaitez présenter à ConstanTIC 2025..."
+                  placeholder="Décrivez brièvement vos services ou produits que vous souhaitez présenter à ConstanTIC 2025..."
                 />
               </div>
 

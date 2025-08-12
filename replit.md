@@ -4,6 +4,18 @@
 
 ConstanTIC 2025 is a modern, premium landing page for a technology event in Algeria scheduled for November 12, 2025. The project is built as a full-stack web application featuring an animated, tech-inspired design with French language content. The landing page serves as the primary marketing and registration platform for visitors, exhibitors, tech professionals, and startups interested in attending the digital technology salon.
 
+## Recent Changes (January 2025)
+
+### Registration Form Updates
+- Fixed CORS issues with Google Apps Script integration using multiple fallback methods (JSONP, iframe form submission, no-cors fetch)
+- Updated visitor registration form with exact field specifications:
+  - Required: Nom et prénom, Email, Téléphone, Fonction/Poste, Entreprise/Organisation, Ville/Wilaya
+  - Multiple choice sources selection for event discovery
+- Updated exhibitor registration form with specified requirements:
+  - Required: Nom & prénom du responsable, Nom de la société/marque, Secteur d'activité, Email, Téléphone, Site web/réseau social, Type de stand (Aménagé/Nu)
+  - Optional: Description des services/produits
+- Both forms now integrate seamlessly with Google Sheets via Google Apps Script
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
