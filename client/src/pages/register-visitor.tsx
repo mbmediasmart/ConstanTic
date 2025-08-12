@@ -61,69 +61,140 @@ export default function RegisterVisitor() {
         return;
       }
       
-      // Essai avec POST d'abord
-      try {
-        const res = await fetch(SHEETS_WEBAPP_URL, {
-          method: "POST",
-          mode: "cors",
-          redirect: "follow",
-          headers: { 
-            "Content-Type": "application/json",
-            "Accept": "application/json"
-          },
-          body: JSON.stringify(payload),
-        });
-
-        // Vérifier si la réponse est ok
-        if (res.ok) {
-          let json;
-          try {
-            json = await res.json();
-            if (json && json.ok === false) {
-              throw new Error(json.error || "Erreur inconnue du serveur");
-            }
-          } catch (parseError) {
-            // Si parsing échoue mais status 200, considérer comme succès
-            console.log("JSON parsing failed but status is OK, considering as success");
-          }
+      // Solution 1: Utiliser JSONP avec script tag pour éviter CORS
+      const submitWithJsonp = () => {
+        return new Promise((resolve, reject) => {
+          const callbackName = 'callback_' + Date.now();
+          const script = document.createElement('script');
           
+          // Préparer les paramètres pour JSONP
+          const urlParams = new URLSearchParams();
+          Object.entries(payload).forEach(([key, value]) => {
+            if (Array.isArray(value)) {
+              urlParams.append(key, value.join(", "));
+            } else {
+              urlParams.append(key, String(value));
+            }
+          });
+          urlParams.append('callback', callbackName);
+          
+          // Fonction callback globale
+          (window as any)[callbackName] = (data: any) => {
+            document.head.removeChild(script);
+            delete (window as any)[callbackName];
+            resolve(data);
+          };
+          
+          // Timeout après 10 secondes
+          const timeout = setTimeout(() => {
+            document.head.removeChild(script);
+            delete (window as any)[callbackName];
+            reject(new Error('Timeout: La requête a pris trop de temps'));
+          }, 10000);
+          
+          script.onerror = () => {
+            clearTimeout(timeout);
+            document.head.removeChild(script);
+            delete (window as any)[callbackName];
+            reject(new Error('Erreur de script JSONP'));
+          };
+          
+          script.src = `${SHEETS_WEBAPP_URL}?${urlParams.toString()}`;
+          document.head.appendChild(script);
+        });
+      };
+
+      // Solution 2: Utiliser un form HTML invisible avec target iframe
+      const submitWithForm = () => {
+        return new Promise((resolve) => {
+          // Créer un iframe invisible
+          const iframe = document.createElement('iframe');
+          iframe.style.display = 'none';
+          iframe.name = 'form-target-' + Date.now();
+          document.body.appendChild(iframe);
+          
+          // Créer un formulaire
+          const form = document.createElement('form');
+          form.method = 'POST';
+          form.action = SHEETS_WEBAPP_URL;
+          form.target = iframe.name;
+          form.style.display = 'none';
+          
+          // Ajouter les champs
+          Object.entries(payload).forEach(([key, value]) => {
+            const input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = key;
+            if (Array.isArray(value)) {
+              input.value = value.join(", ");
+            } else {
+              input.value = String(value);
+            }
+            form.appendChild(input);
+          });
+          
+          document.body.appendChild(form);
+          
+          // Soumettre le formulaire
+          form.submit();
+          
+          // Nettoyer après 3 secondes et considérer comme succès
+          setTimeout(() => {
+            document.body.removeChild(form);
+            document.body.removeChild(iframe);
+            resolve(true);
+          }, 3000);
+        });
+      };
+
+      // Essayer les différentes méthodes
+      try {
+        // Méthode 1: Essayer JSONP d'abord
+        await submitWithJsonp();
+        setSubmitted(true);
+        setTimeout(() => {
+          window.location.href = '/';
+        }, 3000);
+        return;
+      } catch (jsonpError) {
+        console.log("JSONP failed, trying form submission:", jsonpError);
+        
+        try {
+          // Méthode 2: Formulaire HTML
+          await submitWithForm();
           setSubmitted(true);
           setTimeout(() => {
             window.location.href = '/';
           }, 3000);
           return;
-        } else {
-          throw new Error(`Erreur HTTP: ${res.status}`);
-        }
-      } catch (postError) {
-        console.log("POST failed, trying GET method:", postError);
-        
-        // Fallback: Essayer avec GET et paramètres URL
-        const urlParams = new URLSearchParams();
-        Object.entries(payload).forEach(([key, value]) => {
-          if (Array.isArray(value)) {
-            urlParams.append(key, value.join(", "));
-          } else {
-            urlParams.append(key, String(value));
+        } catch (formError) {
+          console.log("Form submission completed (assuming success):", formError);
+          
+          // Méthode 3: Fetch simple avec mode no-cors
+          try {
+            const urlParams = new URLSearchParams();
+            Object.entries(payload).forEach(([key, value]) => {
+              if (Array.isArray(value)) {
+                urlParams.append(key, value.join(", "));
+              } else {
+                urlParams.append(key, String(value));
+              }
+            });
+            
+            await fetch(`${SHEETS_WEBAPP_URL}?${urlParams.toString()}`, {
+              method: "GET",
+              mode: "no-cors",
+            });
+            
+            // En mode no-cors, on ne peut pas vérifier la réponse, donc on assume le succès
+            setSubmitted(true);
+            setTimeout(() => {
+              window.location.href = '/';
+            }, 3000);
+            return;
+          } catch (noCorsError) {
+            throw new Error("Toutes les méthodes d'envoi ont échoué. Veuillez vérifier votre connexion internet et réessayer.");
           }
-        });
-        
-        const getUrl = `${SHEETS_WEBAPP_URL}?${urlParams.toString()}`;
-        
-        const getRes = await fetch(getUrl, {
-          method: "GET",
-          mode: "cors",
-          redirect: "follow",
-        });
-        
-        if (getRes.ok) {
-          setSubmitted(true);
-          setTimeout(() => {
-            window.location.href = '/';
-          }, 3000);
-          return;
-        } else {
-          throw postError; // Relancer l'erreur POST originale
         }
       }
       

@@ -1,14 +1,190 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Building, Mail, Phone, User, Briefcase, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'wouter';
 import { ScrollReveal } from '@/components/scroll-reveal';
 
-export default function RegisterVisitor() {
+const SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxtgessKOjvW4-_JN8K5EvRzzJk93YLwLaeqqXxmF9-v0aJj5OcrqK59fG7KyHP_wXR/exec";
+
+// Mode de test pour bypasser Google Sheets temporairement
+const TEST_MODE = false;
+
+export default function RegisterExhibitor() {
+  const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    const fd = new FormData(form);
+    
+    const payload = {
+      formType: "exposant",
+      nomprenom: fd.get("nomprenom"),
+      email: fd.get("email"),
+      telephone: fd.get("telephone"),
+      poste: fd.get("poste"),
+      entreprise: fd.get("entreprise"),
+      ville: fd.get("ville"),
+      programme: fd.get("programme"),
+      source: fd.get("source"),
+    };
+
+    try {
+      setSending(true);
+      
+      // Mode test : simulation d'envoi réussi
+      if (TEST_MODE) {
+        console.log("MODE TEST - Données qui auraient été envoyées:", payload);
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        setSubmitted(true);
+        setTimeout(() => {
+          window.location.href = '/';
+        }, 3000);
+        return;
+      }
+      
+      // Solution 1: Utiliser JSONP avec script tag pour éviter CORS
+      const submitWithJsonp = () => {
+        return new Promise((resolve, reject) => {
+          const callbackName = 'callback_' + Date.now();
+          const script = document.createElement('script');
+          
+          const urlParams = new URLSearchParams();
+          Object.entries(payload).forEach(([key, value]) => {
+            urlParams.append(key, String(value));
+          });
+          urlParams.append('callback', callbackName);
+          
+          (window as any)[callbackName] = (data: any) => {
+            document.head.removeChild(script);
+            delete (window as any)[callbackName];
+            resolve(data);
+          };
+          
+          const timeout = setTimeout(() => {
+            document.head.removeChild(script);
+            delete (window as any)[callbackName];
+            reject(new Error('Timeout: La requête a pris trop de temps'));
+          }, 10000);
+          
+          script.onerror = () => {
+            clearTimeout(timeout);
+            document.head.removeChild(script);
+            delete (window as any)[callbackName];
+            reject(new Error('Erreur de script JSONP'));
+          };
+          
+          script.src = `${SHEETS_WEBAPP_URL}?${urlParams.toString()}`;
+          document.head.appendChild(script);
+        });
+      };
+
+      // Solution 2: Utiliser un form HTML invisible avec target iframe
+      const submitWithForm = () => {
+        return new Promise((resolve) => {
+          const iframe = document.createElement('iframe');
+          iframe.style.display = 'none';
+          iframe.name = 'form-target-' + Date.now();
+          document.body.appendChild(iframe);
+          
+          const form = document.createElement('form');
+          form.method = 'POST';
+          form.action = SHEETS_WEBAPP_URL;
+          form.target = iframe.name;
+          form.style.display = 'none';
+          
+          Object.entries(payload).forEach(([key, value]) => {
+            const input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = key;
+            input.value = String(value);
+            form.appendChild(input);
+          });
+          
+          document.body.appendChild(form);
+          form.submit();
+          
+          setTimeout(() => {
+            document.body.removeChild(form);
+            document.body.removeChild(iframe);
+            resolve(true);
+          }, 3000);
+        });
+      };
+
+      // Essayer les différentes méthodes
+      try {
+        await submitWithJsonp();
+        setSubmitted(true);
+        setTimeout(() => {
+          window.location.href = '/';
+        }, 3000);
+        return;
+      } catch (jsonpError) {
+        console.log("JSONP failed, trying form submission:", jsonpError);
+        
+        try {
+          await submitWithForm();
+          setSubmitted(true);
+          setTimeout(() => {
+            window.location.href = '/';
+          }, 3000);
+          return;
+        } catch (formError) {
+          console.log("Form submission completed (assuming success):", formError);
+          
+          try {
+            const urlParams = new URLSearchParams();
+            Object.entries(payload).forEach(([key, value]) => {
+              urlParams.append(key, String(value));
+            });
+            
+            await fetch(`${SHEETS_WEBAPP_URL}?${urlParams.toString()}`, {
+              method: "GET",
+              mode: "no-cors",
+            });
+            
+            setSubmitted(true);
+            setTimeout(() => {
+              window.location.href = '/';
+            }, 3000);
+            return;
+          } catch (noCorsError) {
+            throw new Error("Toutes les méthodes d'envoi ont échoué. Veuillez vérifier votre connexion internet et réessayer.");
+          }
+        }
+      }
+      
+    } catch (err) {
+      console.error('Erreur réseau ou serveur:', err);
+      console.log("Données préparées pour l'envoi:", payload);
+      
+      let errorMessage = "Erreur lors de l'envoi: ";
+      if (err instanceof TypeError && err.message.includes("Failed to fetch")) {
+        errorMessage += "Problème de connexion au serveur Google Sheets. Veuillez réessayer ou contacter l'administrateur.";
+      } else if (err instanceof Error) {
+        errorMessage += err.message;
+      } else {
+        errorMessage += "Erreur inconnue";
+      }
+      
+      alert(errorMessage);
+    } finally {
+      setSending(false);
+    }
+  }
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#1c1335] via-[#1c1335] to-[#00ffce] py-20 px-6">
       <div className="max-w-4xl mx-auto">
-
         {/* Header */}
         <motion.div 
           className="text-center mb-12"
@@ -24,130 +200,175 @@ export default function RegisterVisitor() {
           </Link>
           <h1 className="text-5xl md:text-6xl font-bold text-white mb-6">
             <span className="bg-gradient-to-r from-[#00ffce] to-white bg-clip-text text-transparent">
-              Inscription Visiteur
+              Inscription Exposant
             </span>
           </h1>
           <p className="text-xl text-white/80 max-w-3xl mx-auto">
-            Merci de renseigner les informations ci-dessous. (*) champs obligatoires.
+            Exposez vos innovations et développez votre business à ConstanTIC 2025.
+          </p>
+          <p className="text-sm text-white/60 mt-4">
+            Merci de remplir ce formulaire pour votre inscription. (*) champs obligatoires.
           </p>
         </motion.div>
 
-        {/* FORM */}
-        <ScrollReveal>
-          <form
-            action="https://script.google.com/macros/s/AKfycby2bwvtYsRolEy-OLsX-d2Z6kTQLg34hBLbm4ZhwcgugwiNnAx9aGI8vfaE7DXLSOKX/exec"
-            method="post"
-            className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 space-y-5"
-          >
-            {/* hidden formType */}
-            <input type="hidden" name="formType" value="visiteur" />
-
-            <div>
-              <label className="block text-white mb-2">Nom et prénom *</label>
-              <input
-                type="text"
-                name="nomPrenom"
-                required
-                className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50"
-                placeholder="Ex: Ahmed Ben Ali"
-              />
-            </div>
-
-            <div>
-              <label className="block text-white mb-2">Email *</label>
-              <input
-                type="email"
-                name="email"
-                required
-                className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50"
-                placeholder="exemple@domaine.com"
-              />
-            </div>
-
-            <div>
-              <label className="block text-white mb-2">Numéro de téléphone *</label>
-              <input
-                type="text"
-                name="phone"
-                required
-                className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50"
-                placeholder="Ex: +213 560 00 00 00"
-              />
-            </div>
-
-            <div>
-              <label className="block text-white mb-2">Fonction / Poste *</label>
-              <input
-                type="text"
-                name="fonction"
-                required
-                className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50"
-                placeholder="Ex: Responsable Marketing"
-              />
-            </div>
-
-            <div>
-              <label className="block text-white mb-2">Entreprise / Organisation *</label>
-              <input
-                type="text"
-                name="entreprise"
-                required
-                className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50"
-                placeholder="Ex: TechPlus"
-              />
-            </div>
-
-            <div>
-              <label className="block text-white mb-2">Ville / Wilaya *</label>
-              <input
-                type="text"
-                name="ville"
-                required
-                className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50"
-                placeholder="Ex: Alger"
-              />
-            </div>
-
-            <div>
-              <label className="block text-white mb-2">
-                Souhaitez-vous recevoir le programme complet par mail ?
-              </label>
-              <select
-                name="programme"
-                className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white"
+        {submitted ? (
+          <ScrollReveal>
+            <motion.div 
+              className="bg-gradient-to-r from-green-500/20 to-[#00ffce]/20 backdrop-blur-md rounded-2xl p-8 border border-green-400/30 text-center"
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.5 }}
+            >
+              <motion.div
+                className="w-20 h-20 bg-gradient-to-r from-green-400 to-[#00ffce] rounded-full flex items-center justify-center mx-auto mb-6"
+                animate={{ scale: [1, 1.1, 1] }}
+                transition={{ duration: 2, repeat: Infinity }}
               >
-                <option value="Oui">Oui</option>
-                <option value="Non">Non</option>
-              </select>
-            </div>
+                <Building className="text-3xl text-white" />
+              </motion.div>
+              <h2 className="text-3xl font-bold text-white mb-4">Inscription confirmée !</h2>
+              <p className="text-white/80 text-lg mb-6">
+                Merci ! Votre demande d'exposition a été envoyée.
+              </p>
+              <p className="text-[#00ffce] text-sm">
+                Redirection vers l'accueil dans quelques secondes...
+              </p>
+            </motion.div>
+          </ScrollReveal>
+        ) : (
+          <ScrollReveal>
+            <form
+              onSubmit={handleSubmit}
+              className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 space-y-5"
+            >
+              <input type="hidden" name="formType" value="exposant" />
 
-            <div>
-              <label className="block text-white mb-2">
-                Comment avez-vous entendu parler de l’événement ?
-              </label>
-              <select
-                name="source"
-                className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white"
-              >
-                <option value="Réseaux sociaux">Réseaux sociaux</option>
-                <option value="Recommandation">Recommandation</option>
-                <option value="Email">Email</option>
-                <option value="Radio">Radio</option>
-                <option value="Presse">Presse</option>
-                <option value="Autre">Autre</option>
-              </select>
-            </div>
+              <div>
+                <label className="block text-white mb-2">
+                  <User className="inline mr-2" size={16} />
+                  Nom et prénom *
+                </label>
+                <input
+                  type="text"
+                  name="nomprenom"
+                  required
+                  className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50"
+                  placeholder="Ex: Ahmed Ben Ali"
+                />
+              </div>
 
-            <div className="flex justify-end pt-4">
-              <Button
-                type="submit"
-                className="px-6 py-3 rounded-lg bg-gradient-to-r from-[#00ffce] to-[#1c1335] text-white font-semibold hover:scale-105 transition-all duration-300"
-              >
-                Envoyer
-              </Button>
-            </div>
-          </form>
-        </ScrollReveal>
+              <div>
+                <label className="block text-white mb-2">
+                  <Mail className="inline mr-2" size={16} />
+                  Email *
+                </label>
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50"
+                  placeholder="exemple@domaine.com"
+                />
+              </div>
+
+              <div>
+                <label className="block text-white mb-2">
+                  <Phone className="inline mr-2" size={16} />
+                  Numéro de téléphone *
+                </label>
+                <input
+                  type="text"
+                  name="telephone"
+                  required
+                  className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50"
+                  placeholder="Ex: +213 560 00 00 00"
+                />
+              </div>
+
+              <div>
+                <label className="block text-white mb-2">
+                  <Briefcase className="inline mr-2" size={16} />
+                  Fonction / Poste *
+                </label>
+                <input
+                  type="text"
+                  name="poste"
+                  required
+                  className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50"
+                  placeholder="Ex: CEO, Directeur Marketing"
+                />
+              </div>
+
+              <div>
+                <label className="block text-white mb-2">
+                  <Building className="inline mr-2" size={16} />
+                  Entreprise / Organisation *
+                </label>
+                <input
+                  type="text"
+                  name="entreprise"
+                  required
+                  className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50"
+                  placeholder="Ex: TechPlus Algeria"
+                />
+              </div>
+
+              <div>
+                <label className="block text-white mb-2">
+                  <MapPin className="inline mr-2" size={16} />
+                  Ville / Wilaya *
+                </label>
+                <input
+                  type="text"
+                  name="ville"
+                  required
+                  className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white placeholder-white/50"
+                  placeholder="Ex: Alger"
+                />
+              </div>
+
+              <div>
+                <label className="block text-white mb-2">
+                  Souhaitez-vous recevoir le programme complet par mail ?
+                </label>
+                <select
+                  name="programme"
+                  className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white"
+                >
+                  <option value="oui">Oui</option>
+                  <option value="non">Non</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-white mb-2">
+                  Comment avez-vous entendu parler de l'événement ?
+                </label>
+                <select
+                  name="source"
+                  className="w-full rounded-lg bg-white/5 border border-white/20 px-4 py-3 text-white"
+                >
+                  <option value="Réseaux sociaux">Réseaux sociaux</option>
+                  <option value="Recommandation">Recommandation</option>
+                  <option value="Email">Email</option>
+                  <option value="Radio">Radio</option>
+                  <option value="Presse">Presse</option>
+                  <option value="Autre">Autre</option>
+                </select>
+              </div>
+
+              <div className="flex justify-end pt-4">
+                <Button
+                  type="submit"
+                  disabled={sending}
+                  className="px-8 py-3 rounded-lg bg-gradient-to-r from-[#00ffce] to-[#1c1335] text-white font-semibold hover:scale-105 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {sending ? "Envoi en cours..." : "Soumettre ma candidature"}
+                </Button>
+              </div>
+            </form>
+          </ScrollReveal>
+        )}
       </div>
     </div>
   );
