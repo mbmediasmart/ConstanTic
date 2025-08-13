@@ -2877,20 +2877,6 @@ export default function Home() {
                 >
                   Galerie
                 </button>
-                <div className="pt-4 border-t border-white/10">
-                  <a
-                    href="/register-visitor"
-                    className="inline-block px-4 py-2 bg-gradient-to-r from-[#00ffce] to-[#1c1335] text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all duration-300 mb-2 mr-2"
-                  >
-                    S'inscrire Visiteur
-                  </a>
-                  <a
-                    href="/register-exhibitor"
-                    className="inline-block px-4 py-2 bg-gradient-to-r from-[#1c1335] to-[#00ffce] text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all duration-300"
-                  >
-                    S'inscrire Exposant
-                  </a>
-                </div>
               </div>
             </motion.div>
           </div>
@@ -2905,55 +2891,10 @@ export default function Home() {
           >
             <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
               <div className="flex items-center space-x-4">
-                <p className="text-gray-400 text-sm">
+                <p className="text-gray-400 text-xs">
                   © 2025 ConstanTIC. Tous droits réservés.
                 </p>
-                <div className="hidden md:block w-px h-4 bg-white/20"></div>
-                <p className="text-gray-500 text-xs">
-                  Développé avec ❤️ pour l'innovation algérienne
-                </p>
               </div>
-              
-              <div className="flex items-center space-x-6 text-xs text-gray-400">
-                <button className="hover:text-[#00ffce] transition-colors duration-300">
-                  Mentions légales
-                </button>
-                <button className="hover:text-[#00ffce] transition-colors duration-300">
-                  Politique de confidentialité
-                </button>
-                <button className="hover:text-[#00ffce] transition-colors duration-300">
-                  CGU
-                </button>
-              </div>
-            </div>
-            
-            {/* Tech Pattern Animation */}
-            <div className="flex justify-center mt-8 space-x-2 opacity-30">
-              <motion.div 
-                className="w-2 h-2 bg-[#00ffce] rounded-full"
-                animate={{ scale: [1, 1.5, 1] }}
-                transition={{ duration: 2, repeat: Infinity, delay: 0 }}
-              />
-              <motion.div 
-                className="w-2 h-2 bg-blue-400 rounded-full"
-                animate={{ scale: [1, 1.5, 1] }}
-                transition={{ duration: 2, repeat: Infinity, delay: 0.2 }}
-              />
-              <motion.div 
-                className="w-2 h-2 bg-purple-400 rounded-full"
-                animate={{ scale: [1, 1.5, 1] }}
-                transition={{ duration: 2, repeat: Infinity, delay: 0.4 }}
-              />
-              <motion.div 
-                className="w-2 h-2 bg-pink-400 rounded-full"
-                animate={{ scale: [1, 1.5, 1] }}
-                transition={{ duration: 2, repeat: Infinity, delay: 0.6 }}
-              />
-              <motion.div 
-                className="w-2 h-2 bg-[#00ffce] rounded-full"
-                animate={{ scale: [1, 1.5, 1] }}
-                transition={{ duration: 2, repeat: Infinity, delay: 0.8 }}
-              />
             </div>
           </motion.div>
         </div>
