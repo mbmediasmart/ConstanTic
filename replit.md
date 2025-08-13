@@ -6,6 +6,18 @@ ConstanTIC 2025 is a modern, premium landing page for a technology event in Alge
 
 ## Recent Changes (January 2025)
 
+### Navigation Menu Enhancement
+- Added comprehensive Documents dropdown menu to navigation with animated interactions
+- Integrated PDF downloads: Dossier Synthèse 2025, Dossier de Presse, and Dossier Synthèse 2024
+- Implemented responsive design for both desktop dropdown and mobile navigation sections
+- Added click-outside-to-close functionality and smooth animations for professional UX
+
+### Visitor Registration Form Features
+- Added conditional "Autre" text input that appears when "Autre" source option is selected
+- Implemented smooth show/hide animations for the custom text field
+- Form automatically includes custom text in "Autre: [custom text]" format when submitted
+- Text input clears automatically when "Autre" option is unchecked
+
 ### Registration Form Updates
 - Fixed CORS issues with Google Apps Script integration using multiple fallback methods (JSONP, iframe form submission, no-cors fetch)
 - Updated visitor registration form with exact field specifications:
