@@ -2311,7 +2311,7 @@ export default function Home() {
                   value="2023"
                   className="rounded-full data-[state=active]:bg-gradient-to-r data-[state=active]:from-constantic-teal data-[state=active]:to-constantic-blue"
                 >
-                  Conférence 2023
+                  Conférence 2021
                 </TabsTrigger>
               </TabsList>
 
@@ -2363,13 +2363,13 @@ export default function Home() {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                   <div>
                     <img
-                      src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
-                      alt="ConstanTIC 2023 Conference"
+                      src="/attached_assets/ConstanTic2021_1755092013133.png"
+                      alt="ConstanTIC 2021 - Salon national du digital et des technologies"
                       className="rounded-2xl shadow-2xl w-full h-auto"
                     />
                   </div>
                   <div>
-                    <h3 className="text-3xl font-bold mb-6">ConstanTIC 2023</h3>
+                    <h3 className="text-3xl font-bold mb-6">ConstanTIC 2021</h3>
                     <div className="space-y-6">
                       <div className="flex items-center space-x-4">
                         <div className="w-12 h-12 bg-gradient-to-r from-constantic-teal to-constantic-blue rounded-full flex items-center justify-center">
