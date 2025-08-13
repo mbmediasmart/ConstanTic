@@ -274,6 +274,12 @@ export default function Home() {
                 À propos
               </button>
               <button
+                onClick={() => scrollToSection("galerie")}
+                className="hover:text-[#00ffce] transition-colors duration-300"
+              >
+                Galerie
+              </button>
+              <button
                 onClick={() => scrollToSection("exposants")}
                 className="hover:text-[#00ffce] transition-colors duration-300"
               >
@@ -355,13 +361,6 @@ export default function Home() {
                   </motion.div>
                 )}
               </div>
-              
-              <button
-                onClick={() => scrollToSection("galerie")}
-                className="hover:text-[#00ffce] transition-colors duration-300"
-              >
-                Galerie
-              </button>
               <button
                 onClick={() => scrollToSection("contact")}
                 className="hover:text-[#00ffce] transition-colors duration-300"
@@ -1718,7 +1717,7 @@ export default function Home() {
           <div className="text-center mb-16">
             <ScrollReveal>
               <h2 className="text-4xl md:text-5xl font-bold mb-6">
-                Nos Exposants
+                Exposants
               </h2>
               <p className="text-xl text-gray-300 max-w-3xl mx-auto">
                 Découvrez les entreprises innovantes qui façonnent l'avenir
@@ -2320,8 +2319,8 @@ export default function Home() {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                   <div>
                     <img
-                      src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
-                      alt="ConstanTIC 2024 Conference"
+                      src="/attached_assets/96456711588_1755091664918.png"
+                      alt="ConstanTIC 2024 Inscription Visiteur"
                       className="rounded-2xl shadow-2xl w-full h-auto"
                     />
                   </div>

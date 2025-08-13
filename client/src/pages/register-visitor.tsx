@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Link } from 'wouter';
 import { ScrollReveal } from '@/components/scroll-reveal';
 
-const SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycby2bwvtYsRolEy-OLsX-d2Z6kTQLg34hBLbm4ZhwcgugwiNnAx9aGI8vfaE7DXLSOKX/exec";
+const SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxlKLAvyC822MHwXQ87FQSYdVU1DHAput9Rp_XRml8rLMrO_9AJcVoWBV1Ged2s9AIW/exec";
 
 // Mode de test pour bypasser Google Sheets temporairement
 const TEST_MODE = false;
