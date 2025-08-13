@@ -2300,18 +2300,24 @@ export default function Home() {
 
           <ScrollReveal>
             <Tabs defaultValue="2024" className="w-full">
-              <TabsList className="grid w-full max-w-md mx-auto grid-cols-2 bg-white/5 backdrop-blur-md border border-white/10 rounded-full mb-12">
+              <TabsList className="grid w-full max-w-lg mx-auto grid-cols-3 bg-white/5 backdrop-blur-md border border-white/10 rounded-full mb-12">
                 <TabsTrigger
                   value="2024"
-                  className="rounded-full data-[state=active]:bg-gradient-to-r data-[state=active]:from-constantic-teal data-[state=active]:to-constantic-blue"
+                  className="rounded-full data-[state=active]:bg-gradient-to-r data-[state=active]:from-constantic-teal data-[state=active]:to-constantic-blue text-sm"
                 >
-                  Conférence 2024
+                  2024
                 </TabsTrigger>
                 <TabsTrigger
                   value="2023"
-                  className="rounded-full data-[state=active]:bg-gradient-to-r data-[state=active]:from-constantic-teal data-[state=active]:to-constantic-blue"
+                  className="rounded-full data-[state=active]:bg-gradient-to-r data-[state=active]:from-constantic-teal data-[state=active]:to-constantic-blue text-sm"
                 >
-                  Conférence 2021
+                  2023
+                </TabsTrigger>
+                <TabsTrigger
+                  value="2021"
+                  className="rounded-full data-[state=active]:bg-gradient-to-r data-[state=active]:from-constantic-teal data-[state=active]:to-constantic-blue text-sm"
+                >
+                  2021
                 </TabsTrigger>
               </TabsList>
 
@@ -2363,13 +2369,13 @@ export default function Home() {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                   <div>
                     <img
-                      src="/attached_assets/ConstanTic2021_1755092013133.png"
-                      alt="ConstanTIC 2021 - Salon national du digital et des technologies"
+                      src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+                      alt="ConstanTIC 2023 Conference"
                       className="rounded-2xl shadow-2xl w-full h-auto"
                     />
                   </div>
                   <div>
-                    <h3 className="text-3xl font-bold mb-6">ConstanTIC 2021</h3>
+                    <h3 className="text-3xl font-bold mb-6">ConstanTIC 2023</h3>
                     <div className="space-y-6">
                       <div className="flex items-center space-x-4">
                         <div className="w-12 h-12 bg-gradient-to-r from-constantic-teal to-constantic-blue rounded-full flex items-center justify-center">
@@ -2396,6 +2402,59 @@ export default function Home() {
                         <div>
                           <div className="text-2xl font-bold">12</div>
                           <div className="text-gray-300">Prix décernés</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </TabsContent>
+
+              <TabsContent value="2021">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                  <div>
+                    <img
+                      src="/attached_assets/ConstanTic2021_1755092157623.png"
+                      alt="ConstanTIC 2021 - Salon national du digital et des technologies"
+                      className="rounded-2xl shadow-2xl w-full h-auto"
+                    />
+                  </div>
+                  <div>
+                    <h3 className="text-3xl font-bold mb-6">ConstanTIC 2021</h3>
+                    <div className="space-y-6">
+                      <div className="flex items-center space-x-4">
+                        <div className="w-12 h-12 bg-gradient-to-r from-constantic-teal to-constantic-blue rounded-full flex items-center justify-center">
+                          <Users className="text-white" />
+                        </div>
+                        <div>
+                          <div className="text-2xl font-bold">2,200+</div>
+                          <div className="text-gray-300">visiteurs</div>
+                        </div>
+                      </div>
+                      <div className="flex items-center space-x-4">
+                        <div className="w-12 h-12 bg-gradient-to-r from-constantic-violet to-constantic-pink rounded-full flex items-center justify-center">
+                          <Microchip className="text-white" />
+                        </div>
+                        <div>
+                          <div className="text-2xl font-bold">18</div>
+                          <div className="text-gray-300">Conférences</div>
+                        </div>
+                      </div>
+                      <div className="flex items-center space-x-4">
+                        <div className="w-12 h-12 bg-gradient-to-r from-constantic-blue to-constantic-violet rounded-full flex items-center justify-center">
+                          <Camera className="text-white" />
+                        </div>
+                        <div>
+                          <div className="text-2xl font-bold">10</div>
+                          <div className="text-gray-300">Prix décernés</div>
+                        </div>
+                      </div>
+                      <div className="flex items-center space-x-4">
+                        <div className="w-12 h-12 bg-gradient-to-r from-orange-400 to-red-400 rounded-full flex items-center justify-center">
+                          <MapPin className="text-white" />
+                        </div>
+                        <div>
+                          <div className="text-lg font-bold">Constantine Marriott Hotel</div>
+                          <div className="text-gray-300 text-sm">20-27 Décembre 2021</div>
                         </div>
                       </div>
                     </div>
