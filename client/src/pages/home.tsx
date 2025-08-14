@@ -2367,7 +2367,7 @@ export default function Home() {
                       {/* PDF Download Button */}
                       <div className="mt-8">
                         <a
-                          href="/attached_assets/Rapport synthèse 2024 constantic_1755158572976.pdf"
+                          href="/attached_assets/Rapport_synthese_2024_constantic.pdf"
                           download="Rapport_ConstanTIC_2024.pdf"
                           className="inline-flex items-center space-x-3 bg-gradient-to-r from-[#00ffce] to-[#1c1335] text-white px-6 py-3 rounded-full font-semibold hover:opacity-90 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105"
                         >
@@ -2433,7 +2433,7 @@ export default function Home() {
                       {/* PDF Download Button */}
                       <div className="mt-8">
                         <a
-                          href="/attached_assets/Rapport_Constantic_2021 (1)_1755158017371.pdf"
+                          href="/attached_assets/Rapport_Constantic_2021.pdf"
                           download="Rapport_ConstanTIC_2021.pdf"
                           className="inline-flex items-center space-x-3 bg-gradient-to-r from-[#00ffce] to-[#1c1335] text-white px-6 py-3 rounded-full font-semibold hover:opacity-90 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105"
                         >
