@@ -2649,8 +2649,8 @@ export default function Home() {
                       >
                         {index === 0 ? (
                           <a
-                            href="/attached_assets/Rapport synthèse 2024 constantic_1755160724723.pdf"
-                            download="Rapport_Synthese_ConstanTIC_2024.pdf"
+                            href="/api/download/dossier-synthese"
+                            download="Dossier-Synthese-ConstanTIC-2025.pdf"
                             className="inline-block"
                           >
                             <Button
@@ -2676,7 +2676,7 @@ export default function Home() {
                           </a>
                         ) : index === 1 ? (
                           <a
-                            href="/attached_assets/Dossier-Presse-ConstanTIC-2025_1754913355416.pdf"
+                            href="/api/download/dossier-presse"
                             download="Dossier-Presse-ConstanTIC-2025.pdf"
                             className="inline-block"
                           >
@@ -2702,32 +2702,27 @@ export default function Home() {
                             </Button>
                           </a>
                         ) : (
-                          <a
-                            href="/attached_assets/Rapport_Constantic_2021_1755160729369.pdf"
-                            download="Rapport_ConstanTIC_2021.pdf"
-                            className="inline-block"
+                          <Button
+                            className={`bg-gradient-to-r from-blue-400 to-indigo-400 hover:from-blue-500 hover:to-indigo-500 px-6 py-3 rounded-full font-semibold transition-all duration-300 mx-auto shadow-lg hover:shadow-xl group/btn opacity-50 cursor-not-allowed`}
+                            disabled
                           >
-                            <Button
-                              className={`bg-gradient-to-r from-blue-400 to-indigo-400 hover:from-blue-500 hover:to-indigo-500 px-6 py-3 rounded-full font-semibold transition-all duration-300 mx-auto shadow-lg hover:shadow-xl group/btn`}
+                            <motion.div
+                              className="mr-2"
+                              animate={{
+                                y: [0, -2, 0],
+                              }}
+                              transition={{
+                                duration: 2,
+                                repeat: Infinity,
+                                ease: "easeInOut",
+                              }}
                             >
-                              <motion.div
-                                className="mr-2"
-                                animate={{
-                                  y: [0, -2, 0],
-                                }}
-                                transition={{
-                                  duration: 2,
-                                  repeat: Infinity,
-                                  ease: "easeInOut",
-                                }}
-                              >
-                                <Download className="group-hover/btn:rotate-12 transition-transform duration-300" />
-                              </motion.div>
-                              <span className="group-hover/btn:tracking-wide transition-all duration-300">
-                                Télécharger
-                              </span>
-                            </Button>
-                          </a>
+                              <Download className="group-hover/btn:rotate-12 transition-transform duration-300" />
+                            </motion.div>
+                            <span className="group-hover/btn:tracking-wide transition-all duration-300">
+                              Bientôt disponible
+                            </span>
+                          </Button>
                         )}
                       </motion.div>
                     </div>
