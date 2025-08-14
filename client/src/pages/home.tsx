@@ -9,6 +9,7 @@ import {
   Handshake,
   Briefcase,
   Camera,
+  Store,
   Laptop,
   Smartphone,
   Cloud,
@@ -129,6 +130,119 @@ export default function Home() {
     },
   ];
 
+  {/* Conferences Section */}
+  
+  const conferences2024 = [
+    {
+      title: "CONFÉRENCE : Quels modèles de financement pour les startups algériennes",
+      speaker: "Présenté par Mr Yazid BENMOUHOUB, Directeur Général de la Bourse d’Alger (SGBV / Algiers Stock Exchange)",
+    },
+    {
+      title: "CONFÉRENCE : Cybersécurité vs souveraineté numérique",
+      speaker: "Pr. Nacira GHOULAMI-ZINE, Directrice du Laboratoire de Réseaux & Systèmes – LRS",
+    },
+    {
+      title: "CONFÉRENCE : Créer, Innover, Inspirer : L’impact positif de l’entrepreneuriat",
+      speaker: "M. Karim EMBAREK, Chief Operating Officer du Digital African Summit, organisateur des dix éditions d’Algeria 2.0 et co-fondateur du GAAN",
+    },
+    {
+      title: "CONFÉRENCE : Quel état de sécurisation des entreprises algériennes ?",
+      speaker: "M. Salim BECHIRI, Co‑fondateur et General Manager de la société Realistic Security",
+    },
+    {
+      title: "CONFÉRENCE : Les tendances technologiques jusqu’en 2023",
+      speaker: "Mr Nizar Djalal ADNANI, Enseignant‑chercheur à l’Université d’Oran 2, Docteur en Marketing, Co‑fondateur de Makers Labs Incubator Oran",
+    },
+    {
+      title: "CONFÉRENCE : L’IA, une réponse innovante à tous les niveaux de la chaîne de valeur de l’assurance",
+      speaker: "Dr Samira DJEHICHE, Enseignante‑chercheuse et experte internationale en marketing digital des assurances",
+    },
+    {
+      title: "CONFÉRENCE : Comment maintenir la transformation digitale",
+      speaker: "M. Mohamed Lamine BERKANE, Enseignant‑chercheur et Chef du Bureau stratégique pour la numérisation à l’Université de Constantine 2 – Abdelhamid Mehri",
+    },
+    {
+      title: "CONFÉRENCE : L’Open Innovation et le rôle des startups dans le développement des industries",
+      speaker: "Mme Ouidad BENDIFALLAH, Consultante en innovation et entrepreneuriat",
+    },
+    {
+      title: "CONFÉRENCE : La révolution du Cloud Computing et ses avantages et solutions",
+      speaker: "M. Mohamed Lamine BELBACHIR, MBA International en Stratégie et Management (Paris Sorbonne)",
+    },
+    {
+      title: "CONFÉRENCE : La data intelligence à l’ère du Big Data",
+      speaker: "Mr Abdelmalek CHETTA, Co‑propriétaire d’ITIHAD GROUP et membre du conseil d’administration du GAAN",
+    },
+    {
+      title: "CONFÉRENCE : L’Internet des Objets Médicaux (IoMT) : Catalyseur d’innovation dans le triangle de la santé",
+      speaker: "Dr Nardjes BOUCHEMAL, Enseignante‑chercheuse spécialisée en IA et Internet des objets",
+    },
+    {
+      title: "CONFÉRENCE : La gouvernance du Digital",
+      speaker: "Mr Fateh Eddine KEZZIM, Ancien Directeur de l’Écosystème et du soutien à l’Économie Numérique – MNS",
+    },
+    {
+      title: "CONFÉRENCE : L’impact des Fintechs sur l’économie algérienne",
+      speaker: "Dr Nassim Lotfi ZEGHBID, Enseignant‑chercheur à l’École Supérieure de Comptabilité et de Finance – Constantine",
+    },
+    {
+      title: "CONFÉRENCE : Naviguer dans l’univers des Fintechs : Démystifier la finance digitale",
+      speaker: "Dr Loubna BOUTAMINE, Enseignante‑chercheuse à l’École Supérieure de Comptabilité et de Finance – Constantine",
+    },
+  ];
+
+  const conferences2021 = [
+    {
+      title: "L’écosystème numérique en Algérie",
+      speaker: "M. Fatteh Eddine KEZZIM, Directeur de l'Ecosystème et de l'Appui à l'Economie Numérique – Ministère de la Numérisation et des Statistiques",
+    },
+    {
+      title: "Quel modèle économique, à l’ère de la transformation digitale ?",
+      speaker: "Dr. Hassan DARAR, Directeur général de la Numérisation – Ministère de la Numérisation et des Statistiques",
+    },
+    {
+      title: "Entrepreneuriat, Intelligence Artificielle... Quelles opportunités ?",
+      speaker: "Dr Sandra SAIBI, Enseignante-chercheuse – Université de Constantine",
+    },
+    {
+      title: "Intégration des TICE dans les enseignements entre utilité et cyber-risques : cas des Mathématiques",
+      speaker: "Mme Samia KEBBOUCHE MEHADDENE, Présidente fondatrice de l’Association Algérienne pour le développement de l'enseignement des Mathématiques, consultante TICE",
+    },
+    {
+      title: "L’assurance, facteur de résilience de l’économie face aux risques cyber",
+      speaker: "Mme Samira DJEHICHE, Chercheuse & Experte en marketing digital des assurances / Cyber Risk Insurance",
+    },
+    {
+      title: "Numérisation du secteur public : défis de la gouvernance du système d’information local tout en adhérant à l’écosystème numérique sectoriel",
+      speaker: "Dr Chehili HAMZA, Enseignant-chercheur – Université Frères Mentouri – Constantine 1",
+    },
+    {
+      title: "Usage non monétaire de la blockchain pour un meilleur partage de la valeur et une meilleure sécurité",
+      speaker: "Mme Samia AITOUCHE, Enseignante-chercheuse – Université Batna 2, Algérie",
+    },
+    {
+      title: "L’exploitation du Big Data dans le domaine des affaires",
+      speaker: "Mme Ismahene NEMOUCHI – Université Abdelhamid Mehri – Constantine 2",
+    },
+    {
+      title: "L’évolution des métiers pour accompagner la transformation digitale",
+      speaker: "M. Fouad SAIGHI – Altip Learning Management System",
+    },
+    {
+      title: "Application de l’intelligence artificielle : relation université - société",
+      speaker: "Dr Hanane ZERMANE, Enseignante-chercheuse – Université Batna 2",
+    },
+    {
+      title: "Intelligence Artificielle : Les bases, les techniques et les applications",
+      speaker: "Dr Rostom MENNOUR, Enseignant-chercheur – Université Abdelhamid Mehri – Constantine 2",
+    },
+    {
+      title: "Internet of Things et Cloud Computing : vers une usine intelligente",
+      speaker: "Dina DJEGHAR et Aïcha BOUHENTALA – Université Batna 2",
+    },
+  ];
+
+  {/* Conferences Section */}
   const exhibitors = [
     { icon: Laptop, name: "TechCorp", gradient: "gradient-teal-blue" },
     {
@@ -208,7 +322,7 @@ export default function Home() {
     {
       icon: FileText,
       title: "Dossier synthèse",
-      description: "Vue d'ensemble complète de l'événement ConstanTIC 2025",
+      description: "Vue d'ensemble complète de l'événement ConstanTIC",
       gradient: "gradient-teal-blue",
     },
     {
@@ -352,7 +466,55 @@ export default function Home() {
                           Archives disponibles:
                         </div>
                         <a
-                          href="/attached_assets/Dossier-Synthese-ConstanTIC-2025_1754912694358.pdf"
+                          href="/api/download/dossier-presse2021"
+                          download="Dossier-Presse-ConstanTIC-2021.pdf"
+                          className="flex items-center space-x-3 p-3 hover:bg-white/10 rounded-lg transition-colors duration-300"
+                          onClick={() => setIsDocumentsOpen(false)}
+                        >
+                          <Settings className="w-5 h-5 text-[#00ffce]" />
+                          <div>
+                            <div className="font-medium">
+                              Dossier Presse 2021
+                            </div>
+                            <div className="text-sm text-white/60">
+                            </div>
+                          </div>
+                          <Download className="w-4 h-4 ml-auto" />
+                        </a>
+                        <a
+                          href="/api/download/dossier-presse2024"
+                          download="Dossier-Presse-ConstanTIC-2024.pdf"
+                          className="flex items-center space-x-3 p-3 hover:bg-white/10 rounded-lg transition-colors duration-300"
+                          onClick={() => setIsDocumentsOpen(false)}
+                        >
+                          <Settings className="w-5 h-5 text-[#00ffce]" />
+                          <div>
+                            <div className="font-medium">
+                              Dossier Presse 2024
+                            </div>
+                            <div className="text-sm text-white/60">
+                            </div>
+                          </div>
+                          <Download className="w-4 h-4 ml-auto" />
+                        </a>
+                        <a
+                          href="/api/download/dossier-synthese2021"
+                          download="Dossier-Synthese-ConstanTIC-2021.pdf"
+                          className="flex items-center space-x-3 p-3 hover:bg-white/10 rounded-lg transition-colors duration-300"
+                          onClick={() => setIsDocumentsOpen(false)}
+                        >
+                          <Settings className="w-5 h-5 text-[#00ffce]" />
+                          <div>
+                            <div className="font-medium">
+                              Dossier Synthèse 2021
+                            </div>
+                            <div className="text-sm text-white/60">
+                            </div>
+                          </div>
+                          <Download className="w-4 h-4 ml-auto" />
+                        </a>
+                        <a
+                          href="/api/download/dossier-synthese2024"
                           download="Dossier-Synthese-ConstanTIC-2024.pdf"
                           className="flex items-center space-x-3 p-3 hover:bg-white/10 rounded-lg transition-colors duration-300"
                           onClick={() => setIsDocumentsOpen(false)}
@@ -363,7 +525,6 @@ export default function Home() {
                               Dossier Synthèse 2024
                             </div>
                             <div className="text-sm text-white/60">
-                              Archive précédente
                             </div>
                           </div>
                           <Download className="w-4 h-4 ml-auto" />
@@ -953,6 +1114,39 @@ export default function Home() {
               transition={{ duration: 0.8, delay: 0.8 }}
             >
               <CountdownTimer targetDate="November 2, 2025 09:00:00" />
+            </motion.div>
+
+            {/* PDF Download Button */}
+            <motion.div
+              className="flex justify-center mb-8"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.8 }}
+            >
+              <a
+                href="/attached_assets/Dossier-Presse-ConstanTIC-2025_1754913355416.pdf"
+                download="Dossier-Presse-ConstanTIC-2025.pdf"
+                className="inline-block"
+              >
+                <Button className="group bg-gradient-to-r from-[#00ffce] to-[#1c1335] hover:from-[#00ffce]/90 hover:to-[#1c1335]/90 px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105">
+                  <motion.div
+                    className="mr-3"
+                    animate={{
+                      y: [0, -2, 0],
+                    }}
+                    transition={{
+                      duration: 2,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                  >
+                    <Download className="group-hover:rotate-12 transition-transform duration-300" />
+                  </motion.div>
+                  <span className="group-hover:tracking-wide transition-all duration-300">
+                    Télécharger Dossier PDF
+                  </span>
+                </Button>
+              </a>
             </motion.div>
 
             {/* CTA Buttons */}
@@ -2290,42 +2484,44 @@ export default function Home() {
         </div>
       </section>
       {/* Conferences Section */}
+ 
       <section
         id="conferences"
         className="py-20 bg-gradient-to-br from-[#00ffce]/10 via-[#1c1335] to-[#2a1f47]"
       >
         <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10">
             <ScrollReveal>
-              <h2 className="text-4xl md:text-5xl font-bold mb-6">
-                Conférences
-              </h2>
-              <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-                Découvrez le succès des éditions précédentes et préparez-vous
-                pour ConstanTIC 2025.
+              <h2 className="text-4xl md:text-5xl font-bold mb-4">Conférences</h2>
+              <p className="text-lg text-gray-300 max-w-3xl mx-auto">
+                Découvrez le succès des éditions précédentes et préparez-vous pour ConstanTIC 2025.
               </p>
             </ScrollReveal>
           </div>
 
           <ScrollReveal>
             <Tabs defaultValue="2024" className="w-full">
-              <TabsList className="grid w-full max-w-lg mx-auto grid-cols-2 bg-white/5 backdrop-blur-md border border-white/10 rounded-full mb-12">
-                <TabsTrigger
-                  value="2024"
-                  className="rounded-full data-[state=active]:bg-gradient-to-r data-[state=active]:from-constantic-teal data-[state=active]:to-constantic-blue text-sm"
-                >
-                  2024
-                </TabsTrigger>
-                <TabsTrigger
-                  value="2021"
-                  className="rounded-full data-[state=active]:bg-gradient-to-r data-[state=active]:from-constantic-teal data-[state=active]:to-constantic-blue text-sm"
-                >
-                  2021
-                </TabsTrigger>
-              </TabsList>
+              {/* شريط التنقّل العلوي داخل نفس القسم */}
+              <div className="mx-auto w-full max-w-lg bg-white/5 backdrop-blur-md border border-white/10 rounded-full p-1 mb-12">
+                <TabsList className="grid w-full grid-cols-2 bg-transparent p-0">
+                  <TabsTrigger
+                    value="2024"
+                    className="rounded-full data-[state=active]:bg-gradient-to-r data-[state=active]:from-constantic-teal data-[state=active]:to-constantic-blue text-sm"
+                  >
+                    2024
+                  </TabsTrigger>
+                  <TabsTrigger
+                    value="2021"
+                    className="rounded-full data-[state=active]:bg-gradient-to-r data-[state=active]:from-constantic-teal data-[state=active]:to-constantic-blue text-sm"
+                  >
+                    2021
+                  </TabsTrigger>
+                </TabsList>
+              </div>
 
+              {/* 2024 */}
               <TabsContent value="2024">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
                   <div>
                     <img
                       src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
@@ -2333,69 +2529,84 @@ export default function Home() {
                       className="rounded-2xl shadow-2xl w-full h-auto"
                     />
                   </div>
+
                   <div>
                     <h3 className="text-3xl font-bold mb-6">ConstanTIC 2024</h3>
-                    <div className="space-y-6">
+
+                    {/* الإحصائيات */}
+                    <div className="space-y-6 mb-6">
                       <div className="flex items-center space-x-4">
-                        <div className="w-12 h-12 bg-gradient-to-r from-constantic-teal to-constantic-blue rounded-full flex items-center justify-center">
+                        <div className="w-12 h-12 bg-gradient-to-r from-[#00ffce] to-[#1c1335] rounded-full flex items-center justify-center">
                           <Users className="text-white" />
                         </div>
                         <div>
-                          <div className="text-2xl font-bold">3,500+</div>
+                          <div className="text-2xl font-bold">4000+</div>
                           <div className="text-gray-300">visiteurs</div>
                         </div>
                       </div>
                       <div className="flex items-center space-x-4">
-                        <div className="w-12 h-12 bg-gradient-to-r from-constantic-violet to-constantic-pink rounded-full flex items-center justify-center">
+                        <div className="w-12 h-12 bg-gradient-to-r from-[#00ffce] to-[#1c1335] rounded-full flex items-center justify-center">
                           <Microchip className="text-white" />
                         </div>
                         <div>
-                          <div className="text-2xl font-bold">25</div>
+                          <div className="text-2xl font-bold">14</div>
                           <div className="text-gray-300">Conférences</div>
                         </div>
                       </div>
                       <div className="flex items-center space-x-4">
-                        <div className="w-12 h-12 bg-gradient-to-r from-constantic-blue to-constantic-violet rounded-full flex items-center justify-center">
-                          <Camera className="text-white" />
+                        <div className="w-12 h-12 bg-gradient-to-r from-[#00ffce] to-[#1c1335] rounded-full flex items-center justify-center">
+                          <Building className="text-white" />
                         </div>
                         <div>
-                          <div className="text-2xl font-bold">15</div>
-                          <div className="text-gray-300">Prix décernés</div>
+                          <div className="text-2xl font-bold">27</div>
+                          <div className="text-gray-300">Exposants</div>
                         </div>
                       </div>
                       <div className="flex items-center space-x-4">
-                        <div className="w-12 h-12 bg-gradient-to-r from-orange-400 to-red-400 rounded-full flex items-center justify-center">
+                        <div className="w-12 h-12 bg-gradient-to-r from-[#00ffce] to-[#1c1335] rounded-full flex items-center justify-center">
                           <MapPin className="text-white" />
                         </div>
                         <div>
-                          <div className="text-lg font-bold">
-                            Constantine Marriott Hotel
-                          </div>
-                          <div className="text-gray-300 text-sm">
-                            4-6 Juin 2024
-                          </div>
+                          <div className="text-lg font-bold">Constantine Marriott Hotel</div>
+                          <div className="text-gray-300 text-sm">4-6 Juin 2024</div>
                         </div>
                       </div>
-
-                      {/* PDF Download Button */}
-                      <div className="mt-8">
-                        <a
-                          href="/attached_assets/Rapport_synthese_2024_constantic.pdf"
-                          download="Rapport_ConstanTIC_2024.pdf"
-                          className="inline-flex items-center space-x-3 bg-gradient-to-r from-[#00ffce] to-[#1c1335] text-white px-6 py-3 rounded-full font-semibold hover:opacity-90 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105"
-                        >
-                          <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
-                            <Download className="w-4 h-4" />
-                          </div>
-                          <span>Télécharger le Rapport 2024</span>
-                        </a>
-                      </div>
-                    </div>
+                    </div>                    
                   </div>
                 </div>
+                {/* شريط برنامج المؤتمرات 2024 (Marquee) */}
+                <h2 className="text-xl font-semibold mb-4 mt-8 text-center">
+                  Programme des conférences 2024
+                </h2>
+
+                <div className="relative overflow-hidden mt-10">
+                  <motion.div
+                    className="flex space-x-6"
+                    animate={{ x: [0, -2000] }}
+                    transition={{
+                      duration: 50,
+                      repeat: Infinity,
+                      ease: "linear",
+                    }}
+                  >
+                    {/* نكرر العناصر مرتين لعمل حركة سلسة */}
+                    {[...conferences2024, ...conferences2024].map((item, i) => (
+                      <div
+                        key={`marquee-2024-${i}`}
+                        className="min-w-[300px] p-4 bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl hover:bg-white/10 transition-colors"
+                      >
+                        <div className="font-medium">{item.title}</div>
+                        <div className="text-sm text-white/70 mt-1">{item.speaker}</div>
+                      </div>
+                    ))}
+                  </motion.div>
+                </div>
+
               </TabsContent>
+
+              {/* 2021 */}
               <TabsContent value="2021">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
                   <div>
                     <img
                       src="/attached_assets/ConstanTic2021_1755092157623.png"
@@ -2403,71 +2614,84 @@ export default function Home() {
                       className="rounded-2xl shadow-2xl w-full h-auto"
                     />
                   </div>
+
                   <div>
                     <h3 className="text-3xl font-bold mb-6">ConstanTIC 2021</h3>
-                    <div className="space-y-6">
-                      <div className="flex items-center space-x-4">
-                        <div className="w-12 h-12 bg-gradient-to-r from-constantic-teal to-constantic-blue rounded-full flex items-center justify-center">
-                          <Users className="text-white" />
-                        </div>
-                        <div>
-                          <div className="text-2xl font-bold">2,200+</div>
-                          <div className="text-gray-300">visiteurs</div>
-                        </div>
-                      </div>
-                      <div className="flex items-center space-x-4">
-                        <div className="w-12 h-12 bg-gradient-to-r from-constantic-violet to-constantic-pink rounded-full flex items-center justify-center">
-                          <Microchip className="text-white" />
-                        </div>
-                        <div>
-                          <div className="text-2xl font-bold">18</div>
-                          <div className="text-gray-300">Conférences</div>
-                        </div>
-                      </div>
-                      <div className="flex items-center space-x-4">
-                        <div className="w-12 h-12 bg-gradient-to-r from-constantic-blue to-constantic-violet rounded-full flex items-center justify-center">
-                          <Camera className="text-white" />
-                        </div>
-                        <div>
-                          <div className="text-2xl font-bold">10</div>
-                          <div className="text-gray-300">Prix décernés</div>
-                        </div>
-                      </div>
-                      <div className="flex items-center space-x-4">
-                        <div className="w-12 h-12 bg-gradient-to-r from-orange-400 to-red-400 rounded-full flex items-center justify-center">
-                          <MapPin className="text-white" />
-                        </div>
-                        <div>
-                          <div className="text-lg font-bold">
-                            Constantine Marriott Hotel
-                          </div>
-                          <div className="text-gray-300 text-sm">
-                            20-22 Décembre 2021
-                          </div>
-                        </div>
-                      </div>
 
-                      {/* PDF Download Button */}
-                      <div className="mt-8">
-                        <a
-                          href="/attached_assets/Rapport_Constantic_2021.pdf"
-                          download="Rapport_ConstanTIC_2021.pdf"
-                          className="inline-flex items-center space-x-3 bg-gradient-to-r from-[#00ffce] to-[#1c1335] text-white px-6 py-3 rounded-full font-semibold hover:opacity-90 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105"
-                        >
-                          <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
-                            <Download className="w-4 h-4" />
+                    {/* الإحصائيات */}
+                    <div className="space-y-6 mb-6">
+                          <div className="flex items-center space-x-4">
+                            <div className="w-12 h-12 bg-gradient-to-r from-[#00ffce] to-[#1c1335] rounded-full flex items-center justify-center">
+                              <Users className="text-white" />
+                            </div>
+                            <div>
+                              <div className="text-2xl font-bold">4000+</div>
+                              <div className="text-gray-300">visiteurs</div>
+                            </div>
                           </div>
-                          <span>Télécharger le Rapport 2021</span>
-                        </a>
+                          <div className="flex items-center space-x-4">
+                            <div className="w-12 h-12 bg-gradient-to-r from-[#00ffce] to-[#1c1335] rounded-full flex items-center justify-center">
+                              <Microchip className="text-white" />
+                            </div>
+                            <div>
+                              <div className="text-2xl font-bold">17</div>
+                              <div className="text-gray-300">Conférences</div>
+                            </div>
+                          </div>
+                          <div className="flex items-center space-x-4">
+                            <div className="w-12 h-12 bg-gradient-to-r from-[#00ffce] to-[#1c1335] rounded-full flex items-center justify-center">
+                              <Building className="text-white" />
+                            </div>
+                            <div>
+                              <div className="text-2xl font-bold">26</div>
+                              <div className="text-gray-300">Exposants</div>
+                            </div>
+                          </div>
+                          <div className="flex items-center space-x-4">
+                            <div className="w-12 h-12 bg-gradient-to-r from-[#00ffce] to-[#1c1335] rounded-full flex items-center justify-center">
+                              <MapPin className="text-white" />
+                            </div>
+                            <div>
+                              <div className="text-lg font-bold">Constantine Marriott Hotel</div>
+                              <div className="text-gray-300 text-sm">20-22 DÉCEMBRE 2021</div>
+                            </div>
+                          </div>
+                        </div>                    
                       </div>
                     </div>
-                  </div>
+                <h2 className="text-xl font-semibold mb-4 mt-8 text-center">
+                  Programme des conférences 2021
+                </h2>
+                {/* شريط برنامج المؤتمرات 2021 (Marquee) */}
+                <div className="relative overflow-hidden mt-10">
+                  <motion.div
+                    className="flex space-x-6"
+                    animate={{ x: [0, -2000] }}
+                    transition={{
+                      duration: 50,
+                      repeat: Infinity,
+                      ease: "linear",
+                    }}
+                  >
+                    {/* نكرر العناصر مرتين لعمل حركة سلسة */}
+                    {[...conferences2021, ...conferences2021].map((item, i) => (
+                      <div
+                        key={`marquee-2024-${i}`}
+                        className="min-w-[300px] p-4 bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl hover:bg-white/10 transition-colors"
+                      >
+                        <div className="font-medium">{item.title}</div>
+                        <div className="text-sm text-white/70 mt-1">{item.speaker}</div>
+                      </div>
+                    ))}
+                  </motion.div>
                 </div>
               </TabsContent>
             </Tabs>
           </ScrollReveal>
         </div>
       </section>
+
+
       {/* Documents Section */}
       <section className="py-20 bg-gradient-to-br from-[#00ffce]/15 via-[#1c1335] to-[#2a1f47]">
         <div className="container mx-auto px-4">
@@ -2506,75 +2730,13 @@ export default function Home() {
                     className="bg-gradient-to-r from-white/5 to-white/10 backdrop-blur-md border border-white/10 rounded-2xl p-8 transition-all duration-500 hover-glow relative overflow-hidden"
                     initial={{ borderColor: "rgba(255,255,255,0.1)" }}
                     whileHover={{
-                      borderColor:
-                        index === 0
-                          ? "#10B981"
-                          : index === 1
-                            ? "#8B5CF6"
-                            : "#3B82F6",
-                      boxShadow: `0 20px 40px ${index === 0 ? "rgba(16, 185, 129, 0.3)" : index === 1 ? "rgba(139, 92, 246, 0.3)" : "rgba(59, 130, 246, 0.3)"}`,
+                      borderColor: "#00ffce",
+                      boxShadow: "0 20px 40px rgba(0, 255, 206, 0.3)",
                     }}
                   >
-                    {/* Animated background particles */}
-                    <motion.div
-                      className="absolute inset-0 pointer-events-none"
-                      initial={{ opacity: 0 }}
-                      whileHover={{ opacity: 1 }}
-                      transition={{ duration: 0.3 }}
-                    >
-                      <motion.div
-                        className={`absolute top-4 right-4 w-2 h-2 rounded-full ${
-                          index === 0
-                            ? "bg-emerald-400"
-                            : index === 1
-                              ? "bg-purple-400"
-                              : "bg-blue-400"
-                        } opacity-60`}
-                        animate={{
-                          scale: [1, 1.5, 1],
-                          opacity: [0.6, 1, 0.6],
-                          x: [0, 10, -5, 0],
-                          y: [0, -5, 10, 0],
-                        }}
-                        transition={{
-                          duration: 3 + index,
-                          repeat: Infinity,
-                          ease: "easeInOut",
-                        }}
-                      />
-                      <motion.div
-                        className={`absolute bottom-6 left-4 w-1.5 h-1.5 rounded-full ${
-                          index === 0
-                            ? "bg-cyan-400"
-                            : index === 1
-                              ? "bg-pink-400"
-                              : "bg-indigo-400"
-                        } opacity-40`}
-                        animate={{
-                          scale: [1, 1.2, 1],
-                          opacity: [0.4, 0.8, 0.4],
-                          x: [0, -8, 12, 0],
-                          y: [0, 8, -4, 0],
-                        }}
-                        transition={{
-                          duration: 4 + index * 0.5,
-                          repeat: Infinity,
-                          ease: "easeInOut",
-                          delay: index * 0.5,
-                        }}
-                      />
-                    </motion.div>
-
                     <div className="text-center relative z-10">
-                      {/* Enhanced icon with 3D effects */}
                       <motion.div
-                        className={`w-16 h-16 bg-gradient-to-r ${
-                          index === 0
-                            ? "from-emerald-400 to-cyan-400"
-                            : index === 1
-                              ? "from-purple-400 to-pink-400"
-                              : "from-blue-400 to-indigo-400"
-                        } rounded-full flex items-center justify-center mx-auto mb-6 relative shadow-lg`}
+                        className="w-16 h-16 bg-gradient-to-r from-[#00ffce] to-[#1c1335] rounded-full flex items-center justify-center mx-auto mb-6 relative shadow-lg"
                         initial={{ rotateY: 0, rotateX: 0 }}
                         whileHover={{
                           rotateY: [0, 180, 360],
@@ -2586,48 +2748,22 @@ export default function Home() {
                           ease: "easeInOut",
                         }}
                       >
-                        <motion.div
-                          initial={{ scale: 1, rotate: 0 }}
-                          whileHover={{
-                            scale: 1.2,
-                            rotate: [0, -10, 10, 0],
-                          }}
-                          transition={{ duration: 0.6 }}
-                        >
-                          <doc.icon className="text-2xl text-white drop-shadow-lg" />
-                        </motion.div>
-
-                        {/* Glow effect */}
-                        <motion.div
-                          className="absolute inset-0 rounded-full opacity-0 bg-white/20 blur-md"
-                          whileHover={{
-                            opacity: [0, 0.6, 0],
-                            scale: [1, 1.3, 1],
-                          }}
-                          transition={{ duration: 0.8, repeat: Infinity }}
-                        />
+                        <doc.icon className="text-2xl text-white drop-shadow-lg" />
                       </motion.div>
 
-                      {/* Animated title */}
                       <motion.h3
                         className="text-xl font-semibold mb-4"
                         initial={{ opacity: 0.8 }}
                         whileHover={{
                           opacity: 1,
                           y: [-2, 0, -2, 0],
-                          color:
-                            index === 0
-                              ? "#10B981"
-                              : index === 1
-                                ? "#8B5CF6"
-                                : "#3B82F6",
+                          color: "#00ffce",
                         }}
                         transition={{ duration: 0.5 }}
                       >
                         {doc.title}
                       </motion.h3>
 
-                      {/* Description with subtle animation */}
                       <motion.p
                         className="text-gray-300 text-sm mb-6"
                         initial={{ opacity: 0.7 }}
@@ -2637,7 +2773,6 @@ export default function Home() {
                         {doc.description}
                       </motion.p>
 
-                      {/* Enhanced download button */}
                       <motion.div
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
@@ -2648,62 +2783,92 @@ export default function Home() {
                         }}
                       >
                         {index === 0 ? (
-                          <a
-                            href="/api/download/dossier-synthese"
-                            download="Dossier-Synthese-ConstanTIC-2025.pdf"
-                            className="inline-block"
-                          >
-                            <Button
-                              className={`bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-500 hover:to-cyan-500 px-6 py-3 rounded-full font-semibold transition-all duration-300 mx-auto shadow-lg hover:shadow-xl group/btn`}
+                          <div className="flex flex-col gap-4 items-center">
+                            <a
+                              href="/api/download/dossier-synthese2021"
+                              download="Dossier-Synthèse-ConstanTIC-2021.pdf"
                             >
-                              <motion.div
-                                className="mr-2"
-                                animate={{
-                                  y: [0, -2, 0],
-                                }}
-                                transition={{
-                                  duration: 2,
-                                  repeat: Infinity,
-                                  ease: "easeInOut",
-                                }}
-                              >
-                                <Download className="group-hover/btn:rotate-12 transition-transform duration-300" />
-                              </motion.div>
-                              <span className="group-hover/btn:tracking-wide transition-all duration-300">
-                                Télécharger
-                              </span>
-                            </Button>
-                          </a>
+                              <Button className="bg-gradient-to-r from-[#00ffce] to-[#1c1335] hover:from-[#00e6b9] hover:to-[#2a1f47] px-6 py-3 rounded-full font-semibold text-white transition-all duration-300 mx-auto shadow-lg hover:shadow-xl group/btn">
+                                <motion.div
+                                  className="mr-2"
+                                  animate={{ y: [0, -2, 0] }}
+                                  transition={{
+                                    duration: 2,
+                                    repeat: Infinity,
+                                    ease: "easeInOut",
+                                  }}
+                                >
+                                  <Download className="group-hover/btn:rotate-12 transition-transform duration-300" />
+                                </motion.div>
+                                <span>Télécharger 2021</span>
+                              </Button>
+                            </a>
+
+                            <a
+                              href="/api/download/dossier-synthese2024"
+                              download="Dossier-Synthèse-ConstanTIC-2024.pdf"
+                            >
+                              <Button className="bg-gradient-to-r from-[#00ffce] to-[#1c1335] hover:from-[#00e6b9] hover:to-[#2a1f47] px-6 py-3 rounded-full font-semibold text-white transition-all duration-300 mx-auto shadow-lg hover:shadow-xl group/btn">
+                                <motion.div
+                                  className="mr-2"
+                                  animate={{ y: [0, -2, 0] }}
+                                  transition={{
+                                    duration: 2,
+                                    repeat: Infinity,
+                                    ease: "easeInOut",
+                                  }}
+                                >
+                                  <Download className="group-hover/btn:rotate-12 transition-transform duration-300" />
+                                </motion.div>
+                                <span>Télécharger 2024</span>
+                              </Button>
+                            </a>
+                          </div>
                         ) : index === 1 ? (
-                          <a
-                            href="/api/download/dossier-presse"
-                            download="Dossier-Presse-ConstanTIC-2025.pdf"
-                            className="inline-block"
-                          >
-                            <Button
-                              className={`bg-gradient-to-r from-purple-400 to-pink-400 hover:from-purple-500 hover:to-pink-500 px-6 py-3 rounded-full font-semibold transition-all duration-300 mx-auto shadow-lg hover:shadow-xl group/btn`}
+                          <div className="flex flex-col gap-4 items-center">
+                            <a
+                              href="/api/download/dossier-presse2021"
+                              download="Dossier-Presse-ConstanTIC-2021.pdf"
                             >
-                              <motion.div
-                                className="mr-2"
-                                animate={{
-                                  y: [0, -2, 0],
-                                }}
-                                transition={{
-                                  duration: 2,
-                                  repeat: Infinity,
-                                  ease: "easeInOut",
-                                }}
-                              >
-                                <Download className="group-hover/btn:rotate-12 transition-transform duration-300" />
-                              </motion.div>
-                              <span className="group-hover/btn:tracking-wide transition-all duration-300">
-                                Télécharger
-                              </span>
-                            </Button>
-                          </a>
+                              <Button className="bg-gradient-to-r from-[#00ffce] to-[#1c1335] hover:from-[#00e6b9] hover:to-[#2a1f47] px-6 py-3 rounded-full font-semibold text-white transition-all duration-300 mx-auto shadow-lg hover:shadow-xl group/btn" disabled>
+                                <motion.div
+                                  className="mr-2"
+                                  animate={{ y: [0, -2, 0] }}
+                                  transition={{
+                                    duration: 2,
+                                    repeat: Infinity,
+                                    ease: "easeInOut",
+                                  }}
+                                >
+                                  <Download className="group-hover/btn:rotate-12 transition-transform duration-300" />
+                                </motion.div>
+                                <span>Télécharger 2021</span>
+                              </Button>
+                            </a>
+
+                            <a
+                              href="/api/download/dossier-presse2024"
+                              download="Dossier-Presse-ConstanTIC-2024.pdf"
+                            >
+                              <Button className="bg-gradient-to-r from-[#00ffce] to-[#1c1335] hover:from-[#00e6b9] hover:to-[#2a1f47] px-6 py-3 rounded-full font-semibold text-white transition-all duration-300 mx-auto shadow-lg hover:shadow-xl group/btn">
+                                <motion.div
+                                  className="mr-2"
+                                  animate={{ y: [0, -2, 0] }}
+                                  transition={{
+                                    duration: 2,
+                                    repeat: Infinity,
+                                    ease: "easeInOut",
+                                  }}
+                                >
+                                  <Download className="group-hover/btn:rotate-12 transition-transform duration-300" />
+                                </motion.div>
+                                <span>Télécharger 2024</span>
+                              </Button>
+                            </a>
+                          </div>
                         ) : (
                           <Button
-                            className={`bg-gradient-to-r from-blue-400 to-indigo-400 hover:from-blue-500 hover:to-indigo-500 px-6 py-3 rounded-full font-semibold transition-all duration-300 mx-auto shadow-lg hover:shadow-xl group/btn opacity-50 cursor-not-allowed`}
+                            className="bg-gradient-to-r from-[#00ffce] to-[#1c1335] hover:from-[#00e6b9] hover:to-[#2a1f47] px-6 py-3 rounded-full font-semibold text-white transition-all duration-300 mx-auto shadow-lg hover:shadow-xl group/btn opacity-50 cursor-not-allowed"
                             disabled
                           >
                             <motion.div
@@ -2719,26 +2884,11 @@ export default function Home() {
                             >
                               <Download className="group-hover/btn:rotate-12 transition-transform duration-300" />
                             </motion.div>
-                            <span className="group-hover/btn:tracking-wide transition-all duration-300">
-                              Bientôt disponible
-                            </span>
+                            <span>Bientôt disponible</span>
                           </Button>
                         )}
                       </motion.div>
                     </div>
-
-                    {/* Hover overlay with gradient effect */}
-                    <motion.div
-                      className={`absolute inset-0 bg-gradient-to-br ${
-                        index === 0
-                          ? "from-emerald-500/10 to-cyan-500/10"
-                          : index === 1
-                            ? "from-purple-500/10 to-pink-500/10"
-                            : "from-blue-500/10 to-indigo-500/10"
-                      } opacity-0 rounded-2xl`}
-                      whileHover={{ opacity: 1 }}
-                      transition={{ duration: 0.3 }}
-                    />
                   </motion.div>
                 </motion.div>
               </ScrollReveal>
@@ -2746,6 +2896,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+
       {/* Footer */}
       <footer
         id="contact"
