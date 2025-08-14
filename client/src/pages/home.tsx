@@ -84,21 +84,21 @@ const AnimatedCounter = ({
 export default function Home() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isDocumentsOpen, setIsDocumentsOpen] = useState(false);
-  
+
   // Close documents dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (isDocumentsOpen) {
         const target = event.target as Element;
-        if (!target.closest('.documents-dropdown')) {
+        if (!target.closest(".documents-dropdown")) {
           setIsDocumentsOpen(false);
         }
       }
     };
 
-    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener("mousedown", handleClickOutside);
     };
   }, [isDocumentsOpen]);
 
@@ -126,7 +126,7 @@ export default function Home() {
       gradient: "gradient-to-r from-[#00ffce] to-[#1c1335]",
       countNumber: 3,
       bgGradient: "from-[#00ffce]/20 to-[#1c1335]/20",
-    }
+    },
   ];
 
   const exhibitors = [
@@ -291,7 +291,7 @@ export default function Home() {
               >
                 Conférences
               </button>
-              
+
               {/* Documents Dropdown */}
               <div className="relative documents-dropdown">
                 <button
@@ -299,9 +299,11 @@ export default function Home() {
                   className="flex items-center space-x-1 hover:text-[#00ffce] transition-colors duration-300"
                 >
                   <span>Documents</span>
-                  <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${isDocumentsOpen ? "rotate-180" : ""}`} />
+                  <ChevronDown
+                    className={`w-4 h-4 transition-transform duration-300 ${isDocumentsOpen ? "rotate-180" : ""}`}
+                  />
                 </button>
-                
+
                 {isDocumentsOpen && (
                   <motion.div
                     className="absolute top-full left-0 mt-2 w-72 bg-[#1c1335]/95 backdrop-blur-xl border border-white/20 rounded-lg shadow-xl z-50"
@@ -319,14 +321,18 @@ export default function Home() {
                       >
                         <FileText className="w-5 h-5 text-[#00ffce]" />
                         <div>
-                          <div className="font-medium">Dossier Synthèse 2025</div>
-                          <div className="text-sm text-white/60">Vue d'ensemble complète</div>
+                          <div className="font-medium">
+                            Dossier Synthèse 2025
+                          </div>
+                          <div className="text-sm text-white/60">
+                            Vue d'ensemble complète
+                          </div>
                         </div>
                         <Download className="w-4 h-4 ml-auto" />
                       </a>
-                      
+
                       <a
-                        href="/attached_assets/Dossier-Presse-ConstanTIC-2025_1754913355416.pdf"
+                        href="/attached_assets/Rapport_Constantic_2021.pdf"
                         download="Dossier-Presse-ConstanTIC-2025.pdf"
                         className="flex items-center space-x-3 p-3 hover:bg-white/10 rounded-lg transition-colors duration-300"
                         onClick={() => setIsDocumentsOpen(false)}
@@ -334,11 +340,13 @@ export default function Home() {
                         <Newspaper className="w-5 h-5 text-[#00ffce]" />
                         <div>
                           <div className="font-medium">Dossier de Presse</div>
-                          <div className="text-sm text-white/60">Ressources médiatiques</div>
+                          <div className="text-sm text-white/60">
+                            Ressources médiatiques
+                          </div>
                         </div>
                         <Download className="w-4 h-4 ml-auto" />
                       </a>
-                      
+
                       <div className="border-t border-white/10 pt-2">
                         <div className="text-xs text-white/50 px-3 py-1">
                           Archives disponibles:
@@ -351,8 +359,12 @@ export default function Home() {
                         >
                           <Settings className="w-5 h-5 text-[#00ffce]" />
                           <div>
-                            <div className="font-medium">Dossier Synthèse 2024</div>
-                            <div className="text-sm text-white/60">Archive précédente</div>
+                            <div className="font-medium">
+                              Dossier Synthèse 2024
+                            </div>
+                            <div className="text-sm text-white/60">
+                              Archive précédente
+                            </div>
                           </div>
                           <Download className="w-4 h-4 ml-auto" />
                         </a>
@@ -437,7 +449,7 @@ export default function Home() {
               >
                 Conférences
               </button>
-              
+
               {/* Documents Section for Mobile */}
               <div className="space-y-2">
                 <div className="text-left py-2 text-[#00ffce] font-medium">
@@ -476,7 +488,7 @@ export default function Home() {
                   </a>
                 </div>
               </div>
-              
+
               <button
                 onClick={() => {
                   scrollToSection("galerie");
@@ -905,8 +917,7 @@ export default function Home() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
-            >
-            </motion.h1>
+            ></motion.h1>
 
             {/* Subtitle */}
             <motion.p
@@ -926,7 +937,7 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.6 }}
             >
-               {/* <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-md rounded-full px-6 py-3">
+              {/* <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-md rounded-full px-6 py-3">
                 <CalendarDays className="text-constantic-teal" />
                 <span className="text-lg font-semibold">
                   04-06 Novembre 2025
@@ -1716,9 +1727,7 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <ScrollReveal>
-              <h2 className="text-4xl md:text-5xl font-bold mb-6">
-                Exposants
-              </h2>
+              <h2 className="text-4xl md:text-5xl font-bold mb-6">Exposants</h2>
               <p className="text-xl text-gray-300 max-w-3xl mx-auto">
                 Découvrez les entreprises innovantes qui façonnent l'avenir
                 numérique de l'Algérie.
@@ -2359,11 +2368,15 @@ export default function Home() {
                           <MapPin className="text-white" />
                         </div>
                         <div>
-                          <div className="text-lg font-bold">Constantine Marriott Hotel</div>
-                          <div className="text-gray-300 text-sm">4-6 Juin 2024</div>
+                          <div className="text-lg font-bold">
+                            Constantine Marriott Hotel
+                          </div>
+                          <div className="text-gray-300 text-sm">
+                            4-6 Juin 2024
+                          </div>
                         </div>
                       </div>
-                      
+
                       {/* PDF Download Button */}
                       <div className="mt-8">
                         <a
@@ -2425,11 +2438,15 @@ export default function Home() {
                           <MapPin className="text-white" />
                         </div>
                         <div>
-                          <div className="text-lg font-bold">Constantine Marriott Hotel</div>
-                          <div className="text-gray-300 text-sm">20-22 Décembre 2021</div>
+                          <div className="text-lg font-bold">
+                            Constantine Marriott Hotel
+                          </div>
+                          <div className="text-gray-300 text-sm">
+                            20-22 Décembre 2021
+                          </div>
                         </div>
                       </div>
-                      
+
                       {/* PDF Download Button */}
                       <div className="mt-8">
                         <a
@@ -2632,8 +2649,8 @@ export default function Home() {
                       >
                         {index === 0 ? (
                           <a
-                            href="/api/download/dossier-synthese"
-                            download="Dossier-Synthese-ConstanTIC-2025.pdf"
+                            href="/attached_assets/Rapport synthèse 2024 constantic_1755160724723.pdf"
+                            download="Rapport_Synthese_ConstanTIC_2024.pdf"
                             className="inline-block"
                           >
                             <Button
@@ -2659,7 +2676,7 @@ export default function Home() {
                           </a>
                         ) : index === 1 ? (
                           <a
-                            href="/api/download/dossier-presse"
+                            href="/attached_assets/Dossier-Presse-ConstanTIC-2025_1754913355416.pdf"
                             download="Dossier-Presse-ConstanTIC-2025.pdf"
                             className="inline-block"
                           >
@@ -2685,27 +2702,32 @@ export default function Home() {
                             </Button>
                           </a>
                         ) : (
-                          <Button
-                            className={`bg-gradient-to-r from-blue-400 to-indigo-400 hover:from-blue-500 hover:to-indigo-500 px-6 py-3 rounded-full font-semibold transition-all duration-300 mx-auto shadow-lg hover:shadow-xl group/btn opacity-50 cursor-not-allowed`}
-                            disabled
+                          <a
+                            href="/attached_assets/Rapport_Constantic_2021_1755160729369.pdf"
+                            download="Rapport_ConstanTIC_2021.pdf"
+                            className="inline-block"
                           >
-                            <motion.div
-                              className="mr-2"
-                              animate={{
-                                y: [0, -2, 0],
-                              }}
-                              transition={{
-                                duration: 2,
-                                repeat: Infinity,
-                                ease: "easeInOut",
-                              }}
+                            <Button
+                              className={`bg-gradient-to-r from-blue-400 to-indigo-400 hover:from-blue-500 hover:to-indigo-500 px-6 py-3 rounded-full font-semibold transition-all duration-300 mx-auto shadow-lg hover:shadow-xl group/btn`}
                             >
-                              <Download className="group-hover/btn:rotate-12 transition-transform duration-300" />
-                            </motion.div>
-                            <span className="group-hover/btn:tracking-wide transition-all duration-300">
-                              Bientôt disponible
-                            </span>
-                          </Button>
+                              <motion.div
+                                className="mr-2"
+                                animate={{
+                                  y: [0, -2, 0],
+                                }}
+                                transition={{
+                                  duration: 2,
+                                  repeat: Infinity,
+                                  ease: "easeInOut",
+                                }}
+                              >
+                                <Download className="group-hover/btn:rotate-12 transition-transform duration-300" />
+                              </motion.div>
+                              <span className="group-hover/btn:tracking-wide transition-all duration-300">
+                                Télécharger
+                              </span>
+                            </Button>
+                          </a>
                         )}
                       </motion.div>
                     </div>
@@ -2738,7 +2760,7 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-16">
             {/* Brand Section - Enhanced */}
             <div className="lg:col-span-2 space-y-8">
-              <motion.div 
+              <motion.div
                 className="flex items-center space-x-4 mb-8"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -2752,12 +2774,14 @@ export default function Home() {
                 />
                 <div className="h-16 w-px bg-gradient-to-b from-[#00ffce] to-transparent"></div>
                 <div>
-                  <h3 className="text-2xl font-bold text-white mb-1">ConstanTIC</h3>
+                  <h3 className="text-2xl font-bold text-white mb-1">
+                    ConstanTIC
+                  </h3>
                   <p className="text-[#00ffce] text-sm font-medium">2025</p>
                 </div>
               </motion.div>
-              
-              <motion.p 
+
+              <motion.p
                 className="text-gray-300 leading-relaxed max-w-lg text-lg"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -2767,8 +2791,8 @@ export default function Home() {
                 L'événement technologique qui redéfinit l'avenir du numérique en
                 Algérie. Rejoignez-nous pour ConstanTIC 2025.
               </motion.p>
-              
-              <motion.div 
+
+              <motion.div
                 className="flex space-x-4"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -2787,7 +2811,11 @@ export default function Home() {
                     className="w-12 h-12 bg-white/5 border border-white/10 rounded-full hover:bg-[#1877f2] hover:border-[#1877f2] transition-all duration-300 group-hover:scale-110"
                   >
                     <span className="sr-only">Facebook</span>
-                    <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <svg
+                      className="w-6 h-6"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
                       <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
                     </svg>
                   </Button>
@@ -2804,7 +2832,11 @@ export default function Home() {
                     className="w-12 h-12 bg-white/5 border border-white/10 rounded-full hover:bg-[#0077b5] hover:border-[#0077b5] transition-all duration-300 group-hover:scale-110"
                   >
                     <span className="sr-only">LinkedIn</span>
-                    <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <svg
+                      className="w-6 h-6"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
                       <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
                     </svg>
                   </Button>
@@ -2821,7 +2853,11 @@ export default function Home() {
                     className="w-12 h-12 bg-white/5 border border-white/10 rounded-full hover:bg-gradient-to-r hover:from-[#833ab4] hover:via-[#fd1d1d] hover:to-[#fcb045] hover:border-transparent transition-all duration-300 group-hover:scale-110"
                   >
                     <span className="sr-only">Instagram</span>
-                    <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <svg
+                      className="w-6 h-6"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
                       <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
                     </svg>
                   </Button>
@@ -2847,36 +2883,40 @@ export default function Home() {
                   <div>
                     <div className="font-semibold text-white mb-1">Adresse</div>
                     <div className="text-gray-300 text-sm leading-relaxed">
-                      Uv 20 résidence Arc en ciel<br />
-                      bt 05 N° 07 Ali mendjli<br />
+                      Uv 20 résidence Arc en ciel
+                      <br />
+                      bt 05 N° 07 Ali mendjli
+                      <br />
                       Constantine, Algérie
                     </div>
                   </div>
                 </div>
-                
+
                 <div className="flex items-start space-x-4 group">
                   <div className="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center group-hover:bg-blue-500/20 transition-colors duration-300">
                     <Mail className="text-blue-400 w-5 h-5" />
                   </div>
                   <div>
                     <div className="font-semibold text-white mb-1">Email</div>
-                    <a 
-                      href="mailto:contact@constantic.dz" 
+                    <a
+                      href="mailto:contact@constantic.dz"
                       className="text-gray-300 text-sm hover:text-blue-400 transition-colors duration-300"
                     >
                       contact@constantic.dz
                     </a>
                   </div>
                 </div>
-                
+
                 <div className="flex items-start space-x-4 group">
                   <div className="w-10 h-10 rounded-lg bg-green-500/10 flex items-center justify-center group-hover:bg-green-500/20 transition-colors duration-300">
                     <Phone className="text-green-400 w-5 h-5" />
                   </div>
                   <div>
-                    <div className="font-semibold text-white mb-1">Téléphone</div>
-                    <a 
-                      href="tel:+213560250612" 
+                    <div className="font-semibold text-white mb-1">
+                      Téléphone
+                    </div>
+                    <a
+                      href="tel:+213560250612"
                       className="text-gray-300 text-sm hover:text-green-400 transition-colors duration-300"
                     >
                       +213 560 25 06 12
@@ -2885,7 +2925,7 @@ export default function Home() {
                 </div>
               </div>
             </motion.div>
-            
+
             {/* Quick Links */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -2926,7 +2966,7 @@ export default function Home() {
           </div>
 
           {/* Bottom Bar */}
-          <motion.div 
+          <motion.div
             className="border-t border-white/10 mt-16 pt-8"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
