@@ -6,6 +6,19 @@ ConstanTIC 2025 is a modern, premium landing page for a technology event in Alge
 
 ## Recent Changes (January 2025)
 
+### Conferences Section Enhancement (Latest)
+- Enhanced conferences section with 3-tab structure (2024, 2023, 2021) for comprehensive historical coverage
+- Added PDF download buttons for conference reports using gradient colors from #00ffce to #1c1335
+- Integrated authentic ConstanTIC 2024 and 2021 conference PDF reports with proper download functionality
+- Updated event dates: 2024 (4-6 Juin), 2021 (20-22 Décembre) for historical accuracy
+- Implemented hover effects and smooth animations for download buttons with Download icons
+
+### Gallery Section Updates
+- Replaced stock photos with authentic ConstanTIC promotional materials
+- Added genuine ConstanTIC 2021 promotional image featuring space satellite theme and official branding
+- Enhanced 3-tab gallery structure (2024, 2023, 2021) with authentic event imagery
+- Integrated real venue details and event dates for historical accuracy
+
 ### Navigation Menu Enhancement
 - Added comprehensive Documents dropdown menu to navigation with animated interactions
 - Integrated PDF downloads: Dossier Synthèse 2025, Dossier de Presse, and Dossier Synthèse 2024

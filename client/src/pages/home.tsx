@@ -2300,18 +2300,12 @@ export default function Home() {
 
           <ScrollReveal>
             <Tabs defaultValue="2024" className="w-full">
-              <TabsList className="grid w-full max-w-lg mx-auto grid-cols-3 bg-white/5 backdrop-blur-md border border-white/10 rounded-full mb-12">
+              <TabsList className="grid w-full max-w-lg mx-auto grid-cols-2 bg-white/5 backdrop-blur-md border border-white/10 rounded-full mb-12">
                 <TabsTrigger
                   value="2024"
                   className="rounded-full data-[state=active]:bg-gradient-to-r data-[state=active]:from-constantic-teal data-[state=active]:to-constantic-blue text-sm"
                 >
                   2024
-                </TabsTrigger>
-                <TabsTrigger
-                  value="2023"
-                  className="rounded-full data-[state=active]:bg-gradient-to-r data-[state=active]:from-constantic-teal data-[state=active]:to-constantic-blue text-sm"
-                >
-                  2023
                 </TabsTrigger>
                 <TabsTrigger
                   value="2021"
@@ -2360,55 +2354,33 @@ export default function Home() {
                           <div className="text-gray-300">Prix décernés</div>
                         </div>
                       </div>
-                    </div>
-                  </div>
-                </div>
-              </TabsContent>
-
-              <TabsContent value="2023">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                  <div>
-                    <img
-                      src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
-                      alt="ConstanTIC 2023 Conference"
-                      className="rounded-2xl shadow-2xl w-full h-auto"
-                    />
-                  </div>
-                  <div>
-                    <h3 className="text-3xl font-bold mb-6">ConstanTIC 2023</h3>
-                    <div className="space-y-6">
                       <div className="flex items-center space-x-4">
-                        <div className="w-12 h-12 bg-gradient-to-r from-constantic-teal to-constantic-blue rounded-full flex items-center justify-center">
-                          <Users className="text-white" />
+                        <div className="w-12 h-12 bg-gradient-to-r from-orange-400 to-red-400 rounded-full flex items-center justify-center">
+                          <MapPin className="text-white" />
                         </div>
                         <div>
-                          <div className="text-2xl font-bold">2,800+</div>
-                          <div className="text-gray-300">visiteurs</div>
+                          <div className="text-lg font-bold">Constantine Marriott Hotel</div>
+                          <div className="text-gray-300 text-sm">4-6 Juin 2024</div>
                         </div>
                       </div>
-                      <div className="flex items-center space-x-4">
-                        <div className="w-12 h-12 bg-gradient-to-r from-constantic-violet to-constantic-pink rounded-full flex items-center justify-center">
-                          <Microchip className="text-white" />
-                        </div>
-                        <div>
-                          <div className="text-2xl font-bold">20</div>
-                          <div className="text-gray-300">Conférences</div>
-                        </div>
-                      </div>
-                      <div className="flex items-center space-x-4">
-                        <div className="w-12 h-12 bg-gradient-to-r from-constantic-blue to-constantic-violet rounded-full flex items-center justify-center">
-                          <Camera className="text-white" />
-                        </div>
-                        <div>
-                          <div className="text-2xl font-bold">12</div>
-                          <div className="text-gray-300">Prix décernés</div>
-                        </div>
+                      
+                      {/* PDF Download Button */}
+                      <div className="mt-8">
+                        <a
+                          href="/attached_assets/Rapport synthèse 2024 constantic_1755157960449.pdf"
+                          download="Rapport_ConstanTIC_2024.pdf"
+                          className="inline-flex items-center space-x-3 bg-gradient-to-r from-[#00ffce] to-[#1c1335] text-white px-6 py-3 rounded-full font-semibold hover:opacity-90 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105"
+                        >
+                          <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
+                            <Download className="w-4 h-4" />
+                          </div>
+                          <span>Télécharger le Rapport 2024</span>
+                        </a>
                       </div>
                     </div>
                   </div>
                 </div>
               </TabsContent>
-
               <TabsContent value="2021">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                   <div>
@@ -2454,8 +2426,22 @@ export default function Home() {
                         </div>
                         <div>
                           <div className="text-lg font-bold">Constantine Marriott Hotel</div>
-                          <div className="text-gray-300 text-sm">20-27 Décembre 2021</div>
+                          <div className="text-gray-300 text-sm">20-22 Décembre 2021</div>
                         </div>
+                      </div>
+                      
+                      {/* PDF Download Button */}
+                      <div className="mt-8">
+                        <a
+                          href="/attached_assets/Rapport_Constantic_2021 (1)_1755158017371.pdf"
+                          download="Rapport_ConstanTIC_2021.pdf"
+                          className="inline-flex items-center space-x-3 bg-gradient-to-r from-[#00ffce] to-[#1c1335] text-white px-6 py-3 rounded-full font-semibold hover:opacity-90 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105"
+                        >
+                          <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
+                            <Download className="w-4 h-4" />
+                          </div>
+                          <span>Télécharger le Rapport 2021</span>
+                        </a>
                       </div>
                     </div>
                   </div>
