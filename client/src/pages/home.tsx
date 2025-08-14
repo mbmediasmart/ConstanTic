@@ -1116,6 +1116,39 @@ export default function Home() {
               <CountdownTimer targetDate="November 2, 2025 09:00:00" />
             </motion.div>
 
+            {/* PDF Download Button */}
+            <motion.div
+              className="flex justify-center mb-8"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.8 }}
+            >
+              <a
+                href="/attached_assets/Dossier-Presse-ConstanTIC-2025_1754913355416.pdf"
+                download="Dossier-Presse-ConstanTIC-2025.pdf"
+                className="inline-block"
+              >
+                <Button className="group bg-gradient-to-r from-[#00ffce] to-[#1c1335] hover:from-[#00ffce]/90 hover:to-[#1c1335]/90 px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105">
+                  <motion.div
+                    className="mr-3"
+                    animate={{
+                      y: [0, -2, 0],
+                    }}
+                    transition={{
+                      duration: 2,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                  >
+                    <Download className="group-hover:rotate-12 transition-transform duration-300" />
+                  </motion.div>
+                  <span className="group-hover:tracking-wide transition-all duration-300">
+                    Télécharger Dossier PDF
+                  </span>
+                </Button>
+              </a>
+            </motion.div>
+
             {/* CTA Buttons */}
             <motion.div
               className="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-6"
